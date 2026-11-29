@@ -8,7 +8,7 @@ import { SiteShell } from "@/components/site-shell";
 
 const PAGES = import.meta.glob("../official-pages/*.html", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
-export const OFFICIAL_PAGES_CSS = "/official-pages/official-pages.css?v=20261130c";
+export const OFFICIAL_PAGES_CSS = "/official-pages/official-pages.css?v=20261130d";
 
 /* VR(항공VR · E-모델하우스)은 공식 서버가 VR 파일을 바깥에 내주지 않고(바깥 도메인 iframe 도 막음) 아직 원본이 없다.
    원본 VR 파일을 public/vr/vr-air/ · public/vr/vtour/ 에 올리면 VR_READY 를 true 로 바꾼다. 그 전에는 빈 화면 대신 안내를 보인다. */

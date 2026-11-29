@@ -1355,3 +1355,44 @@
   .off-community .community__photo--yoga,
   .off-community .community__photo--golf { min-width: 0; max-width: 100%; }
 }
+
+/* ── 10. 작업지시서 34-3: 평면 세대 줄·일정 목록·동호수 범례·바로가기 제목. 휴대폰만 ── */
+@media (max-width: 1024px) {
+  .off-unit .unit_info__households {
+    width: auto;
+    height: 19.2px;
+    font-size: 16px;
+    line-height: 19.2px;
+    white-space: nowrap;
+  }
+  .off-unit .unit_info__households::before,
+  .off-unit .unit_info__households::after {
+    flex: 0 0 1px;
+    width: 1px;
+    height: 14px;
+  }
+  .off-unit .unit_info__area:last-child { grid-column: 1 / -1; }
+
+  .off-calendar .calendar__schedule { display: block; }
+
+  .off-dongho .dongho__legend_m.m-only { display: block; }
+
+  .off-internetinfo .docs__link-title,
+  .off-docspecial .docs__link-title,
+  .off-docnormal .docs__link-title {
+    font-size: 16px;
+    line-height: 22px;
+    height: auto;
+  }
+
+  .off-docspecial .tab__button {
+    font-size: 13px;
+    line-height: 15px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1px;
+  }
+}
