@@ -112,7 +112,7 @@ function SchedulePage() {
                   <p>Winners announced 10 Nov</p>
                   <p>Winner documents 12-16 Nov</p>
                   <p>Contracts 22-24 Nov</p>
-                  <p>Model house open until further notice at 87-1 Cheongna-dong Seohae-gu Incheon</p>
+                  <p>Model house open until further notice at see the map on the directions page</p>
                   <p>Apply on the internet at Korea Real Estate Board Applyhome (www.applyhome.co.kr).</p>
                   <p>The schedule can change and the recruitment notice prevails.</p>
                 </>
@@ -125,7 +125,7 @@ function SchedulePage() {
               <p>당첨자 발표 11.10(화)</p>
               <p>당첨자 서류접수 11.12(목)~11.16(월)</p>
               <p>계약 11.22(일)~11.24(화)</p>
-              <p>견본주택 별도 공지 시까지 운영 · 인천광역시 서해구 청라동 87-1</p>
+              <p>견본주택 별도 공지 시까지 운영 · 오시는길 약도 참고</p>
               <p>청약은 한국부동산원 청약홈(www.applyhome.co.kr)에서 인터넷으로 신청합니다.</p>
               <p>※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다.</p>
                 </>

@@ -123,7 +123,7 @@ export function VisitForm() {
     <div className="reg visit-form">
       <p className="reg__lead"><b>{tx("청라 아크원 푸르지오", "Cheongna Ark-One Prugio")}</b> {tx("모델하우스 방문예약", "model house visit")}</p>
       <p className="visit-form__desc">{tx("방문 희망 날짜를 남겨 주시면, 담당자가 확인 후 방문 시간을 전화로 안내해 드립니다.", "Leave a preferred date. Staff will call to confirm the visit time.")}</p>
-      <p className="visit-form__loc">견본주택 위치 · 인천광역시 서해구 청라동 87-1 · 별도 공지 시까지 운영</p>
+      <p className="visit-form__loc">견본주택 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영</p>
       <form onSubmit={onSubmit} noValidate>
         {alert ? <p className="reg__error" role="alert">{alert}</p> : null}
         <div className={`reg__field${errors.name ? " is-err" : ""}`}>
