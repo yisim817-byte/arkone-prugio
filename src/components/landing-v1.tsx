@@ -36,6 +36,8 @@ function loadLandingScript(): Promise<void> {
   return loading;
 }
 
+const LANDING_V1_HTML = { __html: fragment };
+
 export function LandingV1() {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -49,5 +51,6 @@ export function LandingV1() {
       window.LV1?.destroy(el?.querySelector("#lv1") ?? null);
     };
   }, []);
-  return <div ref={host} data-lv1-host="" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: fragment }} />;
+  // 객체를 매 렌더 새로 만들면 React 19가 innerHTML을 다시 써 init 결과를 지운다.
+  return <div ref={host} data-lv1-host="" suppressHydrationWarning dangerouslySetInnerHTML={LANDING_V1_HTML} />;
 }
