@@ -11,7 +11,7 @@ const FAQ: GuideFaq[] = [
   { q: "청라 아크원 푸르지오 청약 결과는 어떻게 나왔나요?", a: "한국부동산원 청약홈 집계를 인용한 보도(스트레이트뉴스, 2026-11-04)에 따르면 1순위는 604가구 모집에 1,348건이 접수되어 평균 2.23대 1을 기록했습니다. 84㎡A는 1순위에서 마감되었고, 일부 주택형은 1순위에서 모집 가구 수를 채우지 못해 2순위로 이어졌습니다. 정확한 결과는 청약홈에서 확인할 수 있습니다." },
   { q: "청라 아크원 푸르지오 당첨자 서류접수와 계약은 언제인가요?", a: "당첨자 서류접수는 11.12(목)~11.16(월), 정당계약은 11.22(일)~11.24(화)에 진행되었습니다. 세부 일정과 준비 서류는 입주자모집공고와 견본주택 안내를 따릅니다." },
   { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: "2026.11.29 기준 103㎡B는 계약이 진행 중이며, 계약 가능 동·호는 모델하우스 방문 상담 때 안내합니다. 11월 28일 선착순 공급·참여의향서 안내는 지난 안내입니다." },
-  { q: "청라 아크원 푸르지오 오피스텔·상가 분양은 언제인가요?", a: "오피스텔 청약 12.7(월). 상가(근린생활시설)는 분양 예정입니다. 세부 일정은 견본주택으로 문의하시기 바랍니다." },
+  { q: "청라 아크원 푸르지오 오피스텔·상가 분양은 언제인가요?", a: "오피스텔 견본주택은 12.4(금) 오픈이고, 청약은 12.7(월) 09:00~17:30, 당첨자 발표는 12.11(금), 정당계약은 12.12(토)~13(일)입니다(분양광고 2026.11.20). 상가(근린생활시설)는 분양 예정입니다. 자격과 공급금액은 오피스텔 청약 안내에 정리되어 있습니다." },
   {
     q: "청라 아크원 푸르지오 분양 일정은 어떻게 되나요?",
     a: "입주자모집공고는 2026.10.22(목) 게시되었습니다. 특별공급 11.02(월), 일반공급 1순위 11.03(화), 2순위 11.04(수), 당첨자 발표 11.10(화), 당첨자 서류접수 11.12(목)~11.16(월), 계약 11.22(일)~11.24(화)입니다. 일정이 바뀌면 입주자모집공고문이 우선합니다.",
@@ -58,15 +58,47 @@ function scheduleFaq(): GuideFaq[] {
   return tx(FAQ, withPrice(FAQ_SCHEDULE));
 }
 
+const OT_FAQ_MARK = "오피스텔 청약 안내";
+
+function ScheduleFaqList() {
+  return (
+    <>
+      <h2 className="seo-guide__subtitle">{tx("자주 묻는 질문", "Questions")}</h2>
+      <div className="seo-guide__faq">
+        {scheduleFaq().map((item) => {
+          const at = item.a.indexOf(OT_FAQ_MARK);
+          return (
+            <div key={item.q}>
+              <h3>Q. {item.q}</h3>
+              <p>
+                A.{" "}
+                {at < 0 ? (
+                  item.a
+                ) : (
+                  <>
+                    {item.a.slice(0, at)}
+                    <Link to="/pages/officetel">{OT_FAQ_MARK}</Link>
+                    {item.a.slice(at + OT_FAQ_MARK.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
 export const Route = createFileRoute("/pages/schedule")({
   component: SchedulePage,
   head: () => ({
     meta: [
-      { title: tx("청라 아크원 푸르지오 분양가·분양 일정·청약 안내", META.schedule.title) },
+      { title: tx("청라 아크원 푸르지오 날짜별 분양 일정표 | 오피스텔 12.7·선착순 12.26", META.schedule.title) },
       {
         name: "description",
         content: tx(
-          "청라 아크원 푸르지오(APT) 청약 일정·공급금액. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 계약 11.22~11.24.",
+          "청라 아크원 푸르지오 날짜별 일정표. 오피스텔 12.4 견본주택·12.7 청약·12.11 발표, 84·103A 12.26 선착순, 아파트 청약 지난 일정까지.",
           META.schedule.desc,
         ),
       },
@@ -92,6 +124,58 @@ function SchedulePage() {
               </>
             ) : (
               <>
+            <section className="seo-guide" aria-label="날짜별 일정표">
+              <h2 className="seo-guide__subtitle">날짜별 일정표</h2>
+              <div className="seo-guide__table_wrap">
+                <table className="seo-guide__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">날짜</th>
+                      <th scope="col">내용</th>
+                      <th scope="col">출처</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">12.4</th>
+                      <td><Link to="/pages/officetel">견본주택 오픈(오피스텔)</Link></td>
+                      <td>분양광고 2026.11.20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12.7</th>
+                      <td><Link to="/pages/officetel">청약</Link></td>
+                      <td>분양광고 2026.11.20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12.11</th>
+                      <td><Link to="/pages/officetel">발표</Link></td>
+                      <td>분양광고 2026.11.20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12.12~13</th>
+                      <td><Link to="/pages/officetel">정당계약</Link></td>
+                      <td>분양광고 2026.11.20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12.26</th>
+                      <td>84㎡·103㎡A 선착순 계약 예정(무순위 결과에 따름)</td>
+                      <td>입주자모집공고 2026.10.22</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">103㎡B</th>
+                      <td>2026.11.29 기준 계약 진행 중</td>
+                      <td>입주자모집공고 2026.10.22</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">11.02~11.24</th>
+                      <td>아파트 청약 지난 일정</td>
+                      <td>입주자모집공고 2026.10.22</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>이 표의 확인 기준일은 2026-11-30입니다.</p>
+            </section>
             <p>청라 아크원 푸르지오(APT) 입주자모집공고가 2026.10.22(목) 게시되었습니다.</p>
             <p>청라 아크원 푸르지오는 입주자모집공고 게시 2026.10.22(목) · 견본주택은 별도 공지 시까지 운영합니다. 세부 일정은 대표번호 1833-3872로 문의해 주세요.</p>
             <p>특별공급 11.02(월), 일반공급 1순위 11.03(화), 2순위 11.04(수), 당첨자 발표 11.10(화), 당첨자 서류접수 11.12(목)~11.16(월), 계약 11.22(일)~11.24(화)입니다. 분양가(공급금액)는 입주자모집공고문(주택관리번호 2026000496)의 공급금액표에 주택형·동·층·호별로 공개되어 있습니다. 주택형과 층에 따라 금액이 다르므로 원하시는 조건은 대표번호 1833-3872로 상담해 주세요. 입주는 2031년 08월 예정이며 공정에 따라 바뀔 수 있습니다.</p>
@@ -101,7 +185,7 @@ function SchedulePage() {
             )}
           </GuideAnswer>
           <section className="seo-guide notice-schedule" aria-label={isEnHost() ? "Application schedule" : "청약 일정"}>
-            <h2 className="seo-guide__subtitle">{isEnHost() ? "Apartment application schedule from the recruitment notice" : "청라 아크원 푸르지오(APT) 청약 일정 — 입주자모집공고 기준"}</h2>
+            <h2 className="seo-guide__subtitle">{isEnHost() ? "Apartment application schedule from the recruitment notice" : "청라 아크원 푸르지오(APT) 청약 일정 — 입주자모집공고 기준 (지난 일정)"}</h2>
             <div className="seo-guide__answer">
               {isEnHost() ? (
                 <>
@@ -145,11 +229,12 @@ function SchedulePage() {
               { label: "당첨자 발표·계약", value: "당첨자 발표 11.10(화) · 당첨자 서류접수 11.12(목)~11.16(월) · 계약 11.22(일)~11.24(화)", status: "확정" },
               { label: "분양가", value: "입주자모집공고문(주택관리번호 2026000496) 공급금액표에 주택형·동·층·호별 공개 · 상담 1833-3872 (분양가상한제 적용)", status: "확정" },
               { label: "중도금·대출 등 금융 조건", value: "계약금 5% · 중도금 60%(이자후불제) · 잔금 35% (공급금액 기준 비율)", status: "확정" },
-              { label: "오피스텔 공고 일정", value: "미안내", status: "미정" },
+              { label: "오피스텔 공고 일정", value: "12.4 견본주택 오픈 · 12.7 청약 · 12.11 발표 · 12.12~13 정당계약 (분양광고 2026.11.20)", status: "공고 기준" },
               { label: "입주 시기", value: "입주예정 2031년 08월", status: "공고 기준" },
             ]}
-            faq={scheduleFaq()}
+            faq={undefined}
             links={[
+              { to: "/pages/officetel", label: "오피스텔 청약 안내" },
               { to: "/pages/docnormal", label: "일반공급 청약 안내" },
               { to: "/pages/docspecial", label: "특별공급 청약 안내" },
               { to: "/pages/changeinfo", label: "변경된 청약제도" },
@@ -173,6 +258,7 @@ function SchedulePage() {
                 주세요.
               </p>
             </div>
+            <ScheduleFaqList />
           </GuideDetail>
           <SubNotice
             items={[

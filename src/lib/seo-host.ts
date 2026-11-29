@@ -28,6 +28,7 @@ export const INDEXABLE_PATHS = [
   "/pages/video",
   "/event",
   "/103b",
+  "/pages/officetel",
 ] as const;
 
 const INDEXABLE = new Set<string>(INDEXABLE_PATHS);

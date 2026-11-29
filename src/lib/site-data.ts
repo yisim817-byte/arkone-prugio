@@ -132,6 +132,7 @@ export const PAGE_META: Record<
     parentEn: "INFORMATION",
   },
   "/103b": { en: "INFORMATION", kr: "103㎡B 선착순 안내", parentKr: "청약안내", parentEn: "INFORMATION" },
+  "/pages/officetel": { en: "OFFICETEL", kr: "오피스텔", parentKr: "청약안내", parentEn: "INFORMATION" },
   "/board/news_list": { en: "NEWS", kr: "언론보도", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/video": { en: "MEDIA", kr: "홍보영상", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/plans": { en: "PLANS", kr: "평면정보", parentKr: "아파트", parentEn: "APT" },

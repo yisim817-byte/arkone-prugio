@@ -24,6 +24,7 @@ import { Route as PagesContactRouteImport } from './routes/pages/contact'
 import { Route as PagesDocnormalRouteImport } from './routes/pages/docnormal'
 import { Route as PagesDocspecialRouteImport } from './routes/pages/docspecial'
 import { Route as PagesLocationRouteImport } from './routes/pages/location'
+import { Route as PagesOfficetelRouteImport } from './routes/pages/officetel'
 import { Route as PagesOverviewRouteImport } from './routes/pages/overview'
 import { Route as PagesPlansRouteImport } from './routes/pages/plans'
 import { Route as PagesPremiumRouteImport } from './routes/pages/premium'
@@ -105,6 +106,11 @@ const PagesLocationRoute = PagesLocationRouteImport.update({
   path: '/pages/location',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesOfficetelRoute = PagesOfficetelRouteImport.update({
+  id: '/pages/officetel',
+  path: '/pages/officetel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesOverviewRoute = PagesOverviewRouteImport.update({
   id: '/pages/overview',
   path: '/pages/overview',
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/pages/docnormal': typeof PagesDocnormalRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/officetel': typeof PagesOfficetelRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/pages/docnormal': typeof PagesDocnormalRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/officetel': typeof PagesOfficetelRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/pages/docnormal': typeof PagesDocnormalRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/officetel': typeof PagesOfficetelRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/pages/docnormal'
     | '/pages/docspecial'
     | '/pages/location'
+    | '/pages/officetel'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
@@ -238,6 +248,7 @@ export interface FileRouteTypes {
     | '/pages/docnormal'
     | '/pages/docspecial'
     | '/pages/location'
+    | '/pages/officetel'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
@@ -260,6 +271,7 @@ export interface FileRouteTypes {
     | '/pages/docnormal'
     | '/pages/docspecial'
     | '/pages/location'
+    | '/pages/officetel'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
@@ -283,6 +295,7 @@ export interface RootRouteChildren {
   PagesDocnormalRoute: typeof PagesDocnormalRoute
   PagesDocspecialRoute: typeof PagesDocspecialRoute
   PagesLocationRoute: typeof PagesLocationRoute
+  PagesOfficetelRoute: typeof PagesOfficetelRoute
   PagesOverviewRoute: typeof PagesOverviewRoute
   PagesPlansRoute: typeof PagesPlansRoute
   PagesPremiumRoute: typeof PagesPremiumRoute
@@ -397,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesLocationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/officetel': {
+      id: '/pages/officetel'
+      path: '/pages/officetel'
+      fullPath: '/pages/officetel'
+      preLoaderRoute: typeof PagesOfficetelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/overview': {
       id: '/pages/overview'
       path: '/pages/overview'
@@ -451,6 +471,7 @@ const rootRouteChildren: RootRouteChildren = {
   PagesDocnormalRoute: PagesDocnormalRoute,
   PagesDocspecialRoute: PagesDocspecialRoute,
   PagesLocationRoute: PagesLocationRoute,
+  PagesOfficetelRoute: PagesOfficetelRoute,
   PagesOverviewRoute: PagesOverviewRoute,
   PagesPlansRoute: PagesPlansRoute,
   PagesPremiumRoute: PagesPremiumRoute,
