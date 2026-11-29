@@ -8,19 +8,20 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
+import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_ROLE_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: isLandingV1Host() ? "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 12.7 청약" : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
+      { title: isLandingV1Host() ? V112_HOME_TITLE : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
       {
         name: "description",
         content: isLandingV1Host()
-          ? "청라 아크원 푸르지오 판매 현황. 아파트 103㎡B 계약 진행 중, 84㎡·103㎡A 12.26(토) 선착순 계약 예정, 오피스텔 987실 12.7(월) 청약(청약통장 없이). 모델하우스는 사전 예약제 · 분양문의 1833-3872."
+          ? V112_HOME_DESC
           : tx(
               "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 2순위 11.04 · 당첨자 발표 11.10.",
               META.home.desc,
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: homeJsonLd(isEnHost() ? EN_ORIGIN : isKrHost() ? KR_ORIGIN : LEGACY_ORIGIN, isEnHost()),
       },
+      ...(isLandingV1Host() ? faqJsonLd(V112_HOME_FAQ, "/") : []),
     ],
   }),
 });
@@ -56,7 +58,8 @@ function homeJsonLd(origin: string, en: boolean) {
         "@type": "WebPage",
         "@id": `${origin}/#webpage`,
         url: `${origin}/`,
-        name,
+        name: isLandingV1Host() && !en ? V112_HOME_TITLE : name,
+        ...(isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
         dateModified: isLandingV1Host() ? "2026-11-29" : "2026-11-25",
@@ -64,6 +67,8 @@ function homeJsonLd(origin: string, en: boolean) {
     ],
   });
 }
+
+const V112_ROLE = { __html: V112_HOME_ROLE_HTML };
 
 const SECTIONS = ["hero", "overview", "location", "history", "premium", "brand", "contact"] as const;
 
@@ -168,24 +173,24 @@ function Home() {
                 <b>{tx("청라 아크원", "Cheongna Ark-One")}</b> <br className="m-only" /> {tx("홍보영상", "promo video")}
               </span>
               <span className="hero__video_play">
-                <img src="/resources/img/pages/main/ico_yt.svg" alt="" {...imgDims("/resources/img/pages/main/ico_yt.svg")} data-dims="" />
+                <img aria-hidden="true" src="/resources/img/pages/main/ico_yt.svg" alt="" {...imgDims("/resources/img/pages/main/ico_yt.svg")} data-dims="" />
               </span>
             </button>
           </div>
           <div className="hero__quick">
             <div className="hero__quick_item" aria-label="분양가 상한제 적용단지">
-              <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
             </div>
             <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="사전고객등록">
-              <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
             </Link>
           </div>
         </section>
 
         {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
-        {isLandingV1Host() ? <LandingV1 /> : (<>
+        {isLandingV1Host() ? (<><LandingV1 /><div data-v112-role="" dangerouslySetInnerHTML={V112_ROLE} /></>) : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />
@@ -195,7 +200,7 @@ function Home() {
         <section className="hero-define">
           <Img className="hero-define__visual" src="/resources/img/pages/main/hero_brand_img.v4.webp" alt="청라 아크원 푸르지오 엠블럼" />
           <div className="hero-define__copy">
-            <Img src="/resources/img/pages/main/ico_star.svg" alt="" width={28} height={28} />
+            <Img src="/resources/img/pages/main/ico_star.svg" alt="" aria-hidden="true" width={28} height={28} />
             <p className="hero-define__title">아크원(ARK-ONE)이란?</p>
             <strong className="hero-define__keyword">
               <b>A</b>BSOLUTE
@@ -215,7 +220,7 @@ function Home() {
         </section>
 
         <section id="overview" className="section-overview">
-          <Img className="bg" src="/resources/img/pages/main/overview_bg.v4.webp" alt="" />
+          <Img className="bg" src="/resources/img/pages/main/overview_bg.v4.webp" alt="" aria-hidden="true" />
           <span className="dim" />
           <div className="section-overview__inner">
             <header>
@@ -404,7 +409,7 @@ function Home() {
         <section id="brand" className="section-brand">
           <picture>
             <source media="(max-width: 1024px)" srcSet="/resources/img/pages/main/brand_bg_m.v4.webp" />
-            <Img className="bg" src="/resources/img/pages/main/brand_bg.v4.webp" alt="" />
+            <Img className="bg" src="/resources/img/pages/main/brand_bg.v4.webp" alt="" aria-hidden="true" />
           </picture>
           <div className="frame">
             <p className="section-brand__eyebrow">THE NATURAL NOBILITY</p>
@@ -418,7 +423,7 @@ function Home() {
         </section>
 
         <section id="contact" className="section-contact">
-          <Img className="bg" src="/resources/img/pages/main/contact_bg.v4.webp" alt="" />
+          <Img className="bg" src="/resources/img/pages/main/contact_bg.v4.webp" alt="" aria-hidden="true" />
           <h2>CONTACT US</h2>
           <div className="contact-schedule">
             <p><b>청라 아크원 푸르지오(APT) 청약 일정 — 입주자모집공고 기준</b></p>
