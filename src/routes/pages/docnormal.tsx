@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
 import { ZoomButton } from "@/components/notice";
 import { canonicalLinks, faqJsonLd, isEnHost, tx } from "@/lib/seo-host";
@@ -35,6 +35,19 @@ function DocNormalPage() {
       <div className="page_content">
         <section className="page_container">
           <GuideAnswer title={tx("청라 아크원 푸르지오 일반공급 안내 요약", META.docnormal.h1)}>
+            {isEnHost() ? null : (
+              <section className="seo-guide" aria-label="현재 청약 상태">
+                <p>아파트 청약 접수·발표(11.02~11.10)는 지난 일정입니다.</p>
+                <p>지금은 103㎡B 계약이 진행 중이고(2026.11.29 기준) 84㎡·103㎡A는 12.26(토) 선착순 계약 예정이며(무순위 결과에 따름), 오피스텔 청약은 12.7(월)입니다.</p>
+                <p>
+                  <Link to="/103b">103㎡B</Link>
+                  {" · "}
+                  <Link to="/pages/officetel">오피스텔 청약</Link>
+                  {" · "}
+                  <Link to="/pages/schedule">날짜별 일정</Link>
+                </p>
+              </section>
+            )}
             <p>{tx("청라 아크원 푸르지오 일반공급은 1순위 11.03(화), 2순위 11.04(수) 접수이며 당첨자 발표는 11.10(화)에 있었습니다. 결과는 청약홈에서 확인할 수 있습니다. 2026.10.22(목) 게시된 입주자모집공고 기준이며, 신청 전 청약홈 공고문을 확인하시기 바랍니다.", "General supply for Cheongna Ark-One Prugio is first rank on 3 Nov and second rank on 4 Nov. Winners were announced on 10 Nov. Results can be checked on Applyhome. This follows the notice posted on 22 Oct 2026. Read the Applyhome notice before you apply.")}</p>
           </GuideAnswer>
 {isEnHost() ? <NoticeEligibility /> : (

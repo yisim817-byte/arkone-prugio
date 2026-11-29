@@ -66,16 +66,8 @@ export const Route = createFileRoute("/compare")({
           description: DESC,
           url,
           inLanguage: "ko-KR",
-          dateModified: "2026-11-25",
+          dateModified: "2026-11-29",
           breadcrumb: { "@id": `${url}#breadcrumb` },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${url}#breadcrumb`,
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "홈", item: `${origin}/` },
-            { "@type": "ListItem", position: 2, name: "아파트 vs 오피스텔 비교", item: url },
-          ],
         },
         {
           "@type": "FAQPage",
@@ -138,7 +130,7 @@ function ComparePage() {
 
         <h2>고를 때 확인할 것</h2>
         <ul className="cmp-check">
-          <li>청약통장이 없거나 거주지 요건이 맞지 않으면 → 오피스텔 청약(12.7) 일정을 확인하세요.</li>
+          <li>청약통장이 없거나 거주지 요건이 맞지 않으면 → <Link to="/pages/officetel">오피스텔 청약 일정·자격</Link>을 확인하세요.</li>
           <li>103㎡B를 찾고 있다면 → 지금 계약이 진행 중이니 방문예약 후 계약 가능 동·호를 상담하세요.</li>
           <li>세금·주택 수는 보유 현황과 사용 용도에 따라 달라지므로 계약 전에 세무 전문가와 확인하세요.</li>
         </ul>

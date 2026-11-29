@@ -19,14 +19,15 @@ const EN_HOSTS = new Set<string>([]);
 const KR_SITEMAP: ReadonlyArray<readonly [string, string]> = [
   ["/", "2026-11-29"],
   ["/pages/overview", "2026-11-29"],
-  ["/compare", "2026-11-29"],
-  ["/pages/schedule", "2026-11-29"],
-  ["/103b", "2026-11-29"],
+  ["/compare", "2026-11-30"],
+  ["/pages/schedule", "2026-11-30"],
+  ["/pages/officetel", "2026-11-30"],
+  ["/103b", "2026-11-30"],
   ["/pages/location", "2026-11-13"],
-  ["/pages/contact", "2026-11-13"],
-  ["/pages/changeinfo", "2026-11-13"],
-  ["/pages/docspecial", "2026-11-29"],
-  ["/pages/docnormal", "2026-11-29"],
+  ["/pages/contact", "2026-11-30"],
+  ["/pages/changeinfo", "2026-11-30"],
+  ["/pages/docspecial", "2026-11-30"],
+  ["/pages/docnormal", "2026-11-30"],
   ["/pages/premium", "2026-11-29"],
   ["/pages/brand", "2026-11-13"],
   ["/board/news_list", "2026-11-29"],
@@ -84,6 +85,7 @@ const KR_PAGE_NAMES: Record<string, string> = {
   "/compare": "아파트 vs 오피스텔 비교",
   "/pages/compare": "아파트·오피스텔 비교",
   "/pages/schedule": "분양 일정",
+  "/pages/officetel": "오피스텔",
   "/pages/location": "입지",
   "/pages/contact": "모델하우스(견본주택) 위치",
   "/pages/changeinfo": "변경된 청약제도",
@@ -119,6 +121,7 @@ const FAQ_PATHS = new Set([
   "/pages/overview",
   "/pages/compare",
   "/pages/schedule",
+  "/pages/officetel",
   "/103b",
   "/pages/location",
   "/pages/contact",
@@ -130,6 +133,18 @@ const FAQ_PATHS = new Set([
 ]);
 const KR_PAGE_TITLES: Record<string, string> = {
   "/103b": "청라 아크원 푸르지오 103㎡B 선착순 공급 참여의향서 접수",
+  "/pages/officetel": "청라 아크원 푸르지오 오피스텔 청약 | 12.7 일정·자격·공급금액",
+};
+
+/** 화면 확인 기준일. sitemap lastmod(수정일)와 다를 때만 적는다. */
+const KR_CONFIRMED: Record<string, string> = {
+  "/pages/schedule": "2026-11-30",
+  "/pages/officetel": "2026-11-30",
+  "/pages/contact": "2026-11-30",
+  "/pages/changeinfo": "2026-11-30",
+  "/pages/docspecial": "2026-11-30",
+  "/pages/docnormal": "2026-11-30",
+  "/103b": "2026-11-29",
 };
 
 function escapeAttr(v: string): string {
@@ -148,15 +163,28 @@ function upsertMeta(html: string, attr: "property" | "name", key: string, conten
 }
 
 function pageJsonLd(path: string, en = false): string {
-  // /compare 는 라우트 head 에 WebPage+BreadcrumbList+FAQPage 를 넣는다. 여기서 한 번 더 넣지 않는다.
+  // /compare 는 라우트 head 에 WebPage+FAQPage 를 넣는다. 여기서 한 번 더 넣지 않는다.
   if (path === "/compare") return "";
   const origin = en ? EN_ORIGIN : KR_ORIGIN;
+  // 홈 WebSite·WebPage 는 라우트 head 가 화면 title 과 같은 name 으로 이미 넣는다. 여기서 같은 @id 를 다시 넣지 않는다.
+  if (path === "/" && !en) {
+    const orgOnly = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.humanekorea.co.kr/#organization",
+          name: "HUMANE KOREA",
+        },
+      ],
+    };
+    return `<script type="application/ld+json">${JSON.stringify(orgOnly).replace(/</g, "\\u003c")}</script>`;
+  }
   const names = en ? EN_PAGE_NAMES : KR_PAGE_NAMES;
   const brand = en ? "Cheongna Ark-One Prugio" : "청라 아크원 푸르지오";
-  const homeLabel = en ? "Home" : "홈";
   const url = `${origin}${path}`;
   const canon = path === "/" ? `${origin}/` : url;
-  const lastmod = KR_SITEMAP.find(([p]) => p === path)?.[1];
+  const lastmod = KR_CONFIRMED[path] ?? KR_SITEMAP.find(([p]) => p === path)?.[1];
   const org = {
     "@type": "Organization",
     "@id": "https://www.humanekorea.co.kr/#organization",
@@ -182,16 +210,9 @@ function pageJsonLd(path: string, en = false): string {
     dateModified: lastmod,
   };
   if (path !== "/") {
+    // BreadcrumbList 본문은 SubVisual JSON-LD 1개만 둔다(같은 @id 를 여기서 다시 만들지 않는다).
     webpage.breadcrumb = { "@id": `${url}#breadcrumb` };
-    graph.push(webpage, {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      isPartOf: { "@id": `${canon}#webpage` },
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeLabel, item: `${origin}/` },
-        { "@type": "ListItem", position: 2, name: names[path], item: url },
-      ],
-    });
+    graph.push(webpage);
   } else {
     graph.push(webpage);
   }
@@ -312,6 +333,28 @@ const A4_NAVER_META =
   '<meta name="naver-site-verification" content="29a3f7f67476a2262f1d585cda32ed4ef116415c" />';
 const NAVER_FILE = "/navercb4afd4b34b3cb9921b3753ba42928b5.html";
 const NAVER_FILE_BODY = "naver-site-verification: navercb4afd4b34b3cb9921b3753ba42928b5.html\n";
+
+const LLMS_A3 = `# 청라 아크원 푸르지오
+일정: 입주자모집공고 게시 2026.10.22(목) · 견본주택 별도 공지 시까지 운영 · 세부 일정은 대표번호 1833-3872로 문의
+기준일: 2026-11-30
+대표번호: 1833-3872
+- [CHEONG NA ARK-ONE PRUGIO 청라 아크원 푸르지오](https://www.xn--2w2b19sita0u67iz2mi7g.site/): 청라 아크원 푸르지오 판매 현황과 다음 일정. 103㎡B 계약 중, 오피스텔 12.7 청약, 84·103A 12.26 선착순 예정.
+- [청라 아크원 푸르지오 분양 개요 한눈에 보기](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/overview): 청라 아크원 푸르지오 사업개요·세대수. 청라동 86-1 M5BL, 지하 5~지상 49층 6개동, 아파트 868세대·오피스텔 987실, 시행 청라스마트시티·시공 대우건설.
+- [청라 아크원 푸르지오 아파트 vs 오피스텔 비교](https://www.xn--2w2b19sita0u67iz2mi7g.site/compare): 청라 아크원 푸르지오 아파트와 오피스텔 987실을 공급금액·전용면적·청약자격·일정으로 비교한 허브 페이지입니다(2026.11.29 기준).
+- [청라 아크원 푸르지오 분양 일정·청약 안내](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/schedule): 청라 아크원 푸르지오 날짜별 일정표. 오피스텔 12.4 견본주택·12.7 청약·12.11 발표, 84·103A 12.26 선착순, 아파트 청약 지난 일정까지.
+- [청라 아크원 푸르지오 오피스텔 청약](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/officetel): 청라 아크원 푸르지오 오피스텔 청약 12.7(월) 09:00~17:30. 청약통장 없이 만 19세 이상 신청, 105·121·136㎡ 공급금액과 발표·계약일 정리.
+- [청라 아크원 푸르지오 103㎡B 선착순 공급 참여의향서 접수 안내](https://www.xn--2w2b19sita0u67iz2mi7g.site/103b): 청라 아크원 푸르지오 103㎡B가 분양 일정에서 어디쯤인지 정리했습니다. 2026.11.29 기준 계약 진행 중, 동·호는 방문 상담 안내.
+- [청라 아크원 푸르지오 입지 요약](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/location): 청라 아크원 푸르지오 입지. 청라동 86-1번지 국제업무단지 M5BL, 청라하늘대교, 7호선 국제업무단지역(예정·개통 시기 미정) 등 교통·생활 환경과 근거 자료.
+- [청라 아크원 푸르지오 모델하우스(견본주택) 안내](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/contact): 청라 아크원 푸르지오 모델하우스(견본주택) 방문. 별도 공지 시까지 운영 · 대표번호 1833-3872.
+- [청라 아크원 푸르지오 청약 전 확인할 청약제도 변경 사항](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/changeinfo): 청라 아크원 푸르지오 청약 전 확인할 청약제도 변경 내용. 공급 유형·자격·청약 일정은 2026.10.22(목) 게시된 입주자모집공고 기준입니다.
+- [청라 아크원 푸르지오 특별공급 안내 요약](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/docspecial): 청라 아크원 푸르지오 특별공급 안내. 11.02(월) 접수. 자격·물량은 2026.10.22 게시 입주자모집공고와 청약홈에서 확인하세요.
+- [청라 아크원 푸르지오 일반공급 안내 요약](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/docnormal): 청라 아크원 푸르지오 일반공급 안내. 1순위 11.03(화) · 2순위 11.04(수) · 당첨자 발표 11.10(화). 2026.10.22 공고 기준.
+- [청라 아크원 푸르지오 프리미엄](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/premium): 청라 아크원 푸르지오 프리미엄. 2,911세대·실 브랜드타운, 오션·시티뷰(일부 세대), 분양가 상한제 적용, 팬트리 2개소 이상 등 사업주체 공개 상품 특징을 정리했습니다.
+- [청라 아크원 푸르지오 히스토리·주변 개발 일정](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/brand): 청라 아크원 푸르지오 히스토리. 청라 주변 개발 계획을 연도별로 정리했습니다. 일정은 예정·계획 기준이며 관계기관 사정에 따라 변경될 수 있습니다.
+- [청라 아크원 푸르지오 언론보도](https://www.xn--2w2b19sita0u67iz2mi7g.site/board/news_list): 청라 아크원 푸르지오 관련 언론보도 목록. 공급 일정·청라국제업무단지 개발 관련 기사를 언론사 원문 기준으로 정리했습니다.
+- [청라 아크원 푸르지오 홍보영상](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/video): 청라 아크원 푸르지오 홍보영상 모음입니다. 사업주체가 공개한 단지 소개 영상을 확인할 수 있으며, 상담은 대표번호 1833-3872로 문의하세요.
+- [견본주택 안내](https://www.xn--2w2b19sita0u67iz2mi7g.site/event): 청라 아크원 푸르지오 견본주택은 별도 공지 시까지 운영합니다. 방문예약은 1833-3872로 문의하세요.
+`;
 
 function isA4(event: SeoEvent): boolean {
   const raw =
@@ -456,6 +499,19 @@ export default async function seoHostMiddleware(
         location: bare + event.url.search,
         ...TEXT_HEADERS,
       },
+    });
+  }
+
+  if (path === "/llms.txt") {
+    if (!isKr(event)) {
+      return new Response(method === "HEAD" ? null : "Not Found", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8", ...TEXT_HEADERS },
+      });
+    }
+    return new Response(method === "HEAD" ? null : LLMS_A3, {
+      status: 200,
+      headers: { "content-type": "text/plain; charset=utf-8", ...TEXT_HEADERS },
     });
   }
 
