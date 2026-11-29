@@ -37,7 +37,19 @@ function DocSpecialPage() {
           <GuideAnswer title={tx("청라 아크원 푸르지오 특별공급 안내 요약", META.docspecial.h1)}>
             <p>{tx("청라 아크원 푸르지오 특별공급은 11.02(월) 접수입니다. 유형별 공급 물량과 자격은 2026.10.22(목) 게시된 입주자모집공고 기준이며, 신청 전 청약홈 공고문을 확인하시기 바랍니다.", "Special supply for Cheongna Ark-One Prugio is accepted on 2 Nov. Volumes and eligibility follow the notice posted on 22 Oct 2026. Read the Applyhome notice before you apply.")}</p>
           </GuideAnswer>
-          <NoticeSpecial />
+{isEnHost() ? <NoticeSpecial /> : (
+          <section className="seo-guide seo-guide-detail" aria-label="특별공급 진행 단계">
+            <h2 className="seo-guide__subtitle">특별공급 진행 단계 (모두 진행됨)</h2>
+            <ol>
+              <li>입주자모집공고 게시 2026.10.22(목)</li>
+              <li>특별공급 접수 11.02(월)</li>
+              <li>당첨자 발표 11.10(화)</li>
+              <li>당첨자 서류접수 11.12(목)~11.16(월)</li>
+              <li>정당계약 11.22(일)~11.24(화)</li>
+            </ol>
+            <p>유형별 공급 물량과 자격은 입주자모집공고문(청약홈)에서 확인할 수 있습니다. 특별공급은 1세대당 평생 1회로 제한됩니다.</p>
+          </section>
+          )}
           <figure>
             <img src={src} alt="청라 아크원 푸르지오 기관추천·다자녀·신혼·생애최초 자격표가 있는 특별공급 안내문" {...imgDims(src)} data-dims="" />
           </figure>
