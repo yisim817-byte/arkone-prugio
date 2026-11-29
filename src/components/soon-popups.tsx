@@ -68,10 +68,12 @@ function Officetel({ open, close, closeRef }: { open: boolean; close: () => void
     <div id="popup_soon_officetel" className="popup_soon popup_soon--officetel" hidden={!open} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="popup_soon__dialog" role="dialog" aria-modal="true" aria-labelledby="popup_soon_officetel_title">
         <div className="popup_soon__bg">
+          {open ? (
           <picture>
             <source media="(max-width: 1024px)" srcSet="/official/soon/officetel_bg_m.png" />
-            <img src="/official/soon/officetel_bg.png" alt="" />
+            <img src="/official/soon/officetel_bg.png" alt="" loading="lazy" decoding="async" />
           </picture>
+          ) : null}
         </div>
         <div className="popup_soon__content">
           <p className="popup_soon__logo"><img src="/official/soon/logo.svg" alt="청라 아크원 푸르지오 PRUGIO 로고" width={257} height={45} /></p>
@@ -104,10 +106,12 @@ function Commercial({ open, close, closeRef }: { open: boolean; close: () => voi
     <div id="popup_soon_commercial" className="popup_soon popup_soon--commercial" hidden={!open} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="popup_soon__dialog" role="dialog" aria-modal="true" aria-labelledby="popup_soon_commercial_title">
         <div className="popup_soon__bg">
+          {open ? (
           <picture>
             <source media="(max-width: 1024px)" srcSet="/official/soon/commercial_bg_m.png" />
-            <img src="/official/soon/commercial_bg.png" alt="" />
+            <img src="/official/soon/commercial_bg.png" alt="" loading="lazy" decoding="async" />
           </picture>
+          ) : null}
         </div>
         <div className="popup_soon__content">
           <p className="popup_soon__logo"><img src="/official/soon/logo.svg" alt="청라 아크원 푸르지오 PRUGIO 로고" width={257} height={45} /></p>

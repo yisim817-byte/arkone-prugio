@@ -71,11 +71,18 @@ function Home() {
   const [intro, setIntro] = useState(true);
   const [video, setVideo] = useState(false);
   const [active, setActive] = useState("hero");
+  const [heroSrc, setHeroSrc] = useState<string | null>(null);
 
   useEffect(() => {
     const t = window.setTimeout(() => setIntro(false), 3800);
     return () => window.clearTimeout(t);
   }, []);
+
+  useEffect(() => {
+    if (intro) return;
+    const mobile = window.matchMedia("(max-width: 1024px)").matches;
+    setHeroSrc(mobile ? "/resources/img/pages/main/hero_video_m.mp4?v=20261129b" : "/resources/img/pages/main/hero_video.mp4?v=20261129b");
+  }, [intro]);
 
   useEffect(() => {
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -98,7 +105,7 @@ function Home() {
       {intro ? (
         <section className="intro" aria-label="청라 아크원 푸르지오 인트로">
           <video autoPlay muted loop playsInline>
-            <source src="/resources/img/pages/main/intro_video.mp4" type="video/mp4" />
+            <source src="/resources/img/pages/main/intro_video.mp4?v=20261129b" type="video/mp4" />
           </video>
           <div className="intro__copy">
             <p className="intro__phrase">청라국제업무단지 M5블록</p>
@@ -131,12 +138,7 @@ function Home() {
               <source media="(max-width: 1024px)" srcSet="/resources/img/pages/main/hero_bg_m.v4.webp" />
               <img src="/resources/img/pages/main/hero_bg.v4.webp" alt="청라 아크원 푸르지오 단지 투시도(CG)" {...imgDims("/resources/img/pages/main/hero_bg.v4.webp")} data-dims="" />
             </picture>
-            <video className="pc-only" autoPlay muted loop playsInline>
-              <source src="/resources/img/pages/main/hero_video.mp4" type="video/mp4" />
-            </video>
-            <video className="m-only" autoPlay muted loop playsInline>
-              <source src="/resources/img/pages/main/hero_video_m.mp4" type="video/mp4" />
-            </video>
+            {heroSrc ? <video autoPlay muted loop playsInline src={heroSrc} /> : null}
           </div>
           <span className="hero__dim" />
           <div className="hero__copy">
