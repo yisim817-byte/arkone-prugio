@@ -12,7 +12,8 @@ export const OFFICIAL_PAGES_CSS = "/official-pages/official-pages.css?v=20261130
 
 /* VR(항공VR · E-모델하우스)은 공식 서버가 VR 파일을 바깥에 내주지 않고(바깥 도메인 iframe 도 막음) 아직 원본이 없다.
    원본 VR 파일을 public/vr/vr-air/ · public/vr/vtour/ 에 올리면 VR_READY 를 true 로 바꾼다. 그 전에는 빈 화면 대신 안내를 보인다. */
-export const VR_READY = false;
+import { VR_READY } from "@/lib/vr";
+export { VR_READY };
 const VR_HOLD =
   '<div class="vr-hold" role="note"><p class="vr-hold__title">VR 화면 준비 중</p>' +
   '<p class="vr-hold__text">모델하우스에 방문하시거나 대표번호 <a href="tel:18333872">1833-3872</a>로 문의해 주세요.</p></div>';

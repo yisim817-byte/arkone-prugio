@@ -1,4 +1,5 @@
 import { isArkoneEnHost } from "@/lib/seo-host";
+import { VR_READY } from "@/lib/vr";
 export const SITE_NAME = "청라 아크원 푸르지오";
 export const SITE_PHONE = "1833-3872";
 export const SITE_PHONE_DIGITS = SITE_PHONE.replace(/\D/g, "");
@@ -171,11 +172,13 @@ export const NAV_ARKONE_EN: NavItem[] = [
     { krName: "커뮤니티", enName: "Community", to: "/pages/community" },
     { krName: "시스템", enName: "System", to: "/pages/system" },
     { krName: "단지/동호수배치도", enName: "Dongho", to: "/pages/dongho" },
+    ...(VR_READY ? [{ krName: "항공VR", enName: "Air VR", to: "/pages/airvr" }] : []),
     { krName: "이동통신설비 협의결과서", enName: "Telecom", to: "/pages/comm_results" },
   ] },
   { krName: "아파트", enName: "APT", to: "/pages/unit", children: [
     { krName: "세대안내", enName: "Units", to: "/pages/unit", children: [
       { krName: "평면정보", enName: "Plans", to: "/pages/unit" },
+      ...(VR_READY ? [{ krName: "E-모델하우스", enName: "E-Model House", to: "/pages/emodelhouse" }] : []),
       { krName: "라이프업", enName: "Life Up", to: "/pages/lifeup" },
       { krName: "인테리어", enName: "Interior", to: "/pages/interior" },
       { krName: "마감재리스트", enName: "Texture", to: "/pages/texture" },
