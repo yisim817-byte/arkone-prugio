@@ -23,7 +23,25 @@
     var p = path();
     var rows = [];
     var menuHtml = '';
-    if (MODE === 'staff') {
+    // 작업지시서 34: arkone-prugio.site(미리보기는 ak_host=en 쿠키) 전용 첫 줄
+    var EN = /(^|\.)arkone-prugio\.site$/i.test(location.hostname) || (/\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) && /(?:^|;\s*)ak_host=en(?:;|$)/.test(document.cookie));
+    if (MODE !== 'staff' && EN) {
+      var cpn = !pastKst(2026, 12, 5, 23, 59, 59);
+      var fc = !pastKst(2026, 12, 26, 23, 59, 59);
+      var aHref = fc ? '/register?product=apt&src=fcfs1226' : '/register?product=apt';
+      var lead = cpn
+        ? '<span class="pc">사전고객등록·방문고객등록 후 모델하우스 방문 시 </span><span class="mo">사전고객등록 · 방문 시 </span><b>스타벅스 커피 쿠폰 증정</b> (~12.5 토)'
+        : '<span class="pc">청라 아크원 푸르지오 </span>사전고객등록 · 방문고객등록';
+      rows.push({
+        cls: 'pob-lg pob-lg--split pob-lg--en',
+        html: '<span class="pob-lg__txt">' + lead + '</span>' +
+          '<span class="pob-lg__btns pob-lg__btns--en">' +
+          '<a class="pob-btn pob-btn--gold" href="' + aHref + '">아파트<span class="pc"> 사전고객등록</span></a>' +
+          '<a class="pob-btn pob-btn--gold" href="/register?product=officetel">오피스텔<span class="pc"> 사전고객등록</span></a>' +
+          '<a class="pob-btn pob-btn--gold" href="/register?product=commercial">상가<span class="pc"> 사전고객등록</span></a>' +
+          '<a class="pob-btn" href="/visit">방문고객등록</a></span>'
+      });
+    } else if (MODE === 'staff') {
       if (p !== '/visit') {
         rows.push({ cls: 'pob-lg', href: TEL, text: '전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정 · ' + PHONE + ' ›' });
       }
@@ -70,6 +88,8 @@
       + '#plan-open-bar .pob-btn, #plan-open-bar button.pob-btn{display:inline-flex;align-items:center;justify-content:center;width:auto;height:30px;min-height:30px;padding:0 14px;border:0;border-radius:15px;background:#e9e3d6;color:#1c2b28;font-size:13px;font-weight:700;white-space:nowrap;line-height:1;cursor:pointer;font-family:inherit;text-decoration:none}'
       + '#plan-open-bar .pob-btn--sel{background:#e8c98f}'
       + '#plan-open-bar .mo{display:none}'
+      + '#plan-open-bar .pob-lg__btns--en{gap:6px}#plan-open-bar .pob-btn--gold{background:#e8c98f}'
+      + '@media(max-width:768px){#plan-open-bar .pob-lg--en{flex-direction:column;align-items:stretch;gap:6px;padding:8px 40px 8px 12px}#plan-open-bar .pob-lg--en .pob-lg__txt{text-align:left;font-size:12px}#plan-open-bar .pob-lg__btns--en{display:grid;grid-template-columns:auto auto auto 1fr;gap:5px}#plan-open-bar .pob-lg__btns--en .pob-btn{padding:0 9px;font-size:12px;height:30px}}'
       + '#plan-open-bar .pob-sel{position:relative}'
       + '#plan-open-bar .pob-menu{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:300px;background:#fff;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);color:#1c2b28;z-index:2;text-align:left}'
       + '#plan-open-bar .pob-menu[hidden]{display:none}'

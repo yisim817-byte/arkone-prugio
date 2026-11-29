@@ -1,3 +1,4 @@
+import { isArkoneEnHost } from "@/lib/seo-host";
 export const SITE_NAME = "청라 아크원 푸르지오";
 export const SITE_PHONE = "1833-3872";
 export const SITE_PHONE_DIGITS = SITE_PHONE.replace(/\D/g, "");
@@ -146,5 +147,89 @@ function matchesPath(item: { to: string; children?: NavChild[] }, pathname: stri
 }
 
 export function navForPath(pathname: string) {
-  return NAV.find((item) => matchesPath(item, pathname));
+  return navFor().find((item) => matchesPath(item, pathname));
 }
+
+// ─────────────────────────────────────────────────────────────
+// 작업지시서 34: arkone-prugio.site 메뉴 = 공식 홈페이지 메뉴와 같은 순서·이름.
+// 공식과 다른 곳은 두 곳뿐: ① 홍보센터 「관심고객등록」 자리 → 「방문예약」(/visit)  ② 아파트 › 분양안내 맨 앞 「103㎡B 선착순 신청」
+export const NAV_ARKONE_EN: NavItem[] = [
+  { krName: "사업안내", enName: "OVERVIEW", to: "/pages/overview", children: [
+    { krName: "사업개요", enName: "Overview", to: "/pages/overview" },
+    { krName: "입지환경", enName: "Location", to: "/pages/location" },
+    { krName: "프리미엄", enName: "Premium", to: "/pages/premium" },
+  ] },
+  { krName: "청약안내", enName: "INFORMATION", to: "/pages/internetinfo", children: [
+    { krName: "인터넷 청약 안내", enName: "Internet", to: "/pages/internetinfo" },
+    { krName: "변경된 청약제도", enName: "Change", to: "/pages/changeinfo" },
+    { krName: "특별공급 안내", enName: "Special", to: "/pages/docspecial" },
+    { krName: "일반공급 안내", enName: "General", to: "/pages/docnormal" },
+  ] },
+  { krName: "단지안내", enName: "COMPLEX", to: "/pages/masterplan", children: [
+    { krName: "단지설계/단지조경", enName: "Masterplan", to: "/pages/masterplan" },
+    { krName: "커뮤니티", enName: "Community", to: "/pages/community" },
+    { krName: "시스템", enName: "System", to: "/pages/system" },
+    { krName: "단지/동호수배치도", enName: "Dongho", to: "/pages/dongho" },
+    { krName: "항공VR", enName: "Air VR", to: "/pages/airvr" },
+    { krName: "이동통신설비 협의결과서", enName: "Telecom", to: "/pages/comm_results" },
+  ] },
+  { krName: "아파트", enName: "APT", to: "/pages/unit", children: [
+    { krName: "세대안내", enName: "Units", to: "/pages/unit", children: [
+      { krName: "평면정보", enName: "Plans", to: "/pages/unit" },
+      { krName: "E-모델하우스", enName: "E-Model House", to: "/pages/emodelhouse" },
+      { krName: "라이프업", enName: "Life Up", to: "/pages/lifeup" },
+      { krName: "인테리어", enName: "Interior", to: "/pages/interior" },
+      { krName: "마감재리스트", enName: "Texture", to: "/pages/texture" },
+    ] },
+    { krName: "분양안내", enName: "Sales", to: "/pages/calendar", children: [
+      { krName: "103㎡B 선착순 신청", enName: "103B", to: "/register?product=apt&src=b103" },
+      { krName: "분양일정", enName: "Calendar", to: "/pages/calendar" },
+      { krName: "공급내역", enName: "Supply", to: "/pages/supply" },
+      { krName: "모집공고", enName: "Notice", to: "/pages/gonggo" },
+      { krName: "서류제출안내(특별공급)", enName: "Docs Special", to: "/pages/docspecial_apt" },
+      { krName: "서류제출안내(일반공급)", enName: "Docs General", to: "/pages/docnormal_apt" },
+    ] },
+    { krName: "계약안내", enName: "Contract", to: "/pages/contract_apt", children: [
+      { krName: "계약안내문", enName: "Contract", to: "/pages/contract_apt" },
+      { krName: "인지세안내문", enName: "Stamp Tax", to: "/pages/contract_stamptax" },
+      { krName: "자금조달계획서", enName: "Financing", to: "/pages/contract_financing" },
+    ] },
+  ] },
+  { krName: "오피스텔", enName: "OT", to: "#popup_soon_officetel", children: [] },
+  { krName: "홍보센터", enName: "MEDIA", to: "/visit", children: [
+    { krName: "방문예약", enName: "Visit", to: "/visit" },
+    { krName: "오시는길", enName: "Contact", to: "/pages/contact" },
+    { krName: "언론보도", enName: "News", to: "/board/news_list" },
+    { krName: "홍보영상", enName: "Video", to: "/pages/video" },
+  ] },
+];
+
+/** 지금 도메인의 메뉴: arkone-prugio.site 는 공식과 같은 메뉴, 그 밖은 기존 메뉴 */
+export function navFor(): NavItem[] {
+  return isArkoneEnHost() ? NAV_ARKONE_EN : NAV;
+}
+
+// 작업지시서 34: 새 상세페이지 머리(공식과 같은 영문 제목 · 한글 이름)
+Object.assign(PAGE_META, {
+  "/pages/internetinfo": { en: "INFORMATION", kr: "인터넷 청약 안내", parentKr: "청약안내", parentEn: "INFORMATION" },
+  "/pages/masterplan": { en: "COMPLEX", kr: "단지설계/단지조경", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/community": { en: "COMPLEX", kr: "커뮤니티", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/system": { en: "COMPLEX", kr: "시스템", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/dongho": { en: "COMPLEX", kr: "단지/동호수배치도", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/airvr": { en: "COMPLEX", kr: "항공VR", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/comm_results": { en: "COMPLEX", kr: "이동통신설비 협의결과서", parentKr: "단지안내", parentEn: "COMPLEX" },
+  "/pages/unit": { en: "INFORMATION", kr: "평면정보", parentKr: "아파트", parentEn: "APT" },
+  "/pages/emodelhouse": { en: "INFORMATION", kr: "E-모델하우스", parentKr: "아파트", parentEn: "APT" },
+  "/pages/display": { en: "INFORMATION", kr: "E-모델하우스", parentKr: "아파트", parentEn: "APT" },
+  "/pages/lifeup": { en: "INFORMATION", kr: "라이프업", parentKr: "아파트", parentEn: "APT" },
+  "/pages/interior": { en: "INFORMATION", kr: "인테리어", parentKr: "아파트", parentEn: "APT" },
+  "/pages/texture": { en: "INFORMATION", kr: "마감재리스트", parentKr: "아파트", parentEn: "APT" },
+  "/pages/calendar": { en: "NOTICE", kr: "분양일정", parentKr: "아파트", parentEn: "APT" },
+  "/pages/supply": { en: "NOTICE", kr: "공급내역", parentKr: "아파트", parentEn: "APT" },
+  "/pages/gonggo": { en: "NOTICE", kr: "모집공고", parentKr: "아파트", parentEn: "APT" },
+  "/pages/docspecial_apt": { en: "NOTICE", kr: "서류제출안내(특별공급)", parentKr: "아파트", parentEn: "APT" },
+  "/pages/docnormal_apt": { en: "NOTICE", kr: "서류제출안내(일반공급)", parentKr: "아파트", parentEn: "APT" },
+  "/pages/contract_apt": { en: "NOTICE", kr: "계약안내문", parentKr: "아파트", parentEn: "APT" },
+  "/pages/contract_stamptax": { en: "NOTICE", kr: "인지세안내문", parentKr: "아파트", parentEn: "APT" },
+  "/pages/contract_financing": { en: "NOTICE", kr: "자금조달계획서", parentKr: "아파트", parentEn: "APT" },
+});

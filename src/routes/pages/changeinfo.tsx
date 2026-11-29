@@ -7,6 +7,8 @@ import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide"
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
 
+import { OfficialMirror } from "@/components/official-mirror";
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 const FAQ_KO: GuideFaq[] = [
   { q: "바뀐 청약 일정은 무엇을 기준으로 하나요?", a: "청라 아크원 푸르지오 청약 일정은 2026.10.22에 게시된 입주자모집공고 기준입니다. 특별공급은 11.02이고 1순위는 11.03이며 2순위는 11.04입니다." },
   { q: "분양가 상한제 적용 단지인가요?", a: "청라 아크원 푸르지오 아파트는 분양가 상한제가 적용됩니다. 예상 가격이나 시세는 적지 않습니다." },
@@ -16,7 +18,8 @@ const FAQ_KO: GuideFaq[] = [
 ];
 
 export const Route = createFileRoute("/pages/changeinfo")({
-  component: ChangeInfoPage,
+  // 작업지시서 34: arkone-prugio.site 는 공식 홈페이지와 같은 화면(src/official-pages/changeinfo.html)
+  component: () => (isArkoneEnHostWo34() ? <OfficialMirror slug="changeinfo" path="/pages/changeinfo" /> : <ChangeInfoPage />),
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 청약제도 변경사항 | 청약안내", META.changeinfo.title) },

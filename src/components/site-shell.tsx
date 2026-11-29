@@ -8,6 +8,7 @@ import { SoonPopups } from "@/components/soon-popups";
 import { PhaseBand } from "@/components/phase-band";
 import { SITE_TEL_HREF } from "@/lib/site-data";
 
+import { isArkoneEnHost } from "@/lib/seo-host";
 type Props = {
   children: ReactNode;
   home?: boolean;
@@ -30,7 +31,7 @@ export function SiteShell({ children, home, path }: Props) {
       {path !== "/register" ? (
         <div className="quick-mo">
           <a href={SITE_TEL_HREF}>전화상담 1833-3872</a>
-          <Link to="/register">사전고객등록</Link>
+          {isArkoneEnHost() ? <a href="/register?product=apt&src=b103">103㎡B 선착순 신청</a> : <Link to="/register">사전고객등록</Link>}
         </div>
       ) : null}
     </div>

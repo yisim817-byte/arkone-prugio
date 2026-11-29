@@ -23,6 +23,7 @@ export const Route = createFileRoute("/register")({
 
 function RegisterPage() {
   const [fcfs, setFcfs] = useState(false);
+  const [b103, setB103] = useState(false);
   // 작업지시서 13 · 4-1: 옛 방문예약 주소(/register?visit=1, #visit)는 방문예약 전용 페이지로 보낸다.
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -30,6 +31,8 @@ function RegisterPage() {
     const title = PRODUCT_TITLE[params.get("product") || ""];
     if (title) document.title = `${title} | 청라 아크원 푸르지오`;
     setFcfs(params.get("src") === "fcfs1226");
+    // 작업지시서 34: 103㎡B 선착순 신청
+    if (params.get("src") === "b103") { setB103(true); document.title = "103㎡B 선착순 신청 | 청라 아크원 푸르지오"; }
   }, []);
   return (
     <SiteShell path="/register">
@@ -53,6 +56,7 @@ function RegisterPage() {
           </aside>
           <div>
             {fcfs ? <p role="note" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #C3395A", background: "#fdecef", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>12.26(토) 아파트 선착순 계약 예정 · 선착순 고객등록은 아파트 사전고객등록으로 접수됩니다.</p> : null}
+            {b103 ? <p role="note" data-b103-note="" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #004B45", background: "#eef5f3", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>103㎡B 선착순 신청 · 신청하시면 1833-3872에서 연락드려 계약 가능한 동·호와 방문 일정을 안내합니다. 선착순 신청은 계약이 아닙니다.</p> : null}
             <RegisterForm />
           </div>
         </section>

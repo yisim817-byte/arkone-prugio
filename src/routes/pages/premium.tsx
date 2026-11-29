@@ -5,8 +5,11 @@ import { canonicalLinks, tx } from "@/lib/seo-host";
 import { META } from "@/lib/i18n/en";
 import { imgDims } from "@/components/img";
 
+import { OfficialMirror } from "@/components/official-mirror";
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 export const Route = createFileRoute("/pages/premium")({
-  component: PremiumPage,
+  // 작업지시서 34: arkone-prugio.site 는 공식 홈페이지와 같은 화면(src/official-pages/premium.html)
+  component: () => (isArkoneEnHostWo34() ? <OfficialMirror slug="premium" path="/pages/premium" /> : <PremiumPage />),
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 프리미엄 | 상품 특징 안내", META.premium.title) },

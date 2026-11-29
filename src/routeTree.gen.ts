@@ -17,17 +17,38 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VisitRouteImport } from './routes/visit'
 import { Route as BoardNews_listRouteImport } from './routes/board/news_list'
+import { Route as PagesAirvrRouteImport } from './routes/pages/airvr'
 import { Route as PagesBrandRouteImport } from './routes/pages/brand'
+import { Route as PagesCalendarRouteImport } from './routes/pages/calendar'
 import { Route as PagesChangeinfoRouteImport } from './routes/pages/changeinfo'
+import { Route as PagesComm_resultsRouteImport } from './routes/pages/comm_results'
+import { Route as PagesCommunityRouteImport } from './routes/pages/community'
 import { Route as PagesCompareRouteImport } from './routes/pages/compare'
 import { Route as PagesContactRouteImport } from './routes/pages/contact'
+import { Route as PagesContract_aptRouteImport } from './routes/pages/contract_apt'
+import { Route as PagesContract_financingRouteImport } from './routes/pages/contract_financing'
+import { Route as PagesContract_stamptaxRouteImport } from './routes/pages/contract_stamptax'
+import { Route as PagesDisplayRouteImport } from './routes/pages/display'
 import { Route as PagesDocnormalRouteImport } from './routes/pages/docnormal'
+import { Route as PagesDocnormal_aptRouteImport } from './routes/pages/docnormal_apt'
 import { Route as PagesDocspecialRouteImport } from './routes/pages/docspecial'
+import { Route as PagesDocspecial_aptRouteImport } from './routes/pages/docspecial_apt'
+import { Route as PagesDonghoRouteImport } from './routes/pages/dongho'
+import { Route as PagesEmodelhouseRouteImport } from './routes/pages/emodelhouse'
+import { Route as PagesGonggoRouteImport } from './routes/pages/gonggo'
+import { Route as PagesInteriorRouteImport } from './routes/pages/interior'
+import { Route as PagesInternetinfoRouteImport } from './routes/pages/internetinfo'
+import { Route as PagesLifeupRouteImport } from './routes/pages/lifeup'
 import { Route as PagesLocationRouteImport } from './routes/pages/location'
+import { Route as PagesMasterplanRouteImport } from './routes/pages/masterplan'
 import { Route as PagesOverviewRouteImport } from './routes/pages/overview'
 import { Route as PagesPlansRouteImport } from './routes/pages/plans'
 import { Route as PagesPremiumRouteImport } from './routes/pages/premium'
 import { Route as PagesScheduleRouteImport } from './routes/pages/schedule'
+import { Route as PagesSupplyRouteImport } from './routes/pages/supply'
+import { Route as PagesSystemRouteImport } from './routes/pages/system'
+import { Route as PagesTextureRouteImport } from './routes/pages/texture'
+import { Route as PagesUnitRouteImport } from './routes/pages/unit'
 import { Route as PagesVideoRouteImport } from './routes/pages/video'
 
 const IndexRoute = IndexRouteImport.update({
@@ -70,14 +91,34 @@ const BoardNews_listRoute = BoardNews_listRouteImport.update({
   path: '/board/news_list',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesAirvrRoute = PagesAirvrRouteImport.update({
+  id: '/pages/airvr',
+  path: '/pages/airvr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesBrandRoute = PagesBrandRouteImport.update({
   id: '/pages/brand',
   path: '/pages/brand',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesCalendarRoute = PagesCalendarRouteImport.update({
+  id: '/pages/calendar',
+  path: '/pages/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesChangeinfoRoute = PagesChangeinfoRouteImport.update({
   id: '/pages/changeinfo',
   path: '/pages/changeinfo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesComm_resultsRoute = PagesComm_resultsRouteImport.update({
+  id: '/pages/comm_results',
+  path: '/pages/comm_results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesCommunityRoute = PagesCommunityRouteImport.update({
+  id: '/pages/community',
+  path: '/pages/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesCompareRoute = PagesCompareRouteImport.update({
@@ -90,9 +131,34 @@ const PagesContactRoute = PagesContactRouteImport.update({
   path: '/pages/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesContract_aptRoute = PagesContract_aptRouteImport.update({
+  id: '/pages/contract_apt',
+  path: '/pages/contract_apt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesContract_financingRoute = PagesContract_financingRouteImport.update({
+  id: '/pages/contract_financing',
+  path: '/pages/contract_financing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesContract_stamptaxRoute = PagesContract_stamptaxRouteImport.update({
+  id: '/pages/contract_stamptax',
+  path: '/pages/contract_stamptax',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesDisplayRoute = PagesDisplayRouteImport.update({
+  id: '/pages/display',
+  path: '/pages/display',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesDocnormalRoute = PagesDocnormalRouteImport.update({
   id: '/pages/docnormal',
   path: '/pages/docnormal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesDocnormal_aptRoute = PagesDocnormal_aptRouteImport.update({
+  id: '/pages/docnormal_apt',
+  path: '/pages/docnormal_apt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesDocspecialRoute = PagesDocspecialRouteImport.update({
@@ -100,9 +166,49 @@ const PagesDocspecialRoute = PagesDocspecialRouteImport.update({
   path: '/pages/docspecial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesDocspecial_aptRoute = PagesDocspecial_aptRouteImport.update({
+  id: '/pages/docspecial_apt',
+  path: '/pages/docspecial_apt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesDonghoRoute = PagesDonghoRouteImport.update({
+  id: '/pages/dongho',
+  path: '/pages/dongho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesEmodelhouseRoute = PagesEmodelhouseRouteImport.update({
+  id: '/pages/emodelhouse',
+  path: '/pages/emodelhouse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesGonggoRoute = PagesGonggoRouteImport.update({
+  id: '/pages/gonggo',
+  path: '/pages/gonggo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesInteriorRoute = PagesInteriorRouteImport.update({
+  id: '/pages/interior',
+  path: '/pages/interior',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesInternetinfoRoute = PagesInternetinfoRouteImport.update({
+  id: '/pages/internetinfo',
+  path: '/pages/internetinfo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesLifeupRoute = PagesLifeupRouteImport.update({
+  id: '/pages/lifeup',
+  path: '/pages/lifeup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesLocationRoute = PagesLocationRouteImport.update({
   id: '/pages/location',
   path: '/pages/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesMasterplanRoute = PagesMasterplanRouteImport.update({
+  id: '/pages/masterplan',
+  path: '/pages/masterplan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesOverviewRoute = PagesOverviewRouteImport.update({
@@ -125,6 +231,26 @@ const PagesScheduleRoute = PagesScheduleRouteImport.update({
   path: '/pages/schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesSupplyRoute = PagesSupplyRouteImport.update({
+  id: '/pages/supply',
+  path: '/pages/supply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesSystemRoute = PagesSystemRouteImport.update({
+  id: '/pages/system',
+  path: '/pages/system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesTextureRoute = PagesTextureRouteImport.update({
+  id: '/pages/texture',
+  path: '/pages/texture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesUnitRoute = PagesUnitRouteImport.update({
+  id: '/pages/unit',
+  path: '/pages/unit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesVideoRoute = PagesVideoRouteImport.update({
   id: '/pages/video',
   path: '/pages/video',
@@ -140,17 +266,38 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
   '/board/news_list': typeof BoardNews_listRoute
+  '/pages/airvr': typeof PagesAirvrRoute
   '/pages/brand': typeof PagesBrandRoute
+  '/pages/calendar': typeof PagesCalendarRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/comm_results': typeof PagesComm_resultsRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
+  '/pages/contract_apt': typeof PagesContract_aptRoute
+  '/pages/contract_financing': typeof PagesContract_financingRoute
+  '/pages/contract_stamptax': typeof PagesContract_stamptaxRoute
+  '/pages/display': typeof PagesDisplayRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
+  '/pages/docnormal_apt': typeof PagesDocnormal_aptRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
+  '/pages/docspecial_apt': typeof PagesDocspecial_aptRoute
+  '/pages/dongho': typeof PagesDonghoRoute
+  '/pages/emodelhouse': typeof PagesEmodelhouseRoute
+  '/pages/gonggo': typeof PagesGonggoRoute
+  '/pages/interior': typeof PagesInteriorRoute
+  '/pages/internetinfo': typeof PagesInternetinfoRoute
+  '/pages/lifeup': typeof PagesLifeupRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/masterplan': typeof PagesMasterplanRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
   '/pages/schedule': typeof PagesScheduleRoute
+  '/pages/supply': typeof PagesSupplyRoute
+  '/pages/system': typeof PagesSystemRoute
+  '/pages/texture': typeof PagesTextureRoute
+  '/pages/unit': typeof PagesUnitRoute
   '/pages/video': typeof PagesVideoRoute
 }
 export interface FileRoutesByTo {
@@ -162,17 +309,38 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
   '/board/news_list': typeof BoardNews_listRoute
+  '/pages/airvr': typeof PagesAirvrRoute
   '/pages/brand': typeof PagesBrandRoute
+  '/pages/calendar': typeof PagesCalendarRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/comm_results': typeof PagesComm_resultsRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
+  '/pages/contract_apt': typeof PagesContract_aptRoute
+  '/pages/contract_financing': typeof PagesContract_financingRoute
+  '/pages/contract_stamptax': typeof PagesContract_stamptaxRoute
+  '/pages/display': typeof PagesDisplayRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
+  '/pages/docnormal_apt': typeof PagesDocnormal_aptRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
+  '/pages/docspecial_apt': typeof PagesDocspecial_aptRoute
+  '/pages/dongho': typeof PagesDonghoRoute
+  '/pages/emodelhouse': typeof PagesEmodelhouseRoute
+  '/pages/gonggo': typeof PagesGonggoRoute
+  '/pages/interior': typeof PagesInteriorRoute
+  '/pages/internetinfo': typeof PagesInternetinfoRoute
+  '/pages/lifeup': typeof PagesLifeupRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/masterplan': typeof PagesMasterplanRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
   '/pages/schedule': typeof PagesScheduleRoute
+  '/pages/supply': typeof PagesSupplyRoute
+  '/pages/system': typeof PagesSystemRoute
+  '/pages/texture': typeof PagesTextureRoute
+  '/pages/unit': typeof PagesUnitRoute
   '/pages/video': typeof PagesVideoRoute
 }
 export interface FileRoutesById {
@@ -185,17 +353,38 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
   '/board/news_list': typeof BoardNews_listRoute
+  '/pages/airvr': typeof PagesAirvrRoute
   '/pages/brand': typeof PagesBrandRoute
+  '/pages/calendar': typeof PagesCalendarRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/comm_results': typeof PagesComm_resultsRoute
+  '/pages/community': typeof PagesCommunityRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
+  '/pages/contract_apt': typeof PagesContract_aptRoute
+  '/pages/contract_financing': typeof PagesContract_financingRoute
+  '/pages/contract_stamptax': typeof PagesContract_stamptaxRoute
+  '/pages/display': typeof PagesDisplayRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
+  '/pages/docnormal_apt': typeof PagesDocnormal_aptRoute
   '/pages/docspecial': typeof PagesDocspecialRoute
+  '/pages/docspecial_apt': typeof PagesDocspecial_aptRoute
+  '/pages/dongho': typeof PagesDonghoRoute
+  '/pages/emodelhouse': typeof PagesEmodelhouseRoute
+  '/pages/gonggo': typeof PagesGonggoRoute
+  '/pages/interior': typeof PagesInteriorRoute
+  '/pages/internetinfo': typeof PagesInternetinfoRoute
+  '/pages/lifeup': typeof PagesLifeupRoute
   '/pages/location': typeof PagesLocationRoute
+  '/pages/masterplan': typeof PagesMasterplanRoute
   '/pages/overview': typeof PagesOverviewRoute
   '/pages/plans': typeof PagesPlansRoute
   '/pages/premium': typeof PagesPremiumRoute
   '/pages/schedule': typeof PagesScheduleRoute
+  '/pages/supply': typeof PagesSupplyRoute
+  '/pages/system': typeof PagesSystemRoute
+  '/pages/texture': typeof PagesTextureRoute
+  '/pages/unit': typeof PagesUnitRoute
   '/pages/video': typeof PagesVideoRoute
 }
 export interface FileRouteTypes {
@@ -209,17 +398,38 @@ export interface FileRouteTypes {
     | '/register'
     | '/visit'
     | '/board/news_list'
+    | '/pages/airvr'
     | '/pages/brand'
+    | '/pages/calendar'
     | '/pages/changeinfo'
+    | '/pages/comm_results'
+    | '/pages/community'
     | '/pages/compare'
     | '/pages/contact'
+    | '/pages/contract_apt'
+    | '/pages/contract_financing'
+    | '/pages/contract_stamptax'
+    | '/pages/display'
     | '/pages/docnormal'
+    | '/pages/docnormal_apt'
     | '/pages/docspecial'
+    | '/pages/docspecial_apt'
+    | '/pages/dongho'
+    | '/pages/emodelhouse'
+    | '/pages/gonggo'
+    | '/pages/interior'
+    | '/pages/internetinfo'
+    | '/pages/lifeup'
     | '/pages/location'
+    | '/pages/masterplan'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
     | '/pages/schedule'
+    | '/pages/supply'
+    | '/pages/system'
+    | '/pages/texture'
+    | '/pages/unit'
     | '/pages/video'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -231,17 +441,38 @@ export interface FileRouteTypes {
     | '/register'
     | '/visit'
     | '/board/news_list'
+    | '/pages/airvr'
     | '/pages/brand'
+    | '/pages/calendar'
     | '/pages/changeinfo'
+    | '/pages/comm_results'
+    | '/pages/community'
     | '/pages/compare'
     | '/pages/contact'
+    | '/pages/contract_apt'
+    | '/pages/contract_financing'
+    | '/pages/contract_stamptax'
+    | '/pages/display'
     | '/pages/docnormal'
+    | '/pages/docnormal_apt'
     | '/pages/docspecial'
+    | '/pages/docspecial_apt'
+    | '/pages/dongho'
+    | '/pages/emodelhouse'
+    | '/pages/gonggo'
+    | '/pages/interior'
+    | '/pages/internetinfo'
+    | '/pages/lifeup'
     | '/pages/location'
+    | '/pages/masterplan'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
     | '/pages/schedule'
+    | '/pages/supply'
+    | '/pages/system'
+    | '/pages/texture'
+    | '/pages/unit'
     | '/pages/video'
   id:
     | '__root__'
@@ -253,17 +484,38 @@ export interface FileRouteTypes {
     | '/register'
     | '/visit'
     | '/board/news_list'
+    | '/pages/airvr'
     | '/pages/brand'
+    | '/pages/calendar'
     | '/pages/changeinfo'
+    | '/pages/comm_results'
+    | '/pages/community'
     | '/pages/compare'
     | '/pages/contact'
+    | '/pages/contract_apt'
+    | '/pages/contract_financing'
+    | '/pages/contract_stamptax'
+    | '/pages/display'
     | '/pages/docnormal'
+    | '/pages/docnormal_apt'
     | '/pages/docspecial'
+    | '/pages/docspecial_apt'
+    | '/pages/dongho'
+    | '/pages/emodelhouse'
+    | '/pages/gonggo'
+    | '/pages/interior'
+    | '/pages/internetinfo'
+    | '/pages/lifeup'
     | '/pages/location'
+    | '/pages/masterplan'
     | '/pages/overview'
     | '/pages/plans'
     | '/pages/premium'
     | '/pages/schedule'
+    | '/pages/supply'
+    | '/pages/system'
+    | '/pages/texture'
+    | '/pages/unit'
     | '/pages/video'
   fileRoutesById: FileRoutesById
 }
@@ -276,17 +528,38 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   VisitRoute: typeof VisitRoute
   BoardNews_listRoute: typeof BoardNews_listRoute
+  PagesAirvrRoute: typeof PagesAirvrRoute
   PagesBrandRoute: typeof PagesBrandRoute
+  PagesCalendarRoute: typeof PagesCalendarRoute
   PagesChangeinfoRoute: typeof PagesChangeinfoRoute
+  PagesComm_resultsRoute: typeof PagesComm_resultsRoute
+  PagesCommunityRoute: typeof PagesCommunityRoute
   PagesCompareRoute: typeof PagesCompareRoute
   PagesContactRoute: typeof PagesContactRoute
+  PagesContract_aptRoute: typeof PagesContract_aptRoute
+  PagesContract_financingRoute: typeof PagesContract_financingRoute
+  PagesContract_stamptaxRoute: typeof PagesContract_stamptaxRoute
+  PagesDisplayRoute: typeof PagesDisplayRoute
   PagesDocnormalRoute: typeof PagesDocnormalRoute
+  PagesDocnormal_aptRoute: typeof PagesDocnormal_aptRoute
   PagesDocspecialRoute: typeof PagesDocspecialRoute
+  PagesDocspecial_aptRoute: typeof PagesDocspecial_aptRoute
+  PagesDonghoRoute: typeof PagesDonghoRoute
+  PagesEmodelhouseRoute: typeof PagesEmodelhouseRoute
+  PagesGonggoRoute: typeof PagesGonggoRoute
+  PagesInteriorRoute: typeof PagesInteriorRoute
+  PagesInternetinfoRoute: typeof PagesInternetinfoRoute
+  PagesLifeupRoute: typeof PagesLifeupRoute
   PagesLocationRoute: typeof PagesLocationRoute
+  PagesMasterplanRoute: typeof PagesMasterplanRoute
   PagesOverviewRoute: typeof PagesOverviewRoute
   PagesPlansRoute: typeof PagesPlansRoute
   PagesPremiumRoute: typeof PagesPremiumRoute
   PagesScheduleRoute: typeof PagesScheduleRoute
+  PagesSupplyRoute: typeof PagesSupplyRoute
+  PagesSystemRoute: typeof PagesSystemRoute
+  PagesTextureRoute: typeof PagesTextureRoute
+  PagesUnitRoute: typeof PagesUnitRoute
   PagesVideoRoute: typeof PagesVideoRoute
 }
 
@@ -348,6 +621,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoardNews_listRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/airvr': {
+      id: '/pages/airvr'
+      path: '/pages/airvr'
+      fullPath: '/pages/airvr'
+      preLoaderRoute: typeof PagesAirvrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/brand': {
       id: '/pages/brand'
       path: '/pages/brand'
@@ -355,11 +635,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesBrandRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/calendar': {
+      id: '/pages/calendar'
+      path: '/pages/calendar'
+      fullPath: '/pages/calendar'
+      preLoaderRoute: typeof PagesCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/changeinfo': {
       id: '/pages/changeinfo'
       path: '/pages/changeinfo'
       fullPath: '/pages/changeinfo'
       preLoaderRoute: typeof PagesChangeinfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/comm_results': {
+      id: '/pages/comm_results'
+      path: '/pages/comm_results'
+      fullPath: '/pages/comm_results'
+      preLoaderRoute: typeof PagesComm_resultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/community': {
+      id: '/pages/community'
+      path: '/pages/community'
+      fullPath: '/pages/community'
+      preLoaderRoute: typeof PagesCommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pages/compare': {
@@ -376,11 +677,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/contract_apt': {
+      id: '/pages/contract_apt'
+      path: '/pages/contract_apt'
+      fullPath: '/pages/contract_apt'
+      preLoaderRoute: typeof PagesContract_aptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/contract_financing': {
+      id: '/pages/contract_financing'
+      path: '/pages/contract_financing'
+      fullPath: '/pages/contract_financing'
+      preLoaderRoute: typeof PagesContract_financingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/contract_stamptax': {
+      id: '/pages/contract_stamptax'
+      path: '/pages/contract_stamptax'
+      fullPath: '/pages/contract_stamptax'
+      preLoaderRoute: typeof PagesContract_stamptaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/display': {
+      id: '/pages/display'
+      path: '/pages/display'
+      fullPath: '/pages/display'
+      preLoaderRoute: typeof PagesDisplayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/docnormal': {
       id: '/pages/docnormal'
       path: '/pages/docnormal'
       fullPath: '/pages/docnormal'
       preLoaderRoute: typeof PagesDocnormalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/docnormal_apt': {
+      id: '/pages/docnormal_apt'
+      path: '/pages/docnormal_apt'
+      fullPath: '/pages/docnormal_apt'
+      preLoaderRoute: typeof PagesDocnormal_aptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pages/docspecial': {
@@ -390,11 +726,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesDocspecialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/docspecial_apt': {
+      id: '/pages/docspecial_apt'
+      path: '/pages/docspecial_apt'
+      fullPath: '/pages/docspecial_apt'
+      preLoaderRoute: typeof PagesDocspecial_aptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/dongho': {
+      id: '/pages/dongho'
+      path: '/pages/dongho'
+      fullPath: '/pages/dongho'
+      preLoaderRoute: typeof PagesDonghoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/emodelhouse': {
+      id: '/pages/emodelhouse'
+      path: '/pages/emodelhouse'
+      fullPath: '/pages/emodelhouse'
+      preLoaderRoute: typeof PagesEmodelhouseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/gonggo': {
+      id: '/pages/gonggo'
+      path: '/pages/gonggo'
+      fullPath: '/pages/gonggo'
+      preLoaderRoute: typeof PagesGonggoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/interior': {
+      id: '/pages/interior'
+      path: '/pages/interior'
+      fullPath: '/pages/interior'
+      preLoaderRoute: typeof PagesInteriorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/internetinfo': {
+      id: '/pages/internetinfo'
+      path: '/pages/internetinfo'
+      fullPath: '/pages/internetinfo'
+      preLoaderRoute: typeof PagesInternetinfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/lifeup': {
+      id: '/pages/lifeup'
+      path: '/pages/lifeup'
+      fullPath: '/pages/lifeup'
+      preLoaderRoute: typeof PagesLifeupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/location': {
       id: '/pages/location'
       path: '/pages/location'
       fullPath: '/pages/location'
       preLoaderRoute: typeof PagesLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/masterplan': {
+      id: '/pages/masterplan'
+      path: '/pages/masterplan'
+      fullPath: '/pages/masterplan'
+      preLoaderRoute: typeof PagesMasterplanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pages/overview': {
@@ -425,6 +817,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PagesScheduleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pages/supply': {
+      id: '/pages/supply'
+      path: '/pages/supply'
+      fullPath: '/pages/supply'
+      preLoaderRoute: typeof PagesSupplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/system': {
+      id: '/pages/system'
+      path: '/pages/system'
+      fullPath: '/pages/system'
+      preLoaderRoute: typeof PagesSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/texture': {
+      id: '/pages/texture'
+      path: '/pages/texture'
+      fullPath: '/pages/texture'
+      preLoaderRoute: typeof PagesTextureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/unit': {
+      id: '/pages/unit'
+      path: '/pages/unit'
+      fullPath: '/pages/unit'
+      preLoaderRoute: typeof PagesUnitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/video': {
       id: '/pages/video'
       path: '/pages/video'
@@ -444,17 +864,38 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   VisitRoute: VisitRoute,
   BoardNews_listRoute: BoardNews_listRoute,
+  PagesAirvrRoute: PagesAirvrRoute,
   PagesBrandRoute: PagesBrandRoute,
+  PagesCalendarRoute: PagesCalendarRoute,
   PagesChangeinfoRoute: PagesChangeinfoRoute,
+  PagesComm_resultsRoute: PagesComm_resultsRoute,
+  PagesCommunityRoute: PagesCommunityRoute,
   PagesCompareRoute: PagesCompareRoute,
   PagesContactRoute: PagesContactRoute,
+  PagesContract_aptRoute: PagesContract_aptRoute,
+  PagesContract_financingRoute: PagesContract_financingRoute,
+  PagesContract_stamptaxRoute: PagesContract_stamptaxRoute,
+  PagesDisplayRoute: PagesDisplayRoute,
   PagesDocnormalRoute: PagesDocnormalRoute,
+  PagesDocnormal_aptRoute: PagesDocnormal_aptRoute,
   PagesDocspecialRoute: PagesDocspecialRoute,
+  PagesDocspecial_aptRoute: PagesDocspecial_aptRoute,
+  PagesDonghoRoute: PagesDonghoRoute,
+  PagesEmodelhouseRoute: PagesEmodelhouseRoute,
+  PagesGonggoRoute: PagesGonggoRoute,
+  PagesInteriorRoute: PagesInteriorRoute,
+  PagesInternetinfoRoute: PagesInternetinfoRoute,
+  PagesLifeupRoute: PagesLifeupRoute,
   PagesLocationRoute: PagesLocationRoute,
+  PagesMasterplanRoute: PagesMasterplanRoute,
   PagesOverviewRoute: PagesOverviewRoute,
   PagesPlansRoute: PagesPlansRoute,
   PagesPremiumRoute: PagesPremiumRoute,
   PagesScheduleRoute: PagesScheduleRoute,
+  PagesSupplyRoute: PagesSupplyRoute,
+  PagesSystemRoute: PagesSystemRoute,
+  PagesTextureRoute: PagesTextureRoute,
+  PagesUnitRoute: PagesUnitRoute,
   PagesVideoRoute: PagesVideoRoute,
 }
 export const routeTree = rootRouteImport

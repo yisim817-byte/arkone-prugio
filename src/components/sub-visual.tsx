@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { NAV, PAGE_META } from "@/lib/site-data";
+import { PAGE_META, navFor } from "@/lib/site-data";
 import { imgDims } from "@/components/img";
-import { KR_ORIGIN, isEnHost, isKrHost } from "@/lib/seo-host";
+import { KR_ORIGIN, isArkoneEnHost, isEnHost, isKrHost } from "@/lib/seo-host";
 
 export function SubVisual({ path }: { path: string }) {
   const meta = PAGE_META[path];
-  const parent = NAV.find((n) => n.krName === meta?.parentKr);
+  const parent = navFor().find((n) => n.krName === meta?.parentKr);
   const [open, setOpen] = useState<"parent" | "child" | null>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -46,8 +46,8 @@ export function SubVisual({ path }: { path: string }) {
           </picture>
         </div>
         <div className="sub_visual__content">
-          <h2 className="sub_visual__title">{meta.en}</h2>
-          <p className="sub_visual__text">{en ? meta.parentEn : meta.parentKr}</p>
+          <h2 className="sub_visual__title">{isArkoneEnHost() ? meta.en.toUpperCase() : meta.en}</h2>
+          <p className="sub_visual__text">{en ? meta.parentEn : isArkoneEnHost() ? meta.kr : meta.parentKr}</p>
         </div>
       </section>
       <div className="page_location">
@@ -65,7 +65,7 @@ export function SubVisual({ path }: { path: string }) {
               {en ? meta.parentEn : meta.parentKr}
             </button>
             <ul className="page_location__menu" hidden={open !== "parent"}>
-              {NAV.filter((n) => !n.disabled).map((n) => (
+              {navFor().filter((n) => !n.disabled).map((n) => (
                 <li key={n.krName}>
                   <Link to={n.to} className={n.krName === meta.parentKr ? "is-current" : ""}>
                     {en ? n.enName : n.krName}

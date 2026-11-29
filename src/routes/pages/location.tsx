@@ -6,6 +6,8 @@ import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide"
 import { FAQ_LOCATION, META } from "@/lib/i18n/en";
 import { imgDims } from "@/components/img";
 
+import { OfficialMirror } from "@/components/official-mirror";
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 const FAQ: GuideFaq[] = [
   {
     q: "청라 아크원 푸르지오는 어디에 있나요?",
@@ -30,7 +32,8 @@ function locationFaq(): GuideFaq[] {
 }
 
 export const Route = createFileRoute("/pages/location")({
-  component: LocationPage,
+  // 작업지시서 34: arkone-prugio.site 는 공식 홈페이지와 같은 화면(src/official-pages/location.html)
+  component: () => (isArkoneEnHostWo34() ? <OfficialMirror slug="location" path="/pages/location" /> : <LocationPage />),
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 입지 | 국제업무단지 M5BL", META.location.title) },
@@ -150,7 +153,7 @@ function LocationPage() {
               { to: "/pages/brand", label: "청라 개발 히스토리" },
               { to: "/pages/contact", label: "견본주택 오시는길" },
               { to: "/pages/schedule", label: "분양 일정·청약 안내" },
-              { to: "/register", label: "사전고객등록" },
+              ...(isArkoneEnHostWo34() ? [] : [{ to: "/register", label: "사전고객등록" }]),
             ]}
             sources={[
               { label: "경향신문 「이름 없던 인천 청라하늘대교(구 제3연륙교) 명칭 ‘청라하늘대교’로 최종 확정」", href: "https://www.khan.co.kr/article/202601141710001", date: "2026-01-14" },

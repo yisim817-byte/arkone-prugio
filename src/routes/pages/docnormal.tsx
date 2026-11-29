@@ -8,6 +8,8 @@ import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
 import { NoticeEligibility } from "@/components/notice-sections";
 
+import { OfficialMirror } from "@/components/official-mirror";
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 const FAQ_KO: GuideFaq[] = [
   { q: "일반공급 1순위와 2순위는 언제 받나요?", a: "1순위 접수는 11.03(화)이고 2순위 접수는 11.04(수)입니다. 당첨자 발표는 11.10(화)에 있었습니다. 결과는 청약홈에서 확인할 수 있습니다." },
   { q: "일반공급 계약 기간은 어떻게 되나요?", a: "계약은 11.22(일)부터 11.24(화)까지입니다. 서류 접수는 11.12(목)부터 11.16(월)까지입니다." },
@@ -17,7 +19,8 @@ const FAQ_KO: GuideFaq[] = [
 ];
 
 export const Route = createFileRoute("/pages/docnormal")({
-  component: DocNormalPage,
+  // 작업지시서 34: arkone-prugio.site 는 공식 홈페이지와 같은 화면(src/official-pages/docnormal.html)
+  component: () => (isArkoneEnHostWo34() ? <OfficialMirror slug="docnormal" path="/pages/docnormal" /> : <DocNormalPage />),
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 일반공급 안내 | 순위·접수", META.docnormal.title) },

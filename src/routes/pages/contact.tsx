@@ -6,6 +6,7 @@ import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide"
 import { FAQ_CONTACT, META } from "@/lib/i18n/en";
 import { imgDims } from "@/components/img";
 
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 const FAQ: GuideFaq[] = [
   {
     q: "청라 아크원 푸르지오 모델하우스(견본주택)는 어디에 있나요?",
@@ -87,7 +88,7 @@ function ContactPage() {
               { to: "/pages/schedule", label: "분양 일정·청약 안내" },
               { to: "/pages/overview", label: "분양 사업개요" },
               { to: "/pages/location", label: "입지환경" },
-              { to: "/register", label: "사전고객등록" },
+              ...(isArkoneEnHostWo34() ? [] : [{ to: "/register", label: "사전고객등록" }]),
             ]}
           />
           <SubNotice

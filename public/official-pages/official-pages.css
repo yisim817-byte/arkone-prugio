@@ -1,0 +1,365 @@
+/* 작업지시서 34 — arkone-prugio.site 상세페이지(공식 홈페이지와 같은 화면) 모양
+   · .off-page 안에서만 적용된다(한글 도메인·다른 페이지에 영향 없음)
+   · 이 파일은 「시작본」이다. 공통 부품(탭·제목·안내)만 넣어 두었다.
+     페이지별 부품(system__item, unit_info, community__*, calendar__* …)은 그록이 check/ref/ 의 공식 화면(PC 1440·휴대폰 390)과 같게 채운다.
+   · 값의 근거: check/official-metrics.json (공식 페이지를 1440·390 에서 잰 값) · 공식 기본색 #004B45(--primary-500)
+   · 공식 CSS 파일을 우회해서 내려받지 않는다. 일반 브라우저로 공식 페이지를 열어 개발자도구로 치수·색을 확인하는 것은 된다. */
+
+/* ── 0. 바탕(공식 div.page_content: 위 40·아래 100px / 휴대폰 위 60·아래 80px · 글꼴 SUIT 16px — 우리와 같음) ── */
+.page_content.off-page { padding: 40px 0 100px; }
+@media (max-width: 1024px) { .page_content.off-page { padding: 60px 0 80px; } }
+.off-page { color: #303030; word-break: keep-all; }
+.off-page .js-fade-in { opacity: 1 !important; transform: none !important; } /* 공식은 스크롤 애니메이션 — 우리는 처음부터 보이게 */
+.off-page img { height: auto; }
+.off-page a { color: inherit; }
+.off-page .mflex-only { display: none; }            /* 공식: 휴대폰에서만 보이는 줄 */
+@media (max-width: 1024px) { .off-page .mflex-only { display: flex; } }
+
+/* ── 1. 탭(공식: 글자 16px/휴대폰 14px · 높이 50/44 · 선택 #004B45 + 밑줄 1px) ── */
+.off-page .tab__list {
+  display: flex; flex-wrap: nowrap; margin: 0 0 80px; padding: 0;
+  border-bottom: 1px solid #e1e1e1; overflow-x: auto; scrollbar-width: none;
+}
+.off-page .tab__list::-webkit-scrollbar { display: none; }
+.off-page .tab__button {
+  flex: 1 1 0; min-width: max-content; height: 50px; padding: 0 16px; margin: 0 0 -1px;
+  background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  font: inherit; font-size: 16px; font-weight: 400; color: #8a8a8a; cursor: pointer; white-space: nowrap;
+}
+.off-page .tab__button.is-active { color: #004b45; border-bottom-color: #004b45; }
+.off-page .tab__button:focus-visible { outline: 2px solid #004b45; outline-offset: -2px; }
+.off-page .tab__panel { display: none; }
+.off-page .tab__panel.is-active { display: block; }
+@media (max-width: 1024px) {
+  .off-page .tab__list { margin-bottom: 48px; }
+  .off-page .tab__button { height: 44px; font-size: 14px; padding: 0 12px; }
+}
+
+/* ── 2. 제목 — 공통 규칙을 두지 않는다(페이지마다 다름). 참고값: 시스템·라이프업 큰 제목 40px/휴대폰 26px #004B45,
+        항목 제목 19px/18px #004B45, 평면 타입 글자 100px/50px 흰색. 정확한 값은 check/official-metrics.json */
+
+/* ── 3. 확대 버튼·안내(공식 공통 부품. 기본 모양은 src/styles.css 의 .sub_zoom / .sub_notice 를 그대로 쓴다) ── */
+.off-page .sub_zoom_button img { width: 20px !important; }
+
+/* ── 3-1. VR 준비 중 안내(src/components/official-mirror.tsx 의 VR_READY=false 일 때 iframe 자리) ── */
+.off-page .vr-hold {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 100%; min-height: 400px; padding: 24px; box-sizing: border-box;
+  background: #1c2b28; color: #fff; text-align: center;
+}
+.off-page .vr-hold__title { margin: 0; font-size: 22px; font-weight: 700; }
+.off-page .vr-hold__text { margin: 0; font-size: 15px; opacity: 0.85; }
+.off-page .vr-hold__text a { color: #e8c98f; font-weight: 700; }
+@media (max-width: 1024px) { .off-page .vr-hold { min-height: 280px; } .off-page .vr-hold__title { font-size: 18px; } .off-page .vr-hold__text { font-size: 13px; } }
+
+/* ── 4. 페이지별. 선택자는 .off-<slug> 로만 시작한다. ── */
+
+.off-page .page_container img { height: auto; }
+.off-page img[width="25"],
+.off-page .gonggo__download_icon,
+.off-page .gonggo__brand_logo,
+.off-page .sub_zoom_button img,
+.off-page .emodelhouse__btn img { width: auto; max-width: none; }
+
+/* overview */
+.off-overview .overview__intro { margin: 0 0 48px; text-align: center; }
+.off-overview .overview__intro p { margin: 0 0 12px; font-size: 22px; font-weight: 500; }
+.off-overview .overview__intro h3 { margin: 0; color: #111; font-size: 54px; font-weight: 700; line-height: 1.25; }
+.off-overview .overview_image { min-height: 0; aspect-ratio: auto; overflow: hidden; }
+.off-overview .overview_image img { width: 100%; height: auto; min-height: 0; object-fit: unset; }
+.off-overview .overview_info { margin-top: 0; border-top: 1px solid #e5e5e5; }
+.off-overview .overview_info__item { display: grid; grid-template-columns: 160px 1fr; gap: 12px 24px; padding: 28px 8px; border-bottom: 1px solid #e5e5e5; font-size: 18px; }
+.off-overview .overview_info dt { font-weight: 700; }
+.off-overview .overview_info dd small { color: #666; }
+@media (max-width: 1024px) {
+  .off-overview .overview__intro { margin-bottom: 28px; }
+  .off-overview .overview__intro h3 { font-size: 24px; }
+  .off-overview .overview__intro p { font-size: 15px; }
+  .off-overview .overview_info__item { grid-template-columns: 88px 1fr; padding: 48px 0; font-size: 15px; line-height: 1.65; }
+}
+
+/* location */
+.off-location .location_intro { padding: 0; margin-bottom: 36px; text-align: center; }
+.off-location .location_intro p { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+.off-location .location_intro h3 { margin: 0; color: #111; font-size: 54px; font-weight: 700; }
+.off-location .location_map__image { padding: 0; }
+.off-location .location_benefits { margin: 48px 0 0; padding: 0; background: transparent; }
+.off-location .location_benefits__title { margin: 0 0 28px; color: #8b7f71; font-size: 48px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.off-location .location_benefits__heading { margin: 0 0 16px; font-size: 22px; }
+.off-location .location_benefits__routes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.off-location .location_benefits__route img { width: 100%; height: auto; }
+@media (max-width: 1024px) {
+  .off-location .location_intro h3 { font-size: 24px; }
+  .off-location .location_benefits__title { font-size: 33px; }
+}
+
+/* premium */
+.off-premium .premium_intro { margin: 0 0 24px; text-align: center; }
+.off-premium .premium_intro h3 { margin-bottom: 28px; }
+.off-premium .premium_keyvisual { margin: 0 0 80px; }
+.off-premium .premium_keyvisual img,
+.off-premium .premium_feature__images img { width: 100%; height: auto; display: block; }
+.off-premium .premium_feature-wide { flex-direction: column; align-items: stretch; gap: 36px; }
+.off-premium .premium_feature-wide .premium_feature__content,
+.off-premium .premium_feature-wide .premium_feature__images { flex: none; width: 100%; }
+.off-premium .premium_feature-04 .premium_feature__images-pair { align-items: stretch; }
+.off-premium .premium_feature-04 .premium_image img { height: 387px; object-fit: cover; }
+.off-premium .premium_feature-02 .premium_image img,
+.off-premium .premium_feature-06 .premium_image img { height: 619px; object-fit: cover; object-position: center; }
+@media (max-width: 1024px) {
+  .off-premium .premium_feature-04 .premium_image:first-of-type { display: none; }
+  .off-premium .premium_feature-04 .premium_image img,
+  .off-premium .premium_feature-02 .premium_image img,
+  .off-premium .premium_feature-06 .premium_image img { height: auto; }
+  .off-premium .premium_keyvisual { margin-bottom: 48px; }
+}
+
+/* internetinfo link cards */
+.off-internetinfo .docs__links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
+.off-internetinfo .docs__link {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  min-height: 248px; padding: 22px 18px; border: 1px solid #e6e6e6; background: #fff; text-decoration: none;
+}
+.off-internetinfo .docs__link-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.off-internetinfo .docs__link-icon { width: 46px; height: 46px; border-radius: 50%; background: #f3f1ee center/22px no-repeat; }
+.off-internetinfo .docs__link-arrow { width: 18px; height: 18px; border-top: 1.5px solid #004b45; border-right: 1.5px solid #004b45; transform: rotate(45deg); }
+.off-internetinfo .docs__link-title { display: block; font-size: 18px; font-weight: 700; color: #222; }
+.off-internetinfo .docs__link-label { display: block; margin-top: 6px; font-size: 14px; color: #888; }
+@media (max-width: 1024px) {
+  .off-internetinfo .docs__links { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .off-internetinfo .docs__link { min-height: 132px; padding: 14px 12px; }
+  .off-internetinfo .docs__link-title { font-size: 15px; }
+}
+
+/* system — 공식 사진 높이 약 286px (2열) */
+@media (min-width: 1025px) {
+  .off-system .system__items { grid-template-columns: 420px 420px; justify-content: space-between; gap: 40px 80px; }
+  .off-system .system__image img { width: 100%; height: auto; object-fit: unset; }
+}
+@media (max-width: 1024px) {
+  .off-dongho .dongho__legend_m { display: block; margin-top: 16px; }
+}
+.off-system .system__header, .off-lifeup .lifeup__intro { margin: 8px 0 36px; text-align: center; }
+.off-system .system__eyebrow, .off-lifeup .lifeup__heading_en { display: block; margin: 0 0 8px; color: #8b7f71; font-size: 14px; letter-spacing: 0.12em; }
+.off-system .system__title { margin: 0 0 12px; color: #004b45; font-size: 40px; font-weight: 700; }
+.off-system .system__description, .off-lifeup .lifeup__intro_description { margin: 0 auto; max-width: 760px; font-size: 16px; line-height: 1.6; color: #303030; }
+.off-lifeup .lifeup__intro_title { margin: 0 0 12px; color: #004b45; font-size: 40px; }
+.off-lifeup .lifeup__intro_option { font-size: 18px; font-weight: 500; }
+.off-system .system__items, .off-lifeup .lifeup__items { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; }
+.off-system .system__item_heading, .off-lifeup .lifeup__item_heading { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; color: #004b45; }
+.off-system .system__item_heading h4, .off-lifeup .lifeup__item_heading h4 { margin: 0; font-size: 19px; }
+.off-system .system__item_badge, .off-lifeup .lifeup__item_badge { font-size: 13px; color: #8a8a8a; }
+.off-system .system__item_description, .off-lifeup .lifeup__item_description { margin: 8px 0 0; font-size: 15px; line-height: 1.55; }
+@media (max-width: 1024px) {
+  .off-system .system__title, .off-lifeup .lifeup__intro_title { font-size: 26px; }
+  .off-system .system__items, .off-lifeup .lifeup__items { grid-template-columns: 1fr; gap: 28px; }
+  .off-system .system__item_heading h4, .off-lifeup .lifeup__item_heading h4 { font-size: 18px; }
+}
+
+/* community */
+.off-community .community__intro { margin: 0 0 48px; text-align: center; }
+.off-community .community__intro p { margin: 0 0 10px; font-size: 20px; }
+.off-community .community__intro h3 { margin: 0; color: #111; font-size: 54px; font-weight: 700; line-height: 1.3; }
+.off-community .community__floor { margin: 0 0 12px; }
+.off-community .community__floor-heading h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; color: #004b45; font-size: 20px; }
+.off-community .community__floor-heading h3 strong { font-size: 28px; }
+.off-community .community__floor-separator img { width: 25px !important; height: 1px; }
+.off-community .community__floor-content { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 16px 20px; align-items: start; }
+.off-community .community__photo--gym img { width: 100%; height: 520px; object-fit: cover; }
+.off-community .community__photos--sports .community__photo img { width: 100%; height: 250px; object-fit: cover; }
+.off-community .community__photos--culture .community__photo img { width: 100%; height: 320px; object-fit: cover; }
+.off-community .community__photo--cafe img { width: 100%; height: 380px; object-fit: cover; }
+.off-page.off-community .community__site-plan img { width: 100%; height: 360px; object-fit: contain; object-position: left center; background: #fafafa; }
+.off-community .community__photos--sports { display: flex; flex-direction: column; gap: 12px; }
+.off-community .community__photos--culture { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-column: 1 / -1; }
+.off-community .community__site-plan,
+.off-community .community__floor-list,
+.off-community .community__floor-lists { grid-column: 1 / -1; }
+.off-community .community__floor-list { margin: 0; padding: 0 0 0 18px; }
+.off-community .community__floor-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 24px; }
+.off-community .community__divider { display: block; width: 100%; height: 1px; margin: 28px 0; }
+.off-community .community__photo figcaption { font-size: 11px; color: #888; }
+.off-community .community__plans { margin-top: 20px; }
+.off-community .community__cafe-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; align-items: start; }
+.off-community .community__key-plan--cafe { grid-column: 1 / -1; }
+.off-community .community__key-plan--cafe img { width: 240px; height: auto; }
+.off-community .community__plan-card--sports-b1 { margin-top: 28px; }
+.off-community .community__plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 28px; }
+.off-community .community__plan-card { position: relative; height: var(--card-height); overflow: hidden; }
+.off-community .community__plan-heading { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+.off-community .community__plan-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.off-community .community__number {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-right: 4px;
+  border-radius: 50%; background: #004b45; color: #fff; font-size: 11px; font-weight: 700;
+}
+.off-community .community__plan-figure {
+  position: absolute; left: var(--plan-left); top: var(--plan-top); width: var(--plan-width);
+  aspect-ratio: var(--plan-ratio); margin: 0; overflow: hidden;
+}
+.off-community .community__plan-image { position: relative; width: 100%; height: 100%; }
+.off-community .community__plan-image img {
+  position: absolute; left: var(--image-x); top: var(--image-y);
+  width: var(--image-width); height: var(--image-height); max-width: none;
+}
+.off-community .community__pin {
+  position: absolute; left: var(--pin-pc-x); top: var(--pin-pc-y); transform: translate(-50%, -50%);
+  width: 22px; height: 22px; background: #004b45;
+}
+.off-community .community__key-plan--sports { position: absolute; left: 16px; bottom: 16px; width: 260px; margin: 0; }
+.off-community .community__key-plan--sports img { width: 100%; height: auto; }
+@media (max-width: 1024px) {
+  .off-community .community__intro h3 { font-size: 24px; }
+  .off-community .community__floor-content,
+  .off-community .community__cafe-layout,
+  .off-community .community__plans-grid,
+  .off-community .community__floor-lists,
+  .off-community .community__photos--culture { grid-template-columns: 1fr; }
+  .off-community .community__plan-card { height: auto; overflow: visible; margin-bottom: 28px; }
+  .off-community .community__plan-figure {
+    position: relative; left: auto; top: auto; width: 100%; aspect-ratio: var(--mobile-plan-ratio); margin-top: 8px;
+  }
+  .off-community .community__plan-image img {
+    left: var(--mobile-image-x); top: var(--mobile-image-y);
+    width: var(--mobile-image-width); height: var(--mobile-image-height);
+  }
+  .off-community .community__pin { left: var(--pin-mobile-x); top: var(--pin-mobile-y); }
+  .off-community .community__key-plan--sports { position: relative; left: auto; bottom: auto; width: 180px; margin-top: 8px; }
+  .off-community .community__photo--gym img,
+  .off-community .community__photos--culture .community__photo img,
+  .off-community .community__photo--cafe img { height: auto; }
+  .off-community .community__photos--sports .community__photo img { height: 180px; object-fit: cover; }
+  .off-page.off-community .community__site-plan img { height: auto; }
+}
+
+/* masterplan */
+.off-masterplan .masterplan_gallery { display: flex; flex-direction: column; gap: 18px; }
+.off-masterplan .masterplan_gallery__item { position: relative; aspect-ratio: var(--ratio, 1300/619); overflow: hidden; margin: 0; }
+.off-masterplan .masterplan_gallery__item img { position: absolute; width: var(--img-w, 100%); height: var(--img-h, 100%); left: var(--img-x, 0); top: var(--img-y, 0); max-width: none; }
+.off-masterplan .masterplan_gallery__label { position: absolute; left: 28px; bottom: 22px; color: #fff; font-size: 28px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.45); }
+@media (max-width: 1024px) {
+  .off-masterplan .masterplan_gallery__label { left: 14px; bottom: 12px; font-size: 18px; }
+}
+
+/* unit */
+.off-unit .unit_info { position: relative; min-height: 280px; margin: 0 0 28px; padding: 36px 40px; color: #fff; overflow: hidden; }
+.off-unit .unit_info__bg { position: absolute; inset: 0; }
+.off-unit .unit_info__bg img { width: 100%; height: 100%; object-fit: cover; }
+.off-unit .unit_info__title, .off-unit .unit_info__households, .off-unit .unit_info__areas { position: relative; z-index: 1; }
+.off-unit .unit_info__title { margin: 0 0 8px; color: #fff; font-size: 100px; font-weight: 700; line-height: 1; }
+.off-unit .unit_info__households { margin: 0 0 20px; font-size: 18px; }
+.off-unit .unit_info__areas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.off-unit .unit_info__area dt { font-size: 13px; opacity: .85; }
+.off-unit .unit_info__area dd { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+.off-unit .unit_plan img { width: 100%; height: auto; }
+@media (max-width: 1024px) {
+  .off-unit .unit_info { min-height: 220px; padding: 20px 16px; }
+  .off-unit .unit_info__title { font-size: 50px; }
+  .off-unit .unit_info__areas { grid-template-columns: 1fr 1fr; }
+}
+
+/* interior — 한 줄의 칸 수를 유지(휴대폰에서 세로로 쌓지 않음) */
+.off-interior .interior_gallery__row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; margin: 0 0 12px; }
+.off-interior .interior_gallery__item { position: relative; margin: 0; aspect-ratio: var(--ratio, 3/2); overflow: hidden; }
+.off-interior .interior_gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+.off-interior .interior_gallery__label { position: absolute; left: 16px; bottom: 14px; color: #fff; font-size: 18px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+/* gonggo */
+.off-gonggo .gonggo__visual { margin: 0 0 36px; }
+.off-page.off-gonggo .gonggo__visual_image { width: 100%; height: 600px; object-fit: cover; object-position: center 42%; }
+.off-gonggo .gonggo__brand { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+.off-gonggo .gonggo__brand_logo { width: 153px !important; height: 24px; }
+.off-gonggo .gonggo__brand_project { margin: 0; font-weight: 700; }
+.off-gonggo .gonggo__document_list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.off-gonggo .gonggo__document_link { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 22px 96px 22px 22px; border: 1px solid #e5e5e5; text-decoration: none; }
+.off-gonggo .gonggo__document_title { font-size: 20px; }
+.off-gonggo .gonggo__document_description { display: flex; flex-direction: column; font-size: 14px; color: #555; }
+.off-gonggo .gonggo__download { position: absolute; right: 16px; bottom: 16px; }
+.off-gonggo .gonggo__download_icon { width: 62px !important; height: 53px; }
+.off-gonggo .gonggo__adobe { display: block; margin-top: 20px; }
+.off-page.off-gonggo .gonggo__adobe_image { width: 100%; height: 86px; object-fit: cover; object-position: left center; }
+@media (max-width: 1024px) {
+  .off-gonggo .gonggo__visual { margin-bottom: 28px; }
+  .off-gonggo .gonggo__visual_image { height: auto; }
+  .off-gonggo .gonggo__document_list { grid-template-columns: 1fr; }
+  .off-gonggo .gonggo__brand_logo { display: none !important; }
+  .off-page.off-gonggo .gonggo__visual_image,
+  .off-page.off-gonggo .gonggo__adobe_image { height: auto; }
+}
+
+/* calendar */
+.off-calendar .calendar__weekday_list, .off-calendar .calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.off-calendar .calendar__weekday { padding: 8px 0; text-align: center; font-size: 12px; color: #666; border-bottom: 1px solid #eee; }
+.off-calendar .is-sunday .calendar__date, .off-calendar .calendar__weekday.is-sunday { color: #c45; }
+.off-calendar .is-saturday .calendar__date, .off-calendar .calendar__weekday.is-saturday { color: #357; }
+.off-calendar .calendar__day { min-height: 72px; padding: 4px; border-bottom: 1px solid #f0f0f0; }
+.off-calendar .calendar__date { font-size: 12px; }
+.off-calendar .calendar__event-block { margin-top: 4px; padding: 4px 6px; border-radius: 4px; color: #fff; font-size: 11px; line-height: 1.25; }
+.off-calendar .calendar__event-grand_open { background: #1f4d3a; }
+.off-calendar .calendar__event-special_supply { background: #2f6f9f; }
+.off-calendar .calendar__event-first_priority { background: #5b8fbf; }
+.off-calendar .calendar__event-second_priority { background: #8aa0b5; }
+.off-calendar .calendar__event-winner_announcement { background: #8b7f71; }
+.off-calendar .calendar__event-line { height: 8px; margin-top: 8px; border-radius: 4px; }
+.off-calendar .calendar__event-apply { background: #2f8f6b; }
+.off-calendar .calendar__event-contract { background: #1f4d3a; }
+.off-calendar .calendar__event_title { display: block; }
+.off-calendar .calendar__schedule { margin-top: 28px; }
+.off-calendar .calendar__schedule_list { margin: 0; padding: 0; list-style: none; }
+.off-calendar .calendar__schedule_item { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+.off-calendar .calendar__schedule_date { min-width: 220px; color: #555; }
+@media (max-width: 1024px) {
+  .off-calendar .calendar__day { min-height: 36px; padding: 2px; }
+  .off-calendar .calendar__event_title { display: none; }
+  .off-calendar .calendar__event-block { padding: 2px 3px; }
+  .off-calendar .calendar__schedule { margin-top: 16px; }
+  .off-calendar .calendar__schedule_item { flex-direction: column; gap: 0; padding: 6px 0; font-size: 13px; }
+  .off-calendar .calendar__schedule_date { min-width: 0; }
+}
+
+/* VR */
+.off-airvr .airvr__viewer { height: 600px; }
+.off-airvr .airvr__viewer .vr-hold { min-height: 0; height: 100%; }
+.off-emodelhouse .emodelhouse__viewer { height: 620px; background: #111; }
+.off-emodelhouse .emodelhouse__viewer .vr-hold { min-height: 0; height: 100%; }
+.off-emodelhouse .tab__list { margin-bottom: 16px; }
+.off-emodelhouse .emodelhouse__btn_wrap { display: flex; justify-content: center; margin: 20px 0 8px; }
+.off-emodelhouse .emodelhouse__btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  background: #004b45; color: #fff; text-decoration: none; border-radius: 4px;
+}
+.off-emodelhouse .emodelhouse__btn img { width: 11px !important; height: 8px !important; }
+@media (max-width: 1024px) {
+  .off-airvr .airvr__viewer { height: 400px; }
+  .off-emodelhouse .emodelhouse__viewer { height: 420px; }
+}
+
+/* display — 휴대폰 높이가 기준보다 조금 짧음 */
+@media (max-width: 1024px) {
+  .off-display .display__figure { margin-bottom: 12px; }
+}
+
+/* 문서형(이미지 본문) · 동호 · 전시 */
+.off-docspecial .docs__img img, .off-docnormal .docs__img img, .off-changeinfo .docs__img img,
+.off-internetinfo .docs__img img, .off-docspecial_apt .docs__img img, .off-docnormal_apt .docs__img img,
+.off-contract_apt .docs__img img, .off-contract_stamptax .docs__img img, .off-contract_financing .docs__img img,
+.off-comm_results .docs__img img, .off-supply .docs__img img, .off-dongho .docs__img img, .off-texture .docs__img img,
+.off-display .display__figure img { width: 100%; height: auto; }
+.off-dongho .dongho__legend_list { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+
+/* masterplan 은 공식 본문 너비 1300 에 맞춘다(좌우 67). 다른 페이지는 기본 여백을 유지한다. */
+@media (min-width: 1025px) {
+  .off-masterplan .page_container {
+    width: min(100%, 1434px);
+    padding-left: 67px;
+    padding-right: 67px;
+  }
+  .off-unit .unit_info { height: 470px; min-height: 470px; padding: 70px 48px 36px; }
+}
+.off-masterplan .masterplan_gallery { gap: 10px; }
+.off-unit .tab__list { margin-bottom: 8px; }
+.off-premium .premium_feature-02 .premium_image img,
+.off-premium .premium_feature-06 .premium_image img { height: auto; object-fit: unset; }
+@media (min-width: 1025px) {
+  .off-system .system__items { grid-template-columns: 420px 420px; justify-content: space-between; gap: 36px 120px; }
+  .off-system .system__image img { width: 420px; height: auto; object-fit: unset; }
+}

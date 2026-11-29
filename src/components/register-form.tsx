@@ -89,7 +89,8 @@ export function RegisterForm() {
         if (requestedProduct === "commercial") setInterest("상가");
       }
       const src = params.get("src");
-      if (src === "fcfs1226" && !sessionStorage.getItem("utm_content")) sessionStorage.setItem("utm_content", src);
+      if ((src === "fcfs1226" || src === "b103") && !sessionStorage.getItem("utm_content")) sessionStorage.setItem("utm_content", src);
+      if (src === "b103" && requestedProduct === "apt") setInterest("APT 103㎡");
       ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((key) => {
         const value = params.get(key);
         if (value && !sessionStorage.getItem(key)) sessionStorage.setItem(key, value);

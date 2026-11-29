@@ -8,6 +8,8 @@ import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
 import { PRICE_FAQ_ANSWER } from "@/components/notice-sections";
 
+import { OfficialMirror } from "@/components/official-mirror";
+import { isArkoneEnHost as isArkoneEnHostWo34 } from "@/lib/seo-host";
 const FAQ: GuideFaq[] = [
   {
     q: "청라 아크원 푸르지오는 몇 세대인가요?",
@@ -48,7 +50,8 @@ function overviewFaq(): GuideFaq[] {
 }
 
 export const Route = createFileRoute("/pages/overview")({
-  component: OverviewPage,
+  // 작업지시서 34: arkone-prugio.site 는 공식 홈페이지와 같은 화면(src/official-pages/overview.html)
+  component: () => (isArkoneEnHostWo34() ? <OfficialMirror slug="overview" path="/pages/overview" /> : <OverviewPage />),
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 사업개요·세대수 | 868세대·987실", META.overview.title) },
@@ -253,7 +256,7 @@ function OverviewPage() {
               { to: "/pages/schedule", label: "분양 일정·청약 안내" },
               { to: "/pages/location", label: "입지환경" },
               { to: "/pages/contact", label: "견본주택 오시는길" },
-              { to: "/register", label: "사전고객등록" },
+              ...(isArkoneEnHostWo34() ? [] : [{ to: "/register", label: "사전고객등록" }]),
             ]}
             sources={[{ ...SRC_APPLYHOME, date: "2026-10-29" }]}
           />

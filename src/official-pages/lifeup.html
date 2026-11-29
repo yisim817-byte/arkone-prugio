@@ -1,0 +1,491 @@
+<!-- 작업지시서 34 · 공식 홈페이지 /pages/lifeup 의 div.page_content 안쪽 · 2026-11-29 · 고치지 말 것 -->
+<section class="page_container lifeup">
+    <h2 class="blind">청라 아크원 푸르지오 라이프업</h2>
+
+    <div class="tab lifeup__tab js-tab" data-lifeup-tabs>
+        <div class="tab__list" role="tablist" aria-label="라이프업 선택 옵션 탭 메뉴">
+            <button type="button" id="lifeup_tab_overview"
+                class="tab__button is-active" role="tab"
+                aria-selected="true" aria-controls="lifeup_panel_overview"
+                tabindex="0">라이프업</button>
+            <button type="button" id="lifeup_tab_styling"
+                class="tab__button" role="tab"
+                aria-selected="false" aria-controls="lifeup_panel_styling"
+                tabindex="-1">라이프업 스타일링</button>
+            <button type="button" id="lifeup_tab_storage"
+                class="tab__button" role="tab"
+                aria-selected="false" aria-controls="lifeup_panel_storage"
+                tabindex="-1">라이프업 수납</button>
+            <button type="button" id="lifeup_tab_kitchen"
+                class="tab__button" role="tab"
+                aria-selected="false" aria-controls="lifeup_panel_kitchen"
+                tabindex="-1">라이프업 키친</button>
+            <button type="button" id="lifeup_tab_bath"
+                class="tab__button" role="tab"
+                aria-selected="false" aria-controls="lifeup_panel_bath"
+                tabindex="-1">라이프업 바스</button>
+            <button type="button" id="lifeup_tab_space"
+                class="tab__button" role="tab"
+                aria-selected="false" aria-controls="lifeup_panel_space"
+                tabindex="-1">라이프업 스페이스</button>
+        </div>
+
+        <div class="tab__panels">
+            <section id="lifeup_panel_overview"
+                class="tab__panel is-active" role="tabpanel"
+                aria-labelledby="lifeup_tab_overview">
+                <header class="lifeup__intro" data-lifeup-fade>
+                    <h3 class="lifeup__intro_title">
+                        <span class="lifeup__heading_en" lang="en">LIFE-UP</span>
+                        <span class="lifeup__intro_option">(선택 옵션)</span>
+                    </h3>
+                    <p class="lifeup__intro_description">
+                        '라이프업'은 라이프스타일에 맞춰 공간과 상품을 선택해 일상을 업그레이드하는 푸르지오만의 옵션 상품입니다.<br class="pc-only">
+                        마감부터 수납·주방·욕실·공간까지, 다양한 취향과 삶의 패턴을 세심하게 담아<br class="pc-only">
+                        매일 새로운 영감을 더하는 나만의 에디션 같은 집을 완성합니다.
+                    </p>
+                </header>
+
+                <figure class="lifeup__summary" data-lifeup-fade>
+                    <picture>
+                        <source media="(max-width: 1024px)"
+                            srcset="/resources/img/pages/lifeup/lifeup_01_m.v100.jpg"
+                            width="670" height="2746">
+                        <img src="/resources/img/pages/lifeup/lifeup_01.v100.jpg"
+                            width="2600" height="2350" loading="lazy" decoding="async"
+                            alt="라이프업 스타일링·수납·키친·바스·스페이스 선택 옵션 안내. 상세 항목은 각 탭에서 확인할 수 있습니다.">
+                    </picture>
+                </figure>
+            </section>
+
+            <section id="lifeup_panel_styling"
+                class="tab__panel" role="tabpanel"
+                aria-labelledby="lifeup_tab_styling" hidden>
+                <header class="lifeup__header" data-lifeup-fade>
+                    <p class="lifeup__eyebrow">라이프업 스타일링</p>
+                    <h3 class="lifeup__heading_en" lang="en">LIFE-UP Styling</h3>
+                    <p class="lifeup__header_description">도시적 공간을 연출하는 고급 마감 특화</p>
+                </header>
+
+                <div class="lifeup__items">
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_styling_01" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/styling_01.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="현관중문 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_styling_01">현관중문</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                현관과 거실의 공간을 분리하고<br>
+                                인테리어 장식 효과를 더하는 자동 중문
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_styling_02" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/styling_02.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="벽/바닥 마감재 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_styling_02">벽/바닥 마감재 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                전실 광폭 강마루(섬유판) 바닥, 안티스크래치 벽지,<br>
+                                세라믹 타일 아트월, 시트판넬과 간접조명
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_styling_03" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/styling_03.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="조명 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_styling_03">조명 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                디밍·색온도 조절이 가능한 “감성조명(주방 제외)”과<br>
+                                “풀터치 가능한 고급형 스위치” 적용,<br>
+                                공기순환과 쾌적성을 높이는 거실 실링팬
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="lifeup_panel_storage"
+                class="tab__panel" role="tabpanel"
+                aria-labelledby="lifeup_tab_storage" hidden>
+                <header class="lifeup__header" data-lifeup-fade>
+                    <p class="lifeup__eyebrow">라이프업 수납</p>
+                    <h3 class="lifeup__heading_en" lang="en">LIFE-UP Storage</h3>
+                    <p class="lifeup__header_description">깔끔하고 모던한 마감으로 공간 효율을 높이는 수납 특화</p>
+                </header>
+
+                <div class="lifeup__items">
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_01" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_01.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="현관 수납 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_01">현관 수납 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                폴딩도어·벽판넬 시스템 선반의 현관 창고,<br>
+                                하부조명 포함된 신발장, 대형 바닥 타일
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_02" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_02.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="드레스룸 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_02">드레스룸 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                특화 디자인 시스템 선반과 천장형 제습기로<br>
+                                늘 정돈된 드레스룸
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_03" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_03.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="침실 2/3 수납 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_03">침실 2/3 수납 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                세련된 인테리어와 깔끔한 의류 수납을 겸한<br>
+                                침실 2·3 수납 특화
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_04" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_04.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="팬트리 수납 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_04">팬트리 수납 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                주방 가까이에 식료품과 생활용품을<br>
+                                넉넉하게 정리하는 수납 공간 특화
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_05" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_05.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="복도 수납 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_05">복도 수납 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 103A]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                복도 벽면을 활용해 동선을 해치지 않고<br>
+                                수납량을 더하는 특화 수납
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_storage_06" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/storage_06.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="세탁실 수납 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_storage_06">세탁실 수납 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 103A]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                세탁기·건조기 주변 선반과 수납장으로<br>
+                                세제와 생활용품을 깔끔하게 정리
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="lifeup_panel_kitchen"
+                class="tab__panel" role="tabpanel"
+                aria-labelledby="lifeup_tab_kitchen" hidden>
+                <header class="lifeup__header" data-lifeup-fade>
+                    <p class="lifeup__eyebrow">라이프업 키친</p>
+                    <h3 class="lifeup__heading_en" lang="en">LIFE-UP Kitchen</h3>
+                    <p class="lifeup__header_description">스마트 가전의 편리함과 디자인 스타일링을 더한 주방 특화</p>
+                </header>
+
+                <div class="lifeup__items">
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_01" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_01.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="주방 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_01">주방 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                세라믹 타일 벽·상판, 외산 싱크수전과 <br class="m-only"> 절곡형 싱크볼,<br class="pc-only">
+                                유리도어 상부장(일부)과 <br class="m-only"> 슬림라인 조명의 프리미엄 주방
+                            </p>
+                            <p class="lifeup__item_note">※ 103A는 원통형 직부등(식탁) 포함</p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_02" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_02.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="주방 냉장고장 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_02">주방 냉장고장</h4>
+                                <span class="lifeup__item_badge">[유상옵션 / 타입별 상이]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                3컬럼 패키지 냉장고와 상부장·키큰장으로 완성하는<br>
+                                깔끔하게 정돈된 주방
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_03" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_03.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="전기쿡탑(3구 인덕션 고급형) 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_03">전기쿡탑(3구 인덕션 고급형)</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                3구 동시 조리로 효율과 편의성을 높인 전기 쿡탑,<br>
+                                일반형 및 고급형 선택
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_04" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_04.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="전기오븐 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_04">전기오븐</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                매립형 설치로 깔끔한 주방 라인과 다양한 요리 지원
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_05" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_05.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="식기세척기 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_05">식기세척기</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                세척·헹굼·건조 기능으로 설거지 부담을 줄이는<br>
+                                빌트인 식기세척기
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_kitchen_06" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/kitchen_06.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="빌트인 정수기 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_kitchen_06">빌트인 정수기</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                주방 동선 안에 깔끔하게 매립하는 빌트인 정수기
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="lifeup_panel_bath"
+                class="tab__panel" role="tabpanel"
+                aria-labelledby="lifeup_tab_bath" hidden>
+                <header class="lifeup__header" data-lifeup-fade>
+                    <p class="lifeup__eyebrow">라이프업 바스</p>
+                    <h3 class="lifeup__heading_en" lang="en">LIFE-UP Bath</h3>
+                    <p class="lifeup__header_description">일상의 쉼과 재충전을 위한 욕실 특화</p>
+                </header>
+
+                <div class="lifeup__items">
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_bath_01" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/bath_01.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="욕실 특화 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_bath_01">욕실 특화</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                유럽산 대형 벽ㆍ바닥 타일, 비데 일체형 양변기<br>
+                                국산 프리미엄 도기ㆍ수전 <span class="pc-inline">/</span><br class="m-only"> 외산 파포니 도기ㆍ한스그로헤 수전
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="lifeup__item"
+                        aria-labelledby="lifeup_item_bath_02" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/bath_02.v100.jpg"
+                                width="1040" height="780" loading="lazy" decoding="async"
+                                alt="욕실 복합 환풍기 선택 옵션 예시">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_bath_02">욕실 복합 환풍기</h4>
+                                <span class="lifeup__item_badge">[유상옵션]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                환기·제습은 물론 온풍과 실내건조로<br>
+                                보송하고 따뜻한 욕실 환경 조성 (욕실 1,2 (2개소))
+                            </p>
+                            <p class="lifeup__item_note">※ 욕실 특화 미선택 시에도 욕실 복합 환풍기 선택 가능</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="lifeup_panel_space"
+                class="tab__panel" role="tabpanel"
+                aria-labelledby="lifeup_tab_space" hidden>
+                <header class="lifeup__header" data-lifeup-fade>
+                    <p class="lifeup__eyebrow">라이프업 스페이스</p>
+                    <h3 class="lifeup__heading_en" lang="en">LIFE-UP Space</h3>
+                    <p class="lifeup__header_description">생활 방식에 맞춰 고르는 공간 특화 · 103A</p>
+                </header>
+
+                <div class="lifeup__items">
+                    <article class="lifeup__item lifeup__item--space"
+                        aria-labelledby="lifeup_item_space_01" data-lifeup-fade>
+                        <figure class="lifeup__image">
+                            <img src="/resources/img/pages/lifeup/space_01.v100.jpg"
+                                width="1200" height="828" loading="lazy" decoding="async"
+                                alt="103A 알파룸 추가 선택 시 평면도">
+                        </figure>
+
+                        <div class="lifeup__item_copy">
+                            <div class="lifeup__item_heading">
+                                <h4 id="lifeup_item_space_01">알파룸 추가</h4>
+                                <span class="lifeup__item_badge">[무상선택 / 103A]</span>
+                            </div>
+                            <p class="lifeup__item_description">
+                                팬트리 2개소 대신 알파룸을 무상으로 선택할 수 있는 공간 옵션
+                            </p>
+                            <p class="lifeup__item_note">※ 알파룸 추가 선택 시 침실1 드레스룸 내경이 변경됩니다.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <aside class="sub_notice js-fade-in" aria-label="라이프업 옵션 유의사항">
+        <strong aria-hidden="true">!</strong>
+        <ul>
+            <li>라이프업 유상옵션은 주택형별로 상이하며, 해당 품목은 입주자 모집공고를 통해 확인하시기 바랍니다. 실 시공 시 일부 사양이 변경될 수 있습니다.</li>
+            <li>상기 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.</li>
+        </ul>
+    </aside>
+</section>

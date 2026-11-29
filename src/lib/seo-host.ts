@@ -86,7 +86,33 @@ export function isLandingV1HostName(raw: string | null | undefined): boolean {
 
 export function isLandingV1Host(): boolean {
   try {
-    return isLandingV1HostName(readHost());
+    return !isPreviewAsArkoneEn() && isLandingV1HostName(readHost());
+  } catch {
+    return false;
+  }
+}
+
+// 작업지시서 34(2026-11-30): arkone-prugio.site 전용 화면 — 공식 홈페이지 메뉴·상세페이지, 메인 103㎡B 선착순 신청, 상단 배너 상품별 등록 버튼.
+// 미리보기(*.vercel.app)·로컬에서는 쿠키 ak_host=en 이 있을 때만 이 화면으로 본다(검사용). 한글 도메인(작업지시서 33)과는 무관하다.
+const ARKONE_EN_HOSTS = new Set<string>(["www.arkone-prugio.site", "arkone-prugio.site"]);
+
+const readCookie = createIsomorphicFn()
+  .server(() => getRequestHeader("cookie") ?? "")
+  .client(() => (typeof document === "undefined" ? "" : document.cookie));
+
+export function isPreviewAsArkoneEn(): boolean {
+  try {
+    const host = normalizeHost(readHost());
+    const preview = host.endsWith(".vercel.app") || host === "localhost" || host === "127.0.0.1";
+    return preview && /(?:^|;\s*)ak_host=en(?:;|$)/.test(readCookie());
+  } catch {
+    return false;
+  }
+}
+
+export function isArkoneEnHost(): boolean {
+  try {
+    return ARKONE_EN_HOSTS.has(normalizeHost(readHost())) || isPreviewAsArkoneEn();
   } catch {
     return false;
   }

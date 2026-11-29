@@ -8,10 +8,11 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isArkoneEnHost, isEnHost, isKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
 import { META } from "@/lib/i18n/en";
 
+import { B103Feature } from "@/components/b103-feature";
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/")({
             ),
       },
     ],
-    links: isLandingV1Host() ? [...canonicalLinks("/"), { rel: "stylesheet", href: LANDING_V1_CSS }] : canonicalLinks("/"),
+    links: isLandingV1Host() || isArkoneEnHost() ? [...canonicalLinks("/"), { rel: "stylesheet", href: LANDING_V1_CSS }] : canonicalLinks("/"),
     scripts: [
       {
         type: "application/ld+json",
@@ -159,7 +160,7 @@ function Home() {
             </span>
           </div>
           <div className="hero__ui">
-            <a className="hero__scroll" href={isLandingV1Host() ? "#lv1-now" : isOtMainHost() ? "#officetel" : "#overview"}>
+            <a className="hero__scroll" href={isLandingV1Host() ? "#lv1-now" : isArkoneEnHost() ? "#lv1-b103" : isOtMainHost() ? "#officetel" : "#overview"}>
               <span className="hero__scroll_line" />
               <span>SCROLL</span>
             </a>
@@ -177,16 +178,25 @@ function Home() {
               <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
               <img className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
             </div>
-            <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="사전고객등록">
-              <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
-            </Link>
+            {isArkoneEnHost() ? (
+              /* 작업지시서 34: arkone-prugio.site 는 사전고객등록 대신 103㎡B 선착순 신청 원형 배지 */
+              <a href="/register?product=apt&src=b103" className="hero__quick_item hero__quick_item--reg" aria-label="103㎡B 선착순 신청">
+                <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+                <img className="hero__quick_content" src="/official/badge/hero_circle_b103.svg" alt="" />
+              </a>
+            ) : (
+              <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="사전고객등록">
+                <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+                <img className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
+              </Link>
+            )}
           </div>
         </section>
 
         {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
         {isLandingV1Host() ? <LandingV1 /> : (<>
-        {isOtMainHost() ? <OtFeature /> : null}
+        {/* 작업지시서 34: arkone-prugio.site 는 오피스텔·상가 사전고객등록 카드 대신 103㎡B 선착순 신청 */}
+        {isArkoneEnHost() ? <B103Feature /> : isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />
 
