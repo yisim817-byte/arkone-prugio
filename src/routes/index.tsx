@@ -8,19 +8,20 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
+import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_ROLE_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: isLandingV1Host() ? "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 12.7 청약" : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
+      { title: isLandingV1Host() ? V112_HOME_TITLE : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
       {
         name: "description",
         content: isLandingV1Host()
-          ? "청라 아크원 푸르지오 판매 현황. 아파트 103㎡B 계약 진행 중, 84㎡·103㎡A 12.26(토) 선착순 계약 예정, 오피스텔 987실 12.7(월) 청약(청약통장 없이). 모델하우스는 사전 예약제 · 분양문의 1833-3872."
+          ? V112_HOME_DESC
           : tx(
               "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 2순위 11.04 · 당첨자 발표 11.10.",
               META.home.desc,
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: homeJsonLd(isEnHost() ? EN_ORIGIN : isKrHost() ? KR_ORIGIN : LEGACY_ORIGIN, isEnHost()),
       },
+      ...(isLandingV1Host() ? faqJsonLd(V112_HOME_FAQ, "/") : []),
     ],
   }),
 });
@@ -56,7 +58,8 @@ function homeJsonLd(origin: string, en: boolean) {
         "@type": "WebPage",
         "@id": `${origin}/#webpage`,
         url: `${origin}/`,
-        name,
+        name: isLandingV1Host() && !en ? V112_HOME_TITLE : name,
+        ...(isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
         dateModified: isLandingV1Host() ? "2026-11-29" : "2026-11-25",
@@ -64,6 +67,8 @@ function homeJsonLd(origin: string, en: boolean) {
     ],
   });
 }
+
+const V112_ROLE = { __html: V112_HOME_ROLE_HTML };
 
 const SECTIONS = ["hero", "overview", "location", "history", "premium", "brand", "contact"] as const;
 
@@ -185,7 +190,7 @@ function Home() {
         </section>
 
         {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
-        {isLandingV1Host() ? <LandingV1 /> : (<>
+        {isLandingV1Host() ? (<><LandingV1 /><div data-v112-role="" dangerouslySetInnerHTML={V112_ROLE} /></>) : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />
