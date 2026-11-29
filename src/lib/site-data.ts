@@ -152,7 +152,8 @@ export function navForPath(pathname: string) {
 
 // ─────────────────────────────────────────────────────────────
 // 작업지시서 34: arkone-prugio.site 메뉴 = 공식 홈페이지 메뉴와 같은 순서·이름.
-// 공식과 다른 곳은 두 곳뿐: ① 홍보센터 「관심고객등록」 자리 → 「방문예약」(/visit)  ② 아파트 › 분양안내 맨 앞 「103㎡B 선착순 신청」
+// 공식과 다른 곳: ① 홍보센터 「관심고객등록」→「방문예약」 ② 아파트 › 분양안내 맨 앞 「103㎡B 선착순 신청」(유지)
+// ③ 2026-11-29 결정: 항공VR·E-모델하우스는 메뉴에서 뺌(주소는 남김, VR 준비 중)
 export const NAV_ARKONE_EN: NavItem[] = [
   { krName: "사업안내", enName: "OVERVIEW", to: "/pages/overview", children: [
     { krName: "사업개요", enName: "Overview", to: "/pages/overview" },
@@ -170,13 +171,11 @@ export const NAV_ARKONE_EN: NavItem[] = [
     { krName: "커뮤니티", enName: "Community", to: "/pages/community" },
     { krName: "시스템", enName: "System", to: "/pages/system" },
     { krName: "단지/동호수배치도", enName: "Dongho", to: "/pages/dongho" },
-    { krName: "항공VR", enName: "Air VR", to: "/pages/airvr" },
     { krName: "이동통신설비 협의결과서", enName: "Telecom", to: "/pages/comm_results" },
   ] },
   { krName: "아파트", enName: "APT", to: "/pages/unit", children: [
     { krName: "세대안내", enName: "Units", to: "/pages/unit", children: [
       { krName: "평면정보", enName: "Plans", to: "/pages/unit" },
-      { krName: "E-모델하우스", enName: "E-Model House", to: "/pages/emodelhouse" },
       { krName: "라이프업", enName: "Life Up", to: "/pages/lifeup" },
       { krName: "인테리어", enName: "Interior", to: "/pages/interior" },
       { krName: "마감재리스트", enName: "Texture", to: "/pages/texture" },
