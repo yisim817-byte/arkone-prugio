@@ -253,6 +253,7 @@ function OverviewPage() {
               { to: "/pages/schedule", label: "분양 일정·청약 안내" },
               { to: "/pages/location", label: "입지환경" },
               { to: "/pages/contact", label: "견본주택 오시는길" },
+              { to: "/pages/brand", label: "청라 개발 히스토리" },
               { to: "/register", label: "사전고객등록" },
             ]}
             sources={[{ ...SRC_APPLYHOME, date: "2026-10-29" }]}
