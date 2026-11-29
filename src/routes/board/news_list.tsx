@@ -2,8 +2,25 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteShell } from "@/components/site-shell";
 import { NEWS, type NewsItem } from "@/lib/news";
-import { canonicalLinks, tx } from "@/lib/seo-host";
+import { canonicalLinks, faqJsonLd, isEnHost, tx } from "@/lib/seo-host";
+import { GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { META } from "@/lib/i18n/en";
+
+/* V112 Q9 (그록봇): FAQ 0 페이지 보강. 답은 §2·이 페이지 기존 문장만. 화면 = JSON-LD. */
+const V112_FAQ: GuideFaq[] = [
+  {
+    "q": "언론보도 내용은 확정된 사실인가요?",
+    "a": "기사 발췌는 각 언론사 원문 인용이며, 계획·예정 사업은 확정이 아닙니다."
+  },
+  {
+    "q": "7호선 청라연장선은 언제 개통하나요?",
+    "a": "7호선 청라연장선은 개통 시기 미정입니다. 기사에 나온 교통 계획은 확정이 아닙니다."
+  },
+  {
+    "q": "최신 분양 일정은 어디서 확인하나요?",
+    "a": "분양 일정은 이 사이트 분양 일정 페이지에서 확인하실 수 있으며, 문의는 1833-3872로 해 주세요."
+  }
+];
 
 export const Route = createFileRoute("/board/news_list")({
   component: NewsListPage,
@@ -13,6 +30,7 @@ export const Route = createFileRoute("/board/news_list")({
       { name: "description", content: tx("청라 아크원 푸르지오 관련 언론보도 목록. 공급 일정·청라국제업무단지 개발 관련 기사를 언론사 원문 기준으로 정리했습니다.", META.news.desc) },
     ],
     links: canonicalLinks("/board/news_list"),
+    scripts: isEnHost() ? [] : faqJsonLd(V112_FAQ, "/board/news_list"),
   }),
 });
 
@@ -78,6 +96,7 @@ function NewsListPage() {
               »
             </button>
           </div>
+          {isEnHost() ? null : <GuideDetail faq={V112_FAQ} />}
         </section>
       </div>
       {selected ? (

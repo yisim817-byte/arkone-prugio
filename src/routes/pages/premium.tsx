@@ -1,18 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
 import { SubNotice } from "@/components/notice";
-import { canonicalLinks, tx } from "@/lib/seo-host";
+import { canonicalLinks, faqJsonLd, isEnHost, tx } from "@/lib/seo-host";
+import { GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { META } from "@/lib/i18n/en";
 import { imgDims } from "@/components/img";
+
+/* V112 Q9 (그록봇): FAQ 0 페이지 보강. 답은 §2·이 페이지 기존 문장만. 화면 = JSON-LD. */
+const V112_FAQ: GuideFaq[] = [
+  {
+    "q": "청라 아크원 푸르지오는 분양가 상한제 적용 아파트인가요?",
+    "a": "네. 청라 아크원 푸르지오 아파트는 분양가 상한제가 적용되는 단지입니다(입주자모집공고 2026.10.22 기준)."
+  },
+  {
+    "q": "청라 아크원 푸르지오 아파트 조망은 어떤 구조인가요?",
+    "a": "일부 세대는 2면 또는 3면 개방 구조로 오션·시티뷰를 누릴 수 있게 설계되었습니다. 조망은 동·층·호별로 다릅니다."
+  },
+  {
+    "q": "수납 공간은 어떻게 구성되나요?",
+    "a": "팬트리 2개소 이상을 제공합니다. 이미지는 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다."
+  }
+];
 
 export const Route = createFileRoute("/pages/premium")({
   component: PremiumPage,
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 프리미엄 | 상품 특징 안내", META.premium.title) },
-      { name: "description", content: tx("청라 아크원 푸르지오 프리미엄. 2,911세대·실 브랜드타운, 오션·시티뷰(일부 세대), 분양가 상한제 적용 등 사업주체 공개 상품 특징을 정리했습니다.", META.premium.desc) },
+      { name: "description", content: tx("청라 아크원 푸르지오 프리미엄. 오션·시티뷰(일부 세대), 분양가 상한제 적용, 팬트리 2개소 이상 등 상품 특징을 정리했습니다.", META.premium.desc) },
     ],
     links: canonicalLinks("/pages/premium"),
+    scripts: isEnHost() ? [] : faqJsonLd(V112_FAQ, "/pages/premium"),
   }),
 });
 
@@ -130,6 +148,10 @@ function PremiumPage() {
             </article>
           </div>
           <SubNotice items={["상기 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다."]} />
+          {isEnHost() ? null : <GuideDetail faq={V112_FAQ} />}
+{isEnHost() ? null : (
+          <p className="v112-src" style={{ maxWidth: 1080, margin: "24px auto", padding: "0 20px", fontSize: 13, color: "#666" }}>출처: 청약홈 입주자모집공고(2026.10.22 게시) · 확인 기준일 2026-11-29</p>
+          )}
         </section>
       </div>
     </SiteShell>
