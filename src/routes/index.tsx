@@ -8,23 +8,26 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
+      { title: isLandingV1Host() ? "청라 아크원 푸르지오 | 103㎡B 계약 · 12.26 선착순 · 오피스텔 12.7 청약" : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
       {
         name: "description",
-        content: tx(
-          "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 2순위 11.04 · 당첨자 발표 11.10.",
-          META.home.desc,
-        ),
+        content: isLandingV1Host()
+          ? "청라 아크원 푸르지오 판매 현황. 아파트 103㎡B 계약 진행 중, 84㎡·103㎡A 12.26(토) 선착순 계약 예정, 오피스텔 987실 12.7(월) 청약(청약통장 없이). 모델하우스는 사전 예약제 · 분양문의 1833-3872."
+          : tx(
+              "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 2순위 11.04 · 당첨자 발표 11.10.",
+              META.home.desc,
+            ),
       },
     ],
-    links: canonicalLinks("/"),
+    links: isLandingV1Host() ? [...canonicalLinks("/"), { rel: "stylesheet", href: LANDING_V1_CSS }] : canonicalLinks("/"),
     scripts: [
       {
         type: "application/ld+json",
@@ -56,7 +59,7 @@ function homeJsonLd(origin: string, en: boolean) {
         name,
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
-        dateModified: "2026-11-25",
+        dateModified: isLandingV1Host() ? "2026-11-29" : "2026-11-25",
       },
     ],
   });
@@ -154,7 +157,7 @@ function Home() {
             </span>
           </div>
           <div className="hero__ui">
-            <a className="hero__scroll" href={isOtMainHost() ? "#officetel" : "#overview"}>
+            <a className="hero__scroll" href={isLandingV1Host() ? "#lv1-now" : isOtMainHost() ? "#officetel" : "#overview"}>
               <span className="hero__scroll_line" />
               <span>SCROLL</span>
             </a>
@@ -179,6 +182,8 @@ function Home() {
           </div>
         </section>
 
+        {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
+        {isLandingV1Host() ? <LandingV1 /> : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />
@@ -431,6 +436,7 @@ function Home() {
             </article>
           </div>
         </section>
+        </>)}
       </main>
       {video ? <YoutubeModal id={YOUTUBE_ID} onClose={() => setVideo(false)} /> : null}
     </SiteShell>
