@@ -173,18 +173,18 @@ function Home() {
                 <b>{tx("청라 아크원", "Cheongna Ark-One")}</b> <br className="m-only" /> {tx("홍보영상", "promo video")}
               </span>
               <span className="hero__video_play">
-                <img src="/resources/img/pages/main/ico_yt.svg" alt="" {...imgDims("/resources/img/pages/main/ico_yt.svg")} data-dims="" />
+                <img aria-hidden="true" src="/resources/img/pages/main/ico_yt.svg" alt="" {...imgDims("/resources/img/pages/main/ico_yt.svg")} data-dims="" />
               </span>
             </button>
           </div>
           <div className="hero__quick">
             <div className="hero__quick_item" aria-label="분양가 상한제 적용단지">
-              <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
             </div>
             <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="사전고객등록">
-              <img className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
             </Link>
           </div>
         </section>
@@ -200,7 +200,7 @@ function Home() {
         <section className="hero-define">
           <Img className="hero-define__visual" src="/resources/img/pages/main/hero_brand_img.v4.webp" alt="청라 아크원 푸르지오 엠블럼" />
           <div className="hero-define__copy">
-            <Img src="/resources/img/pages/main/ico_star.svg" alt="" width={28} height={28} />
+            <Img src="/resources/img/pages/main/ico_star.svg" alt="" aria-hidden="true" width={28} height={28} />
             <p className="hero-define__title">아크원(ARK-ONE)이란?</p>
             <strong className="hero-define__keyword">
               <b>A</b>BSOLUTE
@@ -220,7 +220,7 @@ function Home() {
         </section>
 
         <section id="overview" className="section-overview">
-          <Img className="bg" src="/resources/img/pages/main/overview_bg.v4.webp" alt="" />
+          <Img className="bg" src="/resources/img/pages/main/overview_bg.v4.webp" alt="" aria-hidden="true" />
           <span className="dim" />
           <div className="section-overview__inner">
             <header>
@@ -409,7 +409,7 @@ function Home() {
         <section id="brand" className="section-brand">
           <picture>
             <source media="(max-width: 1024px)" srcSet="/resources/img/pages/main/brand_bg_m.v4.webp" />
-            <Img className="bg" src="/resources/img/pages/main/brand_bg.v4.webp" alt="" />
+            <Img className="bg" src="/resources/img/pages/main/brand_bg.v4.webp" alt="" aria-hidden="true" />
           </picture>
           <div className="frame">
             <p className="section-brand__eyebrow">THE NATURAL NOBILITY</p>
@@ -423,7 +423,7 @@ function Home() {
         </section>
 
         <section id="contact" className="section-contact">
-          <Img className="bg" src="/resources/img/pages/main/contact_bg.v4.webp" alt="" />
+          <Img className="bg" src="/resources/img/pages/main/contact_bg.v4.webp" alt="" aria-hidden="true" />
           <h2>CONTACT US</h2>
           <div className="contact-schedule">
             <p><b>청라 아크원 푸르지오(APT) 청약 일정 — 입주자모집공고 기준</b></p>
