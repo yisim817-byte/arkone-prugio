@@ -1797,3 +1797,12 @@ body.prereg-lock { overflow: hidden; }
   .otp-dots { display: flex; }
 }
 
+
+/* 2026-12-01 처리방침 개정(07항 행태정보 표·개정 안내·이전 처리방침) */
+.privacy-notice { margin: 12px 0 20px; padding: 12px 14px; border: 1px solid var(--line-normal); border-radius: 8px; background: rgba(0, 75, 69, 0.06); }
+.privacy-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 12px; }
+.privacy-table-wrap table { min-width: 560px; }
+.privacy-page table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.privacy-page th, .privacy-page td { border: 1px solid var(--line-normal); padding: 10px; text-align: left; vertical-align: top; }
+.privacy-prev { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line-normal); }
+.privacy-prev summary { cursor: pointer; font-weight: 600; }

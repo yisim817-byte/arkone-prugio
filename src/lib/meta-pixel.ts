@@ -5,12 +5,20 @@
 export const META_PIXEL_ID = "2876685346018883";
 
 /**
+ * 픽셀 작동 시작 시각(UTC). 이 시각 전에는 픽셀을 전혀 불러오지 않는다.
+ * 개인정보처리방침 07항(행태정보) 개정: 공고 2026.12.1 · 시행 2026.12.8 00:00(KST) — 처리방침 08항의 7일 전 고지와 맞춘다.
+ */
+export const META_PIXEL_START_UTC = "2026-12-07T15:00:00Z";
+
+/**
  * 메타 기본 코드. 로컬 개발 화면(localhost·127.0.0.1)에서는 켜지지 않는다.
+ * autoConfig 를 꺼서 메타가 버튼·입력칸을 자동으로 읽어 가지 않게 한다(처리방침 07항에 적은 신호만 보냄).
  * 첫 화면의 PageView 는 여기서 보내고, 이후 화면 이동은 MetaPixelTracker 가 보낸다.
  */
 export const META_PIXEL_BOOTSTRAP = `(function(){var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h==="[::1]")return;
+if(Date.now()<Date.parse("${META_PIXEL_START_UTC}"))return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${META_PIXEL_ID}');fbq('track','PageView');})();`;
+fbq('set','autoConfig',false,'${META_PIXEL_ID}');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');})();`;
 
 type Fbq = (...args: unknown[]) => void;
 
