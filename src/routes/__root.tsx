@@ -4,6 +4,8 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { SITE_NAME } from "@/lib/site-data";
 import { EN_ORIGIN, KR_ORIGIN, isEnHost, isIndexablePath, isKrHost } from "@/lib/seo-host";
+import { META_PIXEL_BOOTSTRAP, META_PIXEL_ID } from "@/lib/meta-pixel";
+import { MetaPixelTracker } from "@/components/meta-pixel-tracker";
 
 export const Route = createRootRoute({
   head: ({ matches }) => {
@@ -75,9 +77,21 @@ export const Route = createRootRoute({
     <html lang={isEnHost() ? "en" : "ko"} translate="no" className="notranslate" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* 2026-12-01 메타 픽셀 기본 코드(PageView) — src/lib/meta-pixel.ts */}
+        <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: META_PIXEL_BOOTSTRAP }} />
       </head>
       <body>
         <PreviewHostBridge />
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+          />
+        </noscript>
+        <MetaPixelTracker />
         <AuthProvider>
           <Outlet />
         </AuthProvider>

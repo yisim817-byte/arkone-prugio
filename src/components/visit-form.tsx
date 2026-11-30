@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
 import { loadVisitConfig, VISIT_SLOT_LABEL, type VisitOption } from "@/lib/visit-config";
 import { tx } from "@/lib/seo-host";
+import { trackPixel } from "@/lib/meta-pixel";
 const ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-visit-submit";
 const CONSENT_VERSION = "visit-2026-10-22-v1";
 const INTERESTS = ["아파트", "오피스텔", "상가"] as const;
@@ -92,6 +93,8 @@ export function VisitForm() {
         setAlert(`접수를 확인하지 못했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도하시거나 ${SITE_PHONE}로 문의해 주세요.`);
         return;
       }
+      // 메타 픽셀: 접수가 확인된 신규 방문예약만 Lead(개인정보는 보내지 않음).
+      if (!data.duplicate) trackPixel("Lead", { content_name: "visit" });
       setDone({
         receipt: data.receipt_no || "",
         dateLabel: data.visit_date ? (data.date_label || dates?.find((d) => d.value === data.visit_date)?.label || data.visit_date) : "",

@@ -3,6 +3,7 @@ import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
 import { PreregShare } from "@/components/prereg-share";
 import { Link } from "@tanstack/react-router";
 import { isOtMainHost } from "@/lib/seo-host";
+import { trackPixel } from "@/lib/meta-pixel";
 
 const ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-prereg-submit";
 const CONSENT_VERSION = "2026-09-26-v2+r13"; // 작업지시서 13: 방문 항목을 뺀 동의(+visit1 → +r13)
@@ -163,6 +164,8 @@ export function RegisterForm() {
       hp: "",
     });
     if (!data) return;
+    // 메타 픽셀: 1단계 접수가 확인된 신규 등록만 Lead(개인정보는 보내지 않음).
+    if (!data.duplicate) trackPixel("Lead", { content_name: "prereg", content_category: product || "unknown" });
     setReceipt(data.receipt_no || "");
     setCreatedAt(data.created_at || "");
     setDuplicate(Boolean(data.duplicate));
