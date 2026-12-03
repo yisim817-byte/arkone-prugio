@@ -1813,3 +1813,5 @@ body.prereg-lock { overflow: hidden; }
   html:has(.otd),
   html:has(.otd) body { overflow-x: clip; }
 }
+/* 위젯 좌우 끝을 같은 페이지의 안내 블록과 맞춘다 */
+.page_container .otd { max-width: none; padding-inline: 0; }
