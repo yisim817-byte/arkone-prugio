@@ -79,8 +79,8 @@ export const NAV: NavItem[] = [
   {
     krName: "오피스텔",
     enName: "OT",
-    to: "#popup_soon_officetel",
-    // 상위 메뉴는 기존 공식 팝업 그대로(작업지시서 16-2). 상세(평면·층별 공급금액·옵션)는 하위 메뉴로 연결.
+    to: "/pages/officetel",
+    // 2026-12-03 PM: 기존 '오픈예정' 팝업 삭제. 상위 메뉴도 오피스텔 상세(평면·층별 공급금액·옵션)로 바로 간다.
     children: [{ krName: "공급금액·평면·옵션", enName: "Detail", to: "/pages/officetel" }],
   },
   {
@@ -133,7 +133,7 @@ export const PAGE_META: Record<
     parentEn: "INFORMATION",
   },
   "/103b": { en: "INFORMATION", kr: "103㎡B 선착순 안내", parentKr: "청약안내", parentEn: "INFORMATION" },
-  "/pages/officetel": { en: "OFFICETEL", kr: "오피스텔", parentKr: "청약안내", parentEn: "INFORMATION" },
+  "/pages/officetel": { en: "OFFICETEL", kr: "공급금액·평면·옵션", parentKr: "오피스텔", parentEn: "OT" },
   "/board/news_list": { en: "NEWS", kr: "언론보도", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/video": { en: "MEDIA", kr: "홍보영상", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/plans": { en: "PLANS", kr: "평면정보", parentKr: "아파트", parentEn: "APT" },

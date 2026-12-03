@@ -88,7 +88,7 @@ export const Route = createRootRoute({
         </AuthProvider>
         <Scripts />
         <script src="/ark-popup-wo30.js" defer />
-        <script src="/plan-open-bar.js" data-mode="hq" data-phone="1833-3872" defer />
+        <script src="/plan-open-bar.js" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
       </body>
     </html>
   ),
