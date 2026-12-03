@@ -19,6 +19,7 @@ import { Route as VisitRouteImport } from './routes/visit'
 import { Route as BoardNews_listRouteImport } from './routes/board/news_list'
 import { Route as PagesBrandRouteImport } from './routes/pages/brand'
 import { Route as PagesChangeinfoRouteImport } from './routes/pages/changeinfo'
+import { Route as PagesCommercialRouteImport } from './routes/pages/commercial'
 import { Route as PagesCompareRouteImport } from './routes/pages/compare'
 import { Route as PagesContactRouteImport } from './routes/pages/contact'
 import { Route as PagesDocnormalRouteImport } from './routes/pages/docnormal'
@@ -79,6 +80,11 @@ const PagesBrandRoute = PagesBrandRouteImport.update({
 const PagesChangeinfoRoute = PagesChangeinfoRouteImport.update({
   id: '/pages/changeinfo',
   path: '/pages/changeinfo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesCommercialRoute = PagesCommercialRouteImport.update({
+  id: '/pages/commercial',
+  path: '/pages/commercial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagesCompareRoute = PagesCompareRouteImport.update({
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/board/news_list': typeof BoardNews_listRoute
   '/pages/brand': typeof PagesBrandRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/commercial': typeof PagesCommercialRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/board/news_list': typeof BoardNews_listRoute
   '/pages/brand': typeof PagesBrandRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/commercial': typeof PagesCommercialRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/board/news_list': typeof BoardNews_listRoute
   '/pages/brand': typeof PagesBrandRoute
   '/pages/changeinfo': typeof PagesChangeinfoRoute
+  '/pages/commercial': typeof PagesCommercialRoute
   '/pages/compare': typeof PagesCompareRoute
   '/pages/contact': typeof PagesContactRoute
   '/pages/docnormal': typeof PagesDocnormalRoute
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/board/news_list'
     | '/pages/brand'
     | '/pages/changeinfo'
+    | '/pages/commercial'
     | '/pages/compare'
     | '/pages/contact'
     | '/pages/docnormal'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/board/news_list'
     | '/pages/brand'
     | '/pages/changeinfo'
+    | '/pages/commercial'
     | '/pages/compare'
     | '/pages/contact'
     | '/pages/docnormal'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/board/news_list'
     | '/pages/brand'
     | '/pages/changeinfo'
+    | '/pages/commercial'
     | '/pages/compare'
     | '/pages/contact'
     | '/pages/docnormal'
@@ -290,6 +302,7 @@ export interface RootRouteChildren {
   BoardNews_listRoute: typeof BoardNews_listRoute
   PagesBrandRoute: typeof PagesBrandRoute
   PagesChangeinfoRoute: typeof PagesChangeinfoRoute
+  PagesCommercialRoute: typeof PagesCommercialRoute
   PagesCompareRoute: typeof PagesCompareRoute
   PagesContactRoute: typeof PagesContactRoute
   PagesDocnormalRoute: typeof PagesDocnormalRoute
@@ -373,6 +386,13 @@ declare module '@tanstack/react-router' {
       path: '/pages/changeinfo'
       fullPath: '/pages/changeinfo'
       preLoaderRoute: typeof PagesChangeinfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pages/commercial': {
+      id: '/pages/commercial'
+      path: '/pages/commercial'
+      fullPath: '/pages/commercial'
+      preLoaderRoute: typeof PagesCommercialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pages/compare': {
@@ -466,6 +486,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoardNews_listRoute: BoardNews_listRoute,
   PagesBrandRoute: PagesBrandRoute,
   PagesChangeinfoRoute: PagesChangeinfoRoute,
+  PagesCommercialRoute: PagesCommercialRoute,
   PagesCompareRoute: PagesCompareRoute,
   PagesContactRoute: PagesContactRoute,
   PagesDocnormalRoute: PagesDocnormalRoute,

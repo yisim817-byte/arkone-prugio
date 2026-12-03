@@ -96,9 +96,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             </ul>
           </nav>
           <div className="header__util_wrap">
-            <a href="#popup_soon_commercial" className="header__btn_commercial" data-popup-soon="commercial" aria-haspopup="dialog">
+            <Link to="/pages/commercial" className="header__btn_commercial">
               <span>근린생활시설</span>
-            </a>
+            </Link>
             <a href={SITE_TEL_HREF} className="header__tel">
               {SITE_PHONE}
             </a>
@@ -134,9 +134,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
               </li>
             ))}
           </ul>
-          <a href="#popup_soon_commercial" className="allmenu__btn_commercial header__btn_commercial" data-popup-soon="commercial" aria-haspopup="dialog" onClick={close}>
+          <Link to="/pages/commercial" className="allmenu__btn_commercial header__btn_commercial" onClick={close}>
             <span>근린생활시설</span>
-          </a>
+          </Link>
         </nav>
       </div>
     </>
