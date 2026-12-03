@@ -1806,3 +1806,10 @@ body.prereg-lock { overflow: hidden; }
 .privacy-page th, .privacy-page td { border: 1px solid var(--line-normal); padding: 10px; text-align: left; vertical-align: top; }
 .privacy-prev { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line-normal); }
 .privacy-prev summary { cursor: pointer; font-weight: 600; }
+
+/* 오피스텔 상세 위젯(/pages/officetel): html·body overflow-x:hidden 이 body 를 스크롤 컨테이너로 만들어
+   타입 탭 고정(sticky)이 동작하지 않는다. 위젯이 있는 페이지에서만 clip(가로 넘침 차단은 동일)으로 바꾼다. */
+@supports (overflow-x: clip) {
+  html:has(.otd),
+  html:has(.otd) body { overflow-x: clip; }
+}

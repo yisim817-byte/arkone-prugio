@@ -80,7 +80,8 @@ export const NAV: NavItem[] = [
     krName: "오피스텔",
     enName: "OT",
     to: "#popup_soon_officetel",
-    children: [],
+    // 상위 메뉴는 기존 공식 팝업 그대로(작업지시서 16-2). 상세(평면·층별 공급금액·옵션)는 하위 메뉴로 연결.
+    children: [{ krName: "공급금액·평면·옵션", enName: "Detail", to: "/pages/officetel" }],
   },
   {
     krName: "홍보센터",

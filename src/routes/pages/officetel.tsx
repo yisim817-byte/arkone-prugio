@@ -3,6 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 import { canonicalLinks, faqJsonLd } from "@/lib/seo-host";
 import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
+import { OTD_CSS, OtDetail } from "@/components/ot-detail";
 
 const TITLE = "청라 아크원 푸르지오 오피스텔 청약 | 12.7 일정·자격·공급금액";
 const DESC =
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/pages/officetel")({
       { title: TITLE },
       { name: "description", content: DESC },
     ],
-    links: canonicalLinks("/pages/officetel"),
+    links: [...canonicalLinks("/pages/officetel"), { rel: "stylesheet", href: OTD_CSS }],
     scripts: faqJsonLd(FAQ, "/pages/officetel"),
   }),
 });
@@ -173,6 +174,13 @@ function OfficetelPage() {
             아파트와 다른 점은 자격·전매·중도금 조건을 한 표로 모아 둔{" "}
             <Link to="/compare">아파트와 오피스텔 비교</Link>에서 보면 됩니다.
           </p>
+
+          {/* 오피스텔 상세 위젯: 8타입 평면·면적·층별 공급금액·납부일정·유상옵션(일정 요약은 위 표와 겹쳐 숨김) */}
+          <section className="seo-guide" aria-label="타입별 평면·공급금액·옵션">
+            <h2 className="seo-guide__subtitle">타입별 평면·층별 공급금액·유상옵션</h2>
+            <p>8개 타입의 면적·평면과 동·층별 공급금액, 선택한 층의 납부일정, 유상옵션 금액을 확인할 수 있습니다.</p>
+          </section>
+          <OtDetail headerSelector=".header" hero={false} />
 
           <GuideDetail
             faq={FAQ}
