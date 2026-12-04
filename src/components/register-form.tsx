@@ -83,7 +83,8 @@ export function RegisterForm() {
       }
       const params = new URLSearchParams(location.search);
       const requestedProduct = params.get("product");
-      if (requestedProduct === "apt" || requestedProduct === "officetel" || requestedProduct === "commercial") {
+      // PM 지시(2026-12-04): 아파트 사전고객등록은 없애고 선착순 참여 고객등록(/fcfs)으로 받는다. 옛 아파트 주소는 register 라우트가 /fcfs 로 보낸다.
+      if (requestedProduct === "officetel" || requestedProduct === "commercial") {
         setProduct(requestedProduct);
         setDialog(true);
         if (requestedProduct === "officetel") setInterest("오피스텔");
@@ -141,7 +142,7 @@ export function RegisterForm() {
     event.preventDefault();
     const digits = phone.replace(/\D/g, "");
     const next: Record<string, string> = {};
-    if (!product) next.product = "아파트·오피스텔·상가 중 등록하실 상품을 선택해 주세요.";
+    if (!product) next.product = "오피스텔·상가 중 등록하실 상품을 선택해 주세요.";
     if (!age14) next.age = "만 14세 이상만 등록할 수 있습니다.";
     if (name.trim().length < 2 || name.trim().length > 20) next.name = "2~20자로 입력해 주세요.";
     if (!(digits.startsWith("010") && digits.length === 11)) next.phone = "010으로 시작하는 11자리를 입력해 주세요.";
@@ -246,11 +247,11 @@ export function RegisterForm() {
                 <fieldset className={`reg__product${errors.product ? " is-err" : ""}`}>
                   <legend>등록 상품</legend>
                   <div className="reg__product-options">
-                    <label><input type="radio" name="product" value="apt" checked={product === "apt"} onChange={() => { setProduct("apt"); setInterest(""); setSpecial(""); }} /><span>아파트</span></label>
                     <label><input type="radio" name="product" value="officetel" checked={product === "officetel"} onChange={() => { setProduct("officetel"); setInterest("오피스텔"); setSpecial(""); }} /><span>오피스텔</span></label>
                     <label><input type="radio" name="product" value="commercial" checked={product === "commercial"} onChange={() => { setProduct("commercial"); setInterest("상가"); setSpecial(""); }} /><span>상가</span></label>
                   </div>
                   {errors.product ? <p className="reg__msg">{errors.product}</p> : null}
+                  <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: 1.5 }}>아파트는 <a href="/fcfs" style={{ color: "#c3395a", fontWeight: 700, textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>(이름·휴대전화)으로 접수합니다.</p>
                 </fieldset>
                 <label className="reg-dialog__all">
                   <input type="checkbox" checked={age14 && collect && mkPhone && mkSms} onChange={(e) => { const on = e.target.checked; setAge14(on); setCollect(on); setMarketing(on); }} />

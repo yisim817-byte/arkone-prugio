@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { SiteShell } from "@/components/site-shell";
 import { RegisterForm } from "@/components/register-form";
 import { canonicalLinks } from "@/lib/seo-host";
 
 const PRODUCT_TITLE: Record<string, string> = {
-  apt: "아파트 사전고객등록",
   officetel: "오피스텔 사전고객등록",
   commercial: "상가 사전고객등록",
 };
@@ -14,22 +13,27 @@ export const Route = createFileRoute("/register")({
   component: RegisterPage,
   head: () => ({
     meta: [
-      { title: "APT 사전고객등록 | 청라 아크원 푸르지오" },
-      { name: "description", content: "청라 아크원 푸르지오 APT 사전고객등록. 이름·연락처·생년월일 6자리 입력과 개인정보 수집 동의 후 안내를 받을 수 있습니다." },
+      { title: "오피스텔·상가 사전고객등록 | 청라 아크원 푸르지오" },
+      { name: "description", content: "청라 아크원 푸르지오 오피스텔·상가 사전고객등록. 아파트는 선착순 참여 고객등록(이름·휴대전화)으로 접수합니다." },
     ],
     links: canonicalLinks("/register"),
   }),
 });
 
 function RegisterPage() {
-  const [fcfs, setFcfs] = useState(false);
   // 작업지시서 13 · 4-1: 옛 방문예약 주소(/register?visit=1, #visit)는 방문예약 전용 페이지로 보낸다.
+  // PM 지시(2026-12-04): 아파트 사전고객등록은 없앴다. 옛 아파트·선착순 주소(product=apt, src=fcfs1226)는 /fcfs 로 보낸다(utm 유지).
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.get("visit") === "1" || location.hash === "#visit") location.replace("/visit");
+    if (params.get("visit") === "1" || location.hash === "#visit") return location.replace("/visit");
+    if (params.get("product") === "apt" || params.get("src") === "fcfs1226") {
+      const keep = new URLSearchParams();
+      params.forEach((v, k) => { if (k.startsWith("utm_")) keep.set(k, v); });
+      const q = keep.toString();
+      return location.replace(`/fcfs${q ? `?${q}` : ""}`);
+    }
     const title = PRODUCT_TITLE[params.get("product") || ""];
     if (title) document.title = `${title} | 청라 아크원 푸르지오`;
-    setFcfs(params.get("src") === "fcfs1226");
   }, []);
   return (
     <SiteShell path="/register">
@@ -52,7 +56,7 @@ function RegisterPage() {
             </div>
           </aside>
           <div>
-            {fcfs ? <p role="note" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #C3395A", background: "#fdecef", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>12.26(토) 아파트 선착순 계약 예정 · 선착순 고객등록은 아파트 사전고객등록으로 접수됩니다.</p> : null}
+            <p role="note" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #C3395A", background: "#fdecef", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>12.26(토) 아파트 선착순 계약 예정 · 아파트는 <a href="/fcfs" style={{ color: "#c3395a", textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>으로 접수합니다.</p>
             <RegisterForm />
           </div>
         </section>

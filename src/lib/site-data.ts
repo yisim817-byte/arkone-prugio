@@ -88,6 +88,7 @@ export const NAV: NavItem[] = [
     enName: "MEDIA",
     to: "/register",
     children: [
+      { krName: "선착순 참여 고객등록", enName: "First Come", to: "/fcfs" },
       { krName: "사전고객등록", enName: "Register", to: "/register" },
       { krName: "방문예약", enName: "Visit", to: "/visit" },
       { krName: "견본주택 안내", enName: "MODEL HOUSE", to: "/event" },
@@ -137,6 +138,7 @@ export const PAGE_META: Record<
   "/board/news_list": { en: "NEWS", kr: "언론보도", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/video": { en: "MEDIA", kr: "홍보영상", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/plans": { en: "PLANS", kr: "평면정보", parentKr: "아파트", parentEn: "APT" },
+  "/fcfs": { en: "FIRST COME", kr: "선착순 참여 고객등록", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/register": { en: "REGISTER", kr: "사전고객등록", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/visit": { en: "VISIT", kr: "방문예약", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/event": { en: "MODEL HOUSE", kr: "견본주택 안내", parentKr: "홍보센터", parentEn: "MEDIA" },

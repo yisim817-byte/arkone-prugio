@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R103bRouteImport } from './routes/103b'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as EventRouteImport } from './routes/event'
+import { Route as FcfsRouteImport } from './routes/fcfs'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VisitRouteImport } from './routes/visit'
@@ -50,6 +51,11 @@ const CompareRoute = CompareRouteImport.update({
 const EventRoute = EventRouteImport.update({
   id: '/event',
   path: '/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FcfsRoute = FcfsRouteImport.update({
+  id: '/fcfs',
+  path: '/fcfs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/103b': typeof R103bRoute
   '/compare': typeof CompareRoute
   '/event': typeof EventRoute
+  '/fcfs': typeof FcfsRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
@@ -172,6 +179,7 @@ export interface FileRoutesByTo {
   '/103b': typeof R103bRoute
   '/compare': typeof CompareRoute
   '/event': typeof EventRoute
+  '/fcfs': typeof FcfsRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/103b': typeof R103bRoute
   '/compare': typeof CompareRoute
   '/event': typeof EventRoute
+  '/fcfs': typeof FcfsRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/visit': typeof VisitRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/103b'
     | '/compare'
     | '/event'
+    | '/fcfs'
     | '/privacy'
     | '/register'
     | '/visit'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/103b'
     | '/compare'
     | '/event'
+    | '/fcfs'
     | '/privacy'
     | '/register'
     | '/visit'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/103b'
     | '/compare'
     | '/event'
+    | '/fcfs'
     | '/privacy'
     | '/register'
     | '/visit'
@@ -296,6 +308,7 @@ export interface RootRouteChildren {
   R103bRoute: typeof R103bRoute
   CompareRoute: typeof CompareRoute
   EventRoute: typeof EventRoute
+  FcfsRoute: typeof FcfsRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   VisitRoute: typeof VisitRoute
@@ -344,6 +357,13 @@ declare module '@tanstack/react-router' {
       path: '/event'
       fullPath: '/event'
       preLoaderRoute: typeof EventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fcfs': {
+      id: '/fcfs'
+      path: '/fcfs'
+      fullPath: '/fcfs'
+      preLoaderRoute: typeof FcfsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -480,6 +500,7 @@ const rootRouteChildren: RootRouteChildren = {
   R103bRoute: R103bRoute,
   CompareRoute: CompareRoute,
   EventRoute: EventRoute,
+  FcfsRoute: FcfsRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   VisitRoute: VisitRoute,
