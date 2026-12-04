@@ -21,7 +21,7 @@ const KR_SITEMAP: ReadonlyArray<readonly [string, string]> = [
   ["/pages/overview", "2026-11-29"],
   ["/compare", "2026-11-30"],
   ["/pages/schedule", "2026-11-30"],
-  ["/pages/officetel", "2026-11-30"],
+  ["/pages/officetel", "2026-12-03"],
   ["/103b", "2026-11-30"],
   ["/pages/location", "2026-11-13"],
   ["/pages/contact", "2026-11-30"],
@@ -133,13 +133,13 @@ const FAQ_PATHS = new Set([
 ]);
 const KR_PAGE_TITLES: Record<string, string> = {
   "/103b": "청라 아크원 푸르지오 103㎡B 선착순 공급 참여의향서 접수",
-  "/pages/officetel": "청라 아크원 푸르지오 오피스텔 청약 | 12.7 일정·자격·공급금액",
+  "/pages/officetel": "청라 아크원 푸르지오 오피스텔 청약 일정과 타입별 공급금액",
 };
 
 /** 화면 확인 기준일. sitemap lastmod(수정일)와 다를 때만 적는다. */
 const KR_CONFIRMED: Record<string, string> = {
   "/pages/schedule": "2026-11-30",
-  "/pages/officetel": "2026-11-30",
+  "/pages/officetel": "2026-12-03",
   "/pages/contact": "2026-11-30",
   "/pages/changeinfo": "2026-11-30",
   "/pages/docspecial": "2026-11-30",

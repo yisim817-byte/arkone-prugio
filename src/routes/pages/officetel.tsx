@@ -26,6 +26,11 @@ function OfficetelPage() {
     <SiteShell path="/pages/officetel">
       <div className="page_content">
         <section className="page_container">
+          <header style={{ margin: "1.5rem auto", maxWidth: "72rem", padding: "0 1rem" }}>
+            <h1>청라 아크원 푸르지오 오피스텔 청약 일정과 타입별 공급금액</h1>
+            <p>2026년 12월 7일 인터넷 청약은 오전 9시부터 오후 5시 30분까지입니다. 당첨자 발표는 12월 11일 오후 4시 이후이며, 계약 일정은 12월 12~13일입니다.</p>
+            <p><a href="https://www.arkone-prugio.com/pages/gonggo_ot">사업주체 오피스텔 정정 분양광고</a> · <Link to="/pages/schedule">전체 분양 일정</Link></p>
+          </header>
           <OtDetail headerSelector=".header" />
 
           <p className="plans-link">
