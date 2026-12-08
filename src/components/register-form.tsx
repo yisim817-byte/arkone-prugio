@@ -166,7 +166,7 @@ export function RegisterForm() {
     });
     if (!data) return;
     // 메타 픽셀: 1단계 접수가 확인된 신규 등록만 Lead(개인정보는 보내지 않음).
-    if (!data.duplicate) trackPixel("Lead", { content_name: "prereg", content_category: product || "unknown" });
+    if (!data.duplicate) trackPixel("Lead", { content_name: product === "officetel" ? "register_ot" : product === "commercial" ? "register_cm" : `register_${product || "unknown"}`, content_category: product || "unknown" });
     setReceipt(data.receipt_no || "");
     setCreatedAt(data.created_at || "");
     setDuplicate(Boolean(data.duplicate));
