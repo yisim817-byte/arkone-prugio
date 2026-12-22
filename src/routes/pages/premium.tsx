@@ -150,7 +150,7 @@ function PremiumPage() {
           <SubNotice items={["상기 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다."]} />
           {isEnHost() ? null : <GuideDetail faq={V112_FAQ} />}
 {isEnHost() ? null : (
-          <p className="v112-src" style={{ maxWidth: 1080, margin: "24px auto", padding: "0 20px", fontSize: 13, color: "#666" }}>출처: 청약홈 입주자모집공고(2026.10.22 게시) · 확인 기준일 2026-11-29</p>
+          <p className="v112-src" style={{ maxWidth: 1080, margin: "24px auto", padding: "0 20px", fontSize: 13, color: "#666" }}>출처: 청약홈 입주자모집공고(2026.10.22 게시) · 확인 기준일 2026-12-22</p>
           )}
         </section>
       </div>

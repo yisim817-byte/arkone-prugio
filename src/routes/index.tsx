@@ -10,18 +10,19 @@ import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
 import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
-import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_ROLE_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
+import { v112HomeDesc, v112HomeFaq, v112HomeRoleHtml, v112HomeTitle } from "@/lib/v112-home";
+import { APT_PHRASE, AS_OF_ISO, aptMode } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
   component: Home,
-  head: () => ({
+  head: () => { const apt = aptMode(); return {
     meta: [
-      { title: isLandingV1Host() ? V112_HOME_TITLE : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
+      { title: isLandingV1Host() ? v112HomeTitle(apt) : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
       {
         name: "description",
         content: isLandingV1Host()
-          ? V112_HOME_DESC
+          ? v112HomeDesc(apt)
           : tx(
               "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시 · 특별공급 11.02 · 1순위 11.03 · 2순위 11.04 · 당첨자 발표 11.10.",
               META.home.desc,
@@ -34,9 +35,9 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: homeJsonLd(isEnHost() ? EN_ORIGIN : isKrHost() ? KR_ORIGIN : LEGACY_ORIGIN, isEnHost()),
       },
-      ...(isLandingV1Host() ? faqJsonLd(V112_HOME_FAQ, "/") : []),
+      ...(isLandingV1Host() ? faqJsonLd(v112HomeFaq(apt), "/") : []),
     ],
-  }),
+  }; },
 });
 
 function homeJsonLd(origin: string, en: boolean) {
@@ -59,17 +60,22 @@ function homeJsonLd(origin: string, en: boolean) {
         "@type": "WebPage",
         "@id": `${origin}/#webpage`,
         url: `${origin}/`,
-        name: isLandingV1Host() && !en ? V112_HOME_TITLE : name,
-        ...(isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
+        name: isLandingV1Host() && !en ? v112HomeTitle(aptMode()) : name,
+        ...(isLandingV1Host() && !en ? { description: v112HomeDesc(aptMode()) } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
-        dateModified: isLandingV1Host() ? "2026-11-29" : "2026-11-25",
+        dateModified: isLandingV1Host() ? AS_OF_ISO : "2026-11-25",
       },
     ],
   });
 }
 
-const V112_ROLE = { __html: V112_HOME_ROLE_HTML };
+
+// ARK-1222-WEBFIX B9·B10: 판매 현황 · 질문 5개(날짜·스위치에 따라 갈림). 한 번만 만든다(React 19 innerHTML 재작성 방지).
+function V112Role() {
+  const [html] = useState(() => ({ __html: v112HomeRoleHtml(aptMode()) }));
+  return <div data-v112-role="" suppressHydrationWarning dangerouslySetInnerHTML={html} />;
+}
 
 const SECTIONS = ["hero", "overview", "location", "history", "premium", "brand", "contact"] as const;
 
@@ -161,7 +167,7 @@ function Home() {
               <span className="hero__title_ko">{tx("청라 아크원 푸르지오", "Cheongna Ark-One Prugio")}</span>
             </h1>
             <span className="hero__open">
-              {isOtMainHost() ? <span className="hero__open_phrase"><strong>{tx("오피스텔 청약 12.7(월)", "Officetel subscription 12.7 (Mon)")}</strong> · {tx("상가 분양 예정", "retail sales planned")}</span> : <span className="hero__open_phrase">{tx("입주자모집공고 게시", "Recruitment notice posted")} <strong>2026.10.22</strong>{tx("(목)", " Thu")}</span>} · <span className="hero__open_phrase">{tx("견본주택 방문", "Model house visits")} <strong>{tx("사전 예약제", "by reservation only")}</strong></span>
+              {isOtMainHost() ? <><span className="hero__open_phrase"><strong>오피스텔 · 상가 지금 계약 가능</strong></span> · <span className="hero__open_phrase">{APT_PHRASE[aptMode()]}</span></> : <><span className="hero__open_phrase">{tx("입주자모집공고 게시", "Recruitment notice posted")} <strong>2026.10.22</strong>{tx("(목)", " Thu")}</span> · <span className="hero__open_phrase">{tx("견본주택 방문", "Model house visits")} <strong>{tx("사전 예약제", "by reservation only")}</strong></span></>}
             </span>
           </div>
           <div className="hero__ui">
@@ -191,7 +197,7 @@ function Home() {
         </section>
 
         {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
-        {isLandingV1Host() ? (<><LandingV1 /><div data-v112-role="" dangerouslySetInnerHTML={V112_ROLE} /></>) : (<>
+        {isLandingV1Host() ? (<><LandingV1 /><V112Role /></>) : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />

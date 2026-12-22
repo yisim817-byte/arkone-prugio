@@ -142,7 +142,7 @@ export function RegisterForm() {
     event.preventDefault();
     const digits = phone.replace(/\D/g, "");
     const next: Record<string, string> = {};
-    if (!product) next.product = "오피스텔·상가 중 등록하실 상품을 선택해 주세요.";
+    if (!product) next.product = "오피스텔·상업시설 중 등록하실 상품을 선택해 주세요.";
     if (!age14) next.age = "만 14세 이상만 등록할 수 있습니다.";
     if (name.trim().length < 2 || name.trim().length > 20) next.name = "2~20자로 입력해 주세요.";
     if (!(digits.startsWith("010") && digits.length === 11)) next.phone = "010으로 시작하는 11자리를 입력해 주세요.";
@@ -203,8 +203,8 @@ export function RegisterForm() {
     return (
       <div className="reg reg__done" tabIndex={-1}>
         <p>청라 아크원 푸르지오</p>
-        <h3>사전등록 완료되었습니다.</h3>
-        <p>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상가" : "아파트"}</p>
+        <h3>{product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</h3>
+        <p>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상업시설" : "아파트"}</p>
         {duplicate ? <p role="status">이미 사전등록된 번호입니다. 최초 접수번호 <b>{receipt}</b></p> : <p>접수번호 <b>{receipt}</b></p>}
         <p>접수시각 {formatKst(createdAt)}</p>
         <PreregShare receipt={receipt} at={formatKst(createdAt)} />
@@ -213,7 +213,7 @@ export function RegisterForm() {
         <p>STEP 1 홈페이지 사전고객등록 완료</p>
         {product === "apt" ? <>
           <p>STEP 2 청약 진행 (입주자모집공고 기준)</p>
-        </> : product === "commercial" ? <p>선택하신 상가 상품으로 담당자가 안내드립니다.</p> : <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>}
+        </> : product === "commercial" ? <p>선택하신 상업시설 상품으로 담당자가 안내드립니다.</p> : <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>}
         <p><a className="reg__submit" href={SITE_TEL_HREF}>등록 확인 전화하기 1833-3872</a></p>
         <p><Link className="reg__skip" to="/visit">모델하우스 방문예약 하기</Link></p>
         <p>일정이 변경되면 담당자가 등록하신 휴대전화로 연락드립니다.</p>
@@ -236,9 +236,9 @@ export function RegisterForm() {
             </div>
             <form onSubmit={step === 1 ? onStep1 : onStep2} noValidate data-complete="사전등록 완료되었습니다">
               {step === 2 ? <div className="reg__receipt reg__receipt--done" role="status">
-                <strong className="reg__done-title">사전등록 완료되었습니다.</strong>
+                <strong className="reg__done-title">{product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</strong>
                 <span>{duplicate ? "이미 사전등록된 번호입니다. 최초 접수번호" : "접수번호"} {receipt} · 접수시각 {formatKst(createdAt)}</span>
-                <span>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상가" : "아파트"} · 성명 {name} · 휴대전화 {phone} · 생년월일 {birth}</span>
+                <span>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상업시설" : "아파트"} · 성명 {name} · 휴대전화 {phone} · 생년월일 {birth}</span>
                 <PreregShare receipt={receipt} at={formatKst(createdAt)} />
               </div> : null}
               {alert ? <p className="reg__error" role="alert">{alert}</p> : null}
@@ -248,7 +248,7 @@ export function RegisterForm() {
                   <legend>등록 상품</legend>
                   <div className="reg__product-options">
                     <label><input type="radio" name="product" value="officetel" checked={product === "officetel"} onChange={() => { setProduct("officetel"); setInterest("오피스텔"); setSpecial(""); }} /><span>오피스텔</span></label>
-                    <label><input type="radio" name="product" value="commercial" checked={product === "commercial"} onChange={() => { setProduct("commercial"); setInterest("상가"); setSpecial(""); }} /><span>상가</span></label>
+                    <label><input type="radio" name="product" value="commercial" checked={product === "commercial"} onChange={() => { setProduct("commercial"); setInterest("상가"); setSpecial(""); }} /><span>상업시설</span></label>
                   </div>
                   {errors.product ? <p className="reg__msg">{errors.product}</p> : null}
                   <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: 1.5 }}>아파트는 <a href="/fcfs" style={{ color: "#c3395a", fontWeight: 700, textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>(이름·휴대전화)으로 접수합니다.</p>

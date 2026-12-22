@@ -6,12 +6,13 @@ import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide"
 import { FAQ_SCHEDULE, META, withPrice } from "@/lib/i18n/en";
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { NoticePayment, NoticePrice, PRICE_FAQ_ANSWER } from "@/components/notice-sections";
+import { AS_OF, B103_NOW, aptMode, nowSentence } from "@/lib/sales-state";
 
 const FAQ: GuideFaq[] = [
   { q: "청라 아크원 푸르지오 청약 결과는 어떻게 나왔나요?", a: "한국부동산원 청약홈 집계를 인용한 보도(스트레이트뉴스, 2026-11-04)에 따르면 1순위는 604가구 모집에 1,348건이 접수되어 평균 2.23대 1을 기록했습니다. 84㎡A는 1순위에서 마감되었고, 일부 주택형은 1순위에서 모집 가구 수를 채우지 못해 2순위로 이어졌습니다. 정확한 결과는 청약홈에서 확인할 수 있습니다." },
   { q: "청라 아크원 푸르지오 당첨자 서류접수와 계약은 언제인가요?", a: "당첨자 서류접수는 11.12(목)~11.16(월), 정당계약은 11.22(일)~11.24(화)에 진행되었습니다. 세부 일정과 준비 서류는 입주자모집공고와 견본주택 안내를 따릅니다." },
-  { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: "2026.11.29 기준 103㎡B는 계약이 진행 중이며, 계약 가능 동·호는 모델하우스 방문 상담 때 안내합니다. 11월 28일 선착순 공급·참여의향서 안내는 지난 안내입니다." },
-  { q: "청라 아크원 푸르지오 오피스텔·상가 분양은 언제인가요?", a: "오피스텔 견본주택은 12.4(금) 오픈이고, 청약은 12.7(월) 09:00~17:30, 당첨자 발표는 12.11(금), 정당계약은 12.12(토)~13(일)입니다(분양광고 2026.11.20). 상가(근린생활시설)는 분양 예정입니다. 자격과 공급금액은 오피스텔 청약 안내에 정리되어 있습니다." },
+  { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: `${AS_OF} 기준 ${B103_NOW}` },
+  { q: "청라 아크원 푸르지오 오피스텔·상가는 지금 계약할 수 있나요?", a: "" },
   {
     q: "청라 아크원 푸르지오 분양 일정은 어떻게 되나요?",
     a: "입주자모집공고는 2026.10.22(목) 게시되었습니다. 특별공급 11.02(월), 일반공급 1순위 11.03(화), 2순위 11.04(수), 당첨자 발표 11.10(화), 당첨자 서류접수 11.12(목)~11.16(월), 계약 11.22(일)~11.24(화)입니다. 일정이 바뀌면 입주자모집공고문이 우선합니다.",
@@ -54,8 +55,10 @@ const FAQ: GuideFaq[] = [
   },
 ];
 
+// ARK-1222-WEBFIX C1: 오피스텔·상가 답은 판매 상태(날짜·스위치)에 따라 만든다.
 function scheduleFaq(): GuideFaq[] {
-  return tx(FAQ, withPrice(FAQ_SCHEDULE));
+  const now = nowSentence(aptMode());
+  return tx(FAQ.map((f) => (f.a ? f : { ...f, a: `네. ${now} 계약 가능한 타입 · 호실 · 점포는 방문 상담 때 안내합니다.` })), withPrice(FAQ_SCHEDULE));
 }
 
 const OT_FAQ_MARK = "오피스텔 청약 안내";
@@ -94,11 +97,13 @@ export const Route = createFileRoute("/pages/schedule")({
   component: SchedulePage,
   head: () => ({
     meta: [
-      { title: tx("청라 아크원 푸르지오 날짜별 분양 일정표 | 오피스텔 12.7·선착순 12.26", META.schedule.title) },
+      { title: tx(aptMode() === "fcfs" ? "청라 아크원 푸르지오 분양 일정 | 계약 진행 · 12.26 선착순 예정" : "청라 아크원 푸르지오 분양 일정 | 계약 진행", META.schedule.title) },
       {
         name: "description",
         content: tx(
-          "청라 아크원 푸르지오 날짜별 일정표. 오피스텔 12.4 견본주택·12.7 청약·12.11 발표, 84·103A 12.26 선착순, 아파트 청약 지난 일정까지.",
+          aptMode() === "fcfs"
+            ? "청라 아크원 푸르지오 날짜별 일정표. 아파트 103㎡B · 오피스텔 · 상업시설 계약 진행, 84·103A 12.26(토) 선착순 예정, 지난 일정까지."
+            : "청라 아크원 푸르지오 날짜별 일정표. 아파트 · 오피스텔 · 상업시설 계약 진행, 지난 일정까지.",
           META.schedule.desc,
         ),
       },
@@ -126,6 +131,7 @@ function SchedulePage() {
               <>
             <section className="seo-guide" aria-label="날짜별 일정표">
               <h2 className="seo-guide__subtitle">날짜별 일정표</h2>
+              <p>{nowSentence(aptMode())}</p>
               <div className="seo-guide__table_wrap">
                 <table className="seo-guide__table">
                   <thead>
@@ -137,38 +143,54 @@ function SchedulePage() {
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row">12.4</th>
-                      <td><Link to="/pages/officetel">견본주택 오픈(오피스텔)</Link></td>
-                      <td>분양광고 2026.11.20</td>
+                      <th scope="row">{AS_OF} 기준</th>
+                      <td>계약 진행 중: <Link to="/103b">아파트 103㎡B</Link> · <Link to="/pages/officetel">오피스텔</Link> · <Link to="/pages/commercial">상업시설</Link></td>
+                      <td>사업주체 안내</td>
                     </tr>
+                    {aptMode() === "fcfs" ? (
+                      <tr>
+                        <th scope="row">12.26(토)</th>
+                        <td>84㎡·103㎡A 선착순 계약 예정</td>
+                        <td>입주자모집공고 2026.10.22</td>
+                      </tr>
+                    ) : null}
+                  </tbody>
+                </table>
+              </div>
+              <h2 className="seo-guide__subtitle">지난 일정</h2>
+              <div className="seo-guide__table_wrap">
+                <table className="seo-guide__table">
+                  <thead>
                     <tr>
-                      <th scope="row">12.7</th>
-                      <td><Link to="/pages/officetel">청약</Link></td>
+                      <th scope="col">날짜</th>
+                      <th scope="col">내용</th>
+                      <th scope="col">출처</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">12.12~13</th>
+                      <td>오피스텔 정당계약</td>
                       <td>분양광고 2026.11.20</td>
                     </tr>
                     <tr>
                       <th scope="row">12.11</th>
-                      <td><Link to="/pages/officetel">발표</Link></td>
+                      <td>오피스텔 당첨자 발표</td>
                       <td>분양광고 2026.11.20</td>
                     </tr>
                     <tr>
-                      <th scope="row">12.12~13</th>
-                      <td><Link to="/pages/officetel">정당계약</Link></td>
+                      <th scope="row">12.7</th>
+                      <td>오피스텔 청약</td>
                       <td>분양광고 2026.11.20</td>
                     </tr>
                     <tr>
-                      <th scope="row">12.26</th>
-                      <td>84㎡·103㎡A 선착순 계약 예정(무순위 결과에 따름)</td>
-                      <td>입주자모집공고 2026.10.22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">103㎡B</th>
-                      <td>2026.11.29 기준 계약 진행 중</td>
-                      <td>입주자모집공고 2026.10.22</td>
+                      <th scope="row">12.4</th>
+                      <td>오피스텔 견본주택 오픈</td>
+                      <td>분양광고 2026.11.20</td>
                     </tr>
                     <tr>
                       <th scope="row">11.02~11.24</th>
-                      <td>아파트 청약 지난 일정</td>
+                      <td>아파트 청약 · 계약</td>
                       <td>입주자모집공고 2026.10.22</td>
                     </tr>
                   </tbody>
@@ -229,12 +251,12 @@ function SchedulePage() {
               { label: "당첨자 발표·계약", value: "당첨자 발표 11.10(화) · 당첨자 서류접수 11.12(목)~11.16(월) · 계약 11.22(일)~11.24(화)", status: "확정" },
               { label: "분양가", value: "입주자모집공고문(주택관리번호 2026000496) 공급금액표에 주택형·동·층·호별 공개 · 상담 1833-3872 (분양가상한제 적용)", status: "확정" },
               { label: "중도금·대출 등 금융 조건", value: "계약금 5% · 중도금 60%(이자후불제) · 잔금 35% (공급금액 기준 비율)", status: "확정" },
-              { label: "오피스텔 공고 일정", value: "12.4 견본주택 오픈 · 12.7 청약 · 12.11 발표 · 12.12~13 정당계약 (분양광고 2026.11.20)", status: "공고 기준" },
+              { label: "오피스텔 · 상업시설", value: "지금 계약 가능 · 계약 가능한 타입 · 호실 · 점포는 방문 상담 때 안내", status: "진행 중" },
               { label: "입주 시기", value: "입주예정 2031년 08월", status: "공고 기준" },
             ]}
             faq={undefined}
             links={[
-              { to: "/pages/officetel", label: "오피스텔 청약 안내" },
+              { to: "/pages/officetel", label: "오피스텔 안내" },
               { to: "/pages/docnormal", label: "일반공급 청약 안내" },
               { to: "/pages/docspecial", label: "특별공급 청약 안내" },
               { to: "/pages/changeinfo", label: "변경된 청약제도" },

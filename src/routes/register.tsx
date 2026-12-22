@@ -3,18 +3,20 @@ import { useEffect } from "react";
 import { SiteShell } from "@/components/site-shell";
 import { RegisterForm } from "@/components/register-form";
 import { canonicalLinks } from "@/lib/seo-host";
+import { aptMode, searchParam } from "@/lib/sales-state";
 
 const PRODUCT_TITLE: Record<string, string> = {
   officetel: "오피스텔 사전고객등록",
-  commercial: "상가 사전고객등록",
+  commercial: "상업시설 관심고객등록",
 };
 
 export const Route = createFileRoute("/register")({
   component: RegisterPage,
+  // ARK-1222-WEBFIX 7절: 상품별 제목(오피스텔 사전고객등록 / 상업시설 관심고객등록 / 기본 고객등록)
   head: () => ({
     meta: [
-      { title: "오피스텔·상가 사전고객등록 | 청라 아크원 푸르지오" },
-      { name: "description", content: "청라 아크원 푸르지오 오피스텔·상가 사전고객등록. 아파트는 선착순 참여 고객등록(이름·휴대전화)으로 접수합니다." },
+      { title: `${PRODUCT_TITLE[searchParam("product") ?? ""] ?? "고객등록"} | 청라 아크원 푸르지오` },
+      { name: "description", content: "청라 아크원 푸르지오 오피스텔 사전고객등록 · 상업시설 관심고객등록. 아파트는 선착순 참여 고객등록(이름·휴대전화)으로 접수합니다." },
     ],
     links: canonicalLinks("/register"),
   }),
@@ -56,7 +58,7 @@ function RegisterPage() {
             </div>
           </aside>
           <div>
-            <p role="note" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #C3395A", background: "#fdecef", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>12.26(토) 아파트 선착순 계약 예정 · 아파트는 <a href="/fcfs" style={{ color: "#c3395a", textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>으로 접수합니다.</p>
+            {aptMode() === "fcfs" ? <p role="note" style={{ margin: "0 0 16px", padding: "12px 14px", borderLeft: "4px solid #C3395A", background: "#fdecef", color: "#1c2b28", fontWeight: 700, lineHeight: 1.5 }}>12.26(토) 아파트 선착순 계약 예정 · 아파트는 <a href="/fcfs" style={{ color: "#c3395a", textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>으로 접수합니다.</p> : null}
             <RegisterForm />
           </div>
         </section>

@@ -6,6 +6,7 @@ import { META } from "@/lib/i18n/en";
 import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
+import { nowSentence } from "@/lib/sales-state";
 
 const FAQ_KO: GuideFaq[] = [
   { q: "바뀐 청약 일정은 무엇을 기준으로 하나요?", a: "청라 아크원 푸르지오 청약 일정은 2026.10.22에 게시된 입주자모집공고 기준입니다. 특별공급은 11.02이고 1순위는 11.03이며 2순위는 11.04입니다." },
@@ -37,11 +38,11 @@ function ChangeInfoPage() {
             {isEnHost() ? null : (
               <section className="seo-guide" aria-label="현재 청약 상태">
                 <p>아파트 청약 접수·발표(11.02~11.10)는 지난 일정입니다.</p>
-                <p>지금은 103㎡B 계약이 진행 중이고(2026.11.29 기준) 84㎡·103㎡A는 12.26(토) 선착순 계약 예정이며(무순위 결과에 따름), 오피스텔 청약은 12.7(월)입니다.</p>
+                <p>{nowSentence()}</p>
                 <p>
                   <Link to="/103b">103㎡B</Link>
                   {" · "}
-                  <Link to="/pages/officetel">오피스텔 청약</Link>
+                  <Link to="/pages/officetel">오피스텔 안내</Link>
                   {" · "}
                   <Link to="/pages/schedule">날짜별 일정</Link>
                 </p>

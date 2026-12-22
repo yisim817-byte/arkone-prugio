@@ -6,6 +6,7 @@ import { META } from "@/lib/i18n/en";
 import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
+import { nowSentence } from "@/lib/sales-state";
 import { NoticeEligibility } from "@/components/notice-sections";
 
 const FAQ_KO: GuideFaq[] = [
@@ -38,11 +39,11 @@ function DocNormalPage() {
             {isEnHost() ? null : (
               <section className="seo-guide" aria-label="현재 청약 상태">
                 <p>아파트 청약 접수·발표(11.02~11.10)는 지난 일정입니다.</p>
-                <p>지금은 103㎡B 계약이 진행 중이고(2026.11.29 기준) 84㎡·103㎡A는 12.26(토) 선착순 계약 예정이며(무순위 결과에 따름), 오피스텔 청약은 12.7(월)입니다.</p>
+                <p>{nowSentence()}</p>
                 <p>
                   <Link to="/103b">103㎡B</Link>
                   {" · "}
-                  <Link to="/pages/officetel">오피스텔 청약</Link>
+                  <Link to="/pages/officetel">오피스텔 안내</Link>
                   {" · "}
                   <Link to="/pages/schedule">날짜별 일정</Link>
                 </p>
@@ -60,7 +61,7 @@ function DocNormalPage() {
               <li>당첨자 서류접수 11.12(목)~11.16(월)</li>
               <li>정당계약 11.22(일)~11.24(화)</li>
             </ol>
-            <p>2026.11.29 기준 103㎡B 계약이 진행 중이며, 84㎡·103㎡A는 12.26(토) 선착순 계약이 예정되어 있습니다(무순위 결과에 따름). 청약 자격의 세부 기준은 입주자모집공고문(청약홈)에서 확인할 수 있습니다.</p>
+            <p>{nowSentence()} 청약 자격의 세부 기준은 입주자모집공고문(청약홈)에서 확인할 수 있습니다.</p>
           </section>
           )}
           <figure>

@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { APT_ALL_TYPES_NOW } from "@/lib/sales-state";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -74,7 +75,7 @@ export const Route = createRootRoute({
   };
   },
   component: () => (
-    <html lang={isEnHost() ? "en" : "ko"} translate="no" className="notranslate" suppressHydrationWarning>
+    <html lang={isEnHost() ? "en" : "ko"} translate="no" className="notranslate" data-apt-all={APT_ALL_TYPES_NOW ? "1" : undefined} suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* 2026-12-01 메타 픽셀 기본 코드(PageView) — src/lib/meta-pixel.ts */}

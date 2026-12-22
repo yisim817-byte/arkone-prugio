@@ -515,6 +515,8 @@
 .overview_info__row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 36px 30px; border-bottom: 1px solid var(--line-normal); font-size: 20px; }
 .overview_info dt { font-weight: 700; margin: 0; }
 .overview_info dd { margin: 0; line-height: 1.4; }
+/* ARK-1222-WEBFIX D6: 모바일 보조 글자 11px 이상 */
+.overview_info small { font-size: max(11px, 0.8em); }
 @media (max-width: 1024px) {
   .overview_tab__content { display: flex; flex-direction: column; gap: 28px; }
   .overview_image { min-height: 0; aspect-ratio: 335 / 258; }
