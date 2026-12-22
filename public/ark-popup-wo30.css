@@ -53,13 +53,15 @@ html.akp-open{overflow:hidden}
   .akp-dots{display:none}
   .akp-x{left:auto;right:0}
 }
-@media (min-width:1400px){
+/* 1180~1239px: 224px 5장은 좌우 여백 24px가 안 나와 208px (멈춤 ① PM 결정) */
+@media (min-width:1180px) and (max-width:1239.98px){.akp{--cw:208px;--sm:16.9px}}
+@media (min-width:1424px){
   .akp{--gap:14px;--cw:264px;--sm:13.3px}
   .g-btns{grid-template-columns:1fr 1fr}.g-wd{display:inline}
   .g-cc1{display:inline;font-size:13.3px;letter-spacing:-.7px}.g-cc2{display:none}
 }
 /* 낮은 PC 화면은 상단 띠와 카드 사이에 닫기 자리가 없어 묶음 오른쪽 바깥에 둔다 */
-@media (min-width:1240px) and (max-width:1399.98px) and (max-height:831.98px),(min-width:1440px) and (max-height:831.98px){
+@media (min-width:1180px) and (max-width:1423.98px) and (max-height:831.98px),(min-width:1440px) and (max-height:831.98px){
   .akp{padding:calc(var(--pob-h,64px) + 4px) 0}
   .akp-x{top:0;right:auto;left:100%;width:32px}
   .akp-x span{top:0;bottom:auto;left:5px;right:auto}
