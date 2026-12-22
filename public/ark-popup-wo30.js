@@ -46,11 +46,12 @@
   function regGo(product) { return REG_ON ? "/register?product=" + product : TELURL; }
   // ARK-1222-WEBFIX-P2: 5개를 작게 한 화면에 나열. PC(1100px 이상) 작은 세로 카드 한 줄, 그 아래는 화면 아래 목록 판. 문구는 P2 3절 원장만 쓴다.
   var items = [];
-  var CUP = '<svg class="akp-cup" viewBox="115 20 76 110" aria-hidden="true"><defs><linearGradient id="akp-cupg" x1="0" x2="1"><stop offset="0" stop-color="#e9ecec"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9dddd"/></linearGradient></defs>' +
-    '<path d="M122 42h62l-6.5 80a5 5 0 0 1-5 4.5h-39a5 5 0 0 1-5-4.5z" fill="url(#akp-cupg)"/>' +
+  // 그림 칸(PC)과 색 칩(모바일)은 한쪽이 숨겨지므로 그라데이션 id 를 따로 둔다.
+  function cup(id) { return '<svg class="akp-cup" viewBox="115 20 76 110" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#e9ecec"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9dddd"/></linearGradient></defs>' +
+    '<path d="M122 42h62l-6.5 80a5 5 0 0 1-5 4.5h-39a5 5 0 0 1-5-4.5z" fill="url(#' + id + ')"/>' +
     '<rect x="117" y="30" width="72" height="13" rx="4" fill="#f4f5f5" stroke="#d3d8d8"/>' +
     '<ellipse cx="153" cy="30" rx="36" ry="8" fill="#fbfbfb" stroke="#d3d8d8"/>' +
-    '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/></svg>';
+    '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/></svg>'; }
   // o: [key, 색, 그림 칸 큰 글자, 작은 글자, 제목, 한 줄, PC 버튼, 모바일 알약, 연결]
   function item(o) { items.push(o); }
   var G = "rgb(21,66,55)";
@@ -69,9 +70,9 @@
   var NOTE = "일정 · 대상 · 행사 내용은 사업주체 공지에 따르며 변경될 수 있습니다. 고객등록은 계약이 아닙니다.";
   var cards = items.map(function (o) {
     var art = o[0] === "gift"
-      ? '<span class="akp-art akp-art--gift" style="background:' + o[1] + '"><b>커피 쿠폰</b>' + CUP + '<i>이미지컷</i></span>'
+      ? '<span class="akp-art akp-art--gift" style="background:' + o[1] + '"><b>커피 쿠폰</b>' + cup("akp-cupg-a") + '<i>이미지컷</i></span>'
       : '<span class="akp-art" style="background:' + o[1] + '"><b>' + o[2] + '</b><small>' + o[3] + '</small></span>';
-    var chip = '<span class="akp-chip" style="background:' + o[1] + '">' + (o[0] === "gift" ? CUP : "<b>" + o[2].replace("(", "<wbr>(") + "</b>") + '</span>';
+    var chip = '<span class="akp-chip" style="background:' + o[1] + '">' + (o[0] === "gift" ? cup("akp-cupg-c") : "<b>" + o[2].replace("(", "<wbr>(") + "</b>") + '</span>';
     return '<a class="akp-it akp-' + o[0] + '" href="' + o[8] + '" aria-label="' + o[4] + ' · ' + o[6] + '">' + art + chip +
       '<span class="akp-tx"><span class="akp-t">' + o[4] + '</span><span class="akp-d">' + o[5] + '</span></span>' +
       '<span class="akp-go"><span class="akp-pc">' + o[6] + '</span><span class="akp-mo">' + o[7] + '</span></span></a>';
