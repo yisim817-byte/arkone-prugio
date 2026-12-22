@@ -16,7 +16,7 @@ html.akp-open{overflow:hidden}
 .akp-x span{position:absolute;top:0;right:0;width:calc(var(--cw) * .08125);height:calc(var(--cw) * .08125);border-radius:3px;background:rgba(28,31,34,.92)}
 .akp-x span::before,.akp-x span::after{content:"";position:absolute;left:50%;top:50%;width:55%;height:1.6px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
 .akp-x span::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.akp-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.akp-x:focus-visible{outline:none}.akp-kbd .akp-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .card.gift{position:relative;flex:0 0 auto;width:var(--cw);display:flex;flex-direction:column;container-type:inline-size;scroll-snap-align:center;color:#3c4246;text-align:center;padding-top:10.625%;box-sizing:content-box}
 .g-in{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;border-radius:3.75cqw;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);box-shadow:0 2px 14px rgba(0,0,0,.16);padding-top:8.125cqw;overflow:hidden}
 .g-in p{margin:0}

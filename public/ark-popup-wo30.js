@@ -107,7 +107,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261222w";
+    link.href = "/ark-popup-wo30.css?v=20261222x";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -196,6 +196,7 @@
     });
     root.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); finish(false); return; }
+      if (e.key === "Tab") root.classList.add("akp-kbd");
       if (e.key !== "Tab") return;
       var f = nodes();
       if (!f.length) return;
