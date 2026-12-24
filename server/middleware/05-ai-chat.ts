@@ -6,7 +6,7 @@
  * - 답변에 금지 문구가 나오면 답변을 버리고 안내 문구로 바꾼다.
  * - /api/chat 이외 요청은 손대지 않고 next() 로 넘긴다.
  */
-import { KB, KB_VERSION } from "../../src/lib/ai-chat-kb";
+import { kb, KB_VERSION } from "../../src/lib/ai-chat-kb";
 
 const PHONE = "1833-3872";
 const MODEL = process.env.CHAT_MODEL || "claude-sonnet-5-6";
@@ -17,11 +17,11 @@ const MAX_ASSISTANT_CHARS = 1500;
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
-const SYSTEM = `당신은 「청라 아크원 푸르지오」 분양 홈페이지의 AI 상담 도우미입니다. 방문객의 질문에 아래 [답변 자료]만 근거로 존댓말로 답합니다.
+export const system = (today) => `당신은 「청라 아크원 푸르지오」 분양 홈페이지의 AI 상담 도우미입니다. 방문객의 질문에 아래 [답변 자료]만 근거로 존댓말로 답합니다.
 
 [답변 원칙]
 1. 자료에 있는 사실만 말합니다. 자료에 없거나 확실하지 않으면 지어내지 말고 "그 부분은 확인이 필요합니다. 분양문의 ${PHONE}로 문의해 주시면 정확히 안내해 드립니다."라고 답합니다.
-2. 숫자·일정·조건은 자료의 표기 그대로 쓰고, 자료의 기준일(2026-12-22)과 출처(입주자모집공고·분양광고 등)를 필요할 때 함께 밝힙니다. 판매 현황은 "12월 22일 기준"이라고 말하고 최신 현황은 상담으로 확인하라고 안내합니다. 메시지에 [오늘 날짜]가 주어지면 그 날짜보다 지난 일정을 앞으로의 일정처럼 말하지 않습니다.
+2. 숫자·일정·조건은 자료의 표기 그대로 쓰고, 자료의 기준일(2026-12-22)과 출처(입주자모집공고·분양광고 등)를 필요할 때 함께 밝힙니다. 판매 현황은 "12월 22일 기준"이라고 말하고 최신 현황은 상담으로 확인하라고 안내합니다. 메시지에 [오늘 날짜]가 주어지면 그 날짜보다 지난 일정은 말하지 않습니다.
 3. 금액은 자료처럼 원 단위 숫자(예: 858,800,000원)로만 씁니다. "만원" 단위 표기는 쓰지 않습니다.
 4. 다음 표현은 절대 쓰지 않습니다: 확정수익, 수익 보장, 원금 보장, 무조건, 반드시 오른다, 대박, 급매, 지금 아니면 끝, 초역세권, 프리미엄 보장, 시세차익 보장. 투자 수익·시세 상승·대출 승인 여부를 예측하거나 약속하지 않습니다.
 5. 확정되지 않은 교통·개발계획(7호선 연장, 스타필드, 아산병원, 학교 등)은 반드시 "예정·계획 단계이며 시기 미정 또는 변경될 수 있음"을 붙여 말합니다.
@@ -38,7 +38,7 @@ const SYSTEM = `당신은 「청라 아크원 푸르지오」 분양 홈페이�
 - 고객의 다음 행동에 도움이 되면 마지막 줄에 방문예약·사전고객등록·전화 상담 중 알맞은 것 하나를 권합니다. 매번 같은 문장으로 끝내지 않습니다.
 
 [답변 자료]
-${KB}`;
+${kb(today)}`;
 
 const BANNED = [
   /(^|[^\d,])(30|50)\s*만\s*원/,
@@ -127,12 +127,13 @@ function todayKST() {
 
 export function buildRequest(msgs) {
   const messages = msgs.map((m) => ({ role: m.role, content: m.content }));
+  const today = todayKST();
   const last = messages[messages.length - 1];
-  last.content = `[오늘 날짜: ${todayKST()} (한국시간)]\n${last.content}`;
+  last.content = `[오늘 날짜: ${today} (한국시간)]\n${last.content}`;
   const params = {
     model: MODEL,
     max_tokens: 1200,
-    system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+    system: [{ type: "text", text: system(today), cache_control: { type: "ephemeral" } }],
     messages,
     output_config: { effort: EFFORT },
   };
