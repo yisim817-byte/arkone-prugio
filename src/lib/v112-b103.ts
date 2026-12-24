@@ -27,7 +27,7 @@ export function v112B103Html(apt: AptMode): string {
   const fc = apt === "fcfs" ? "<li><strong>12.26(토)</strong> 84㎡·103㎡A 선착순 계약 예정</li>" : "";
   return (
     `<section class="b103 b103-past" id="b103-past"><h1 class="b103-title">청라 아크원 푸르지오 103㎡B 계약 현황과 일정</h1><p>${B103_NOW}</p>` +
-    `<h3 class="b103-h2">103㎡B가 전체 일정에서 어디쯤인가</h3><ol><li><strong>11.22~24</strong> 아파트 정당계약 진행됨(종료)</li><li><strong>${AS_OF} 기준</strong> 103㎡B 지금 계약 가능 — 동·호는 방문 상담 때 안내</li>${fc}</ol>` +
+    `<h3 class="b103-h2">103㎡B가 전체 일정에서 어디쯤인가</h3><ol><li><strong>${AS_OF} 기준</strong> 103㎡B 지금 계약 가능 — 동·호는 방문 상담 때 안내</li>${fc}</ol>` +
     `<h3 class="b103-h2">자주 묻는 질문</h3>${faq}<p class="v112-src">출처: 입주자모집공고(2026.10.22 게시) · 확인 기준일 ${AS_OF_ISO}</p></section>`
   );
 }

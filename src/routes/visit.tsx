@@ -28,8 +28,9 @@ function VisitPage() {
             <p>{tx("견본주택 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영", "Model house · see the map on the directions page · open until further notice")}</p>
             <p>{tx("전화 예약", "Call")} <a href={SITE_TEL_HREF}>{SITE_PHONE}</a></p>
             <div className="register-layout__schedule">
-              <h2>{tx("청약 일정", "Application schedule")}</h2>
-              <p>{tx("특별공급 11.02(월) · 1순위 11.03(화) · 2순위 11.04(수) · 당첨자 발표 11.10(화) · 계약 11.22(일)~11.24(화)", "Special supply 2 Nov · first rank 3 Nov · second rank 4 Nov · winners 10 Nov · contract 22-24 Nov")}</p>
+              <h2>{tx("지금 계약 가능", "Application schedule")}</h2>
+              <p>아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포</p>
+              <p>계약 가능한 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
             </div>
           </aside>
           <VisitForm />

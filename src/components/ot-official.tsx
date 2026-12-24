@@ -31,7 +31,7 @@ function SoonCard({ kind, portrait, headingId }: { kind: Kind; portrait?: boolea
             {ot ? null : (
               <>
                 <p className="popup_soon__english" lang="en">CHEONGNA ARCONE PRUGIO <br className="m-only" />COMMERCIAL FACILITIES</p>
-                <p className="popup_soon__coming" lang="en">COMING<br />SOON</p>
+                <p className="popup_soon__coming">지금<br />계약 가능</p>
               </>
             )}
           </div>
