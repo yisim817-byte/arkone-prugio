@@ -272,7 +272,7 @@
   function blocked() {
     var r = launch.getBoundingClientRect();
     return [].some.call(document.querySelectorAll("button,a.btn,[class*=btn],h1,h2,h3,[role=tab],input,nav a"), function (e) {
-      if (launch.contains(e) || box.contains(e) || !e.getClientRects().length || getComputedStyle(e).visibility === "hidden") return false;
+      if (launch.contains(e) || box.contains(e) || tz.contains(e) || !e.getClientRects().length || getComputedStyle(e).visibility === "hidden") return false;
       var g = document.createRange(); g.selectNodeContents(e);
       return [].some.call(/^H\d/.test(e.tagName) ? g.getClientRects() : [e.getBoundingClientRect()], function (q) {
         return q.width > 2 && q.height > 2 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
@@ -280,7 +280,7 @@
     });
   }
   function seat() {
-    for (var up = 0; up <= 336; up += 24) { launch.style.marginBottom = up + "px"; if (!blocked()) { launch.style.visibility = ""; return; } }
+    for (var up = 0; up <= 336; up += 24) { launch.style.marginBottom = tz.style.marginBottom = up + "px"; if (!blocked()) { launch.style.visibility = ""; return; } }
     launch.style.visibility = "hidden";
   }
   function onMove() {
