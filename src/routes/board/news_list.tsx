@@ -14,7 +14,7 @@ const V112_FAQ: GuideFaq[] = [
   },
   {
     "q": "7호선 청라연장선은 언제 개통하나요?",
-    "a": "7호선 청라연장선은 개통 시기 미정입니다. 기사에 나온 교통 계획은 확정이 아닙니다."
+    "a": "7호선 청라연장선은 건설 중 · 개통시기 미정입니다. 기사에 나온 교통 계획은 확정이 아닙니다."
   },
   {
     "q": "최신 분양 일정은 어디서 확인하나요?",
@@ -48,7 +48,7 @@ function NewsListPage() {
         <section className="page_container">
           {/* SEO_PUSH 2026-10-06 P1-1: 페이지 고유 H1 (title 앞부분) */}
           <h1 className="page-h1">{tx("청라 아크원 푸르지오 언론보도", META.news.h1)}</h1>
-          <p className="news-excerpt-note">{tx("기사 발췌는 각 언론사 원문 인용이며, 계획·예정 사업은 확정이 아닙니다(7호선 개통 시기 미정).", "Excerpts quote the original articles. Planned projects are not fixed (Line 7 opening date is not set).")}</p>
+          <p className="news-excerpt-note">{tx("기사 발췌는 각 언론사 원문 인용이며, 계획·예정 사업은 확정이 아닙니다(7호선 건설 중 · 개통시기 미정).", "Excerpts quote the original articles. Planned projects are not fixed (Line 7 opening date is not set).")}</p>
           <div className="news_list_type">
             <ul>
               {items.map((item) => (

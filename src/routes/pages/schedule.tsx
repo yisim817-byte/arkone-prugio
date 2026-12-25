@@ -111,7 +111,7 @@ export const Route = createFileRoute("/pages/schedule")({
 function SchedulePage() {
   return (
     <SiteShell path="/pages/schedule">
-      <div className="page_content">
+      <div className="page_content schedule-page">
         <section className="page_container">
           <GuideAnswer title={tx("청라 아크원 푸르지오 분양 일정·청약 안내", META.schedule.h1)}>
             {isEnHost() ? (
@@ -139,25 +139,24 @@ function SchedulePage() {
                   <tbody>
                     <tr>
                       <th scope="row">{AS_OF} 기준</th>
-                      <td>계약 진행 중: <Link to="/103b">아파트 103㎡B</Link> · <Link to="/pages/officetel">오피스텔</Link> · <Link to="/pages/commercial">상업시설</Link></td>
-                      <td>사업주체 안내</td>
+                      <td data-label="내용">계약 진행 중: <Link to="/103b">아파트 103㎡B</Link> · <Link to="/pages/officetel">오피스텔</Link> · <Link to="/pages/commercial">상업시설</Link></td>
+                      <td data-label="출처">사업주체 안내</td>
                     </tr>
                     {aptMode() === "fcfs" ? (
                       <tr>
                         <th scope="row">12.26(토)</th>
-                        <td>84㎡·103㎡A 선착순 계약 예정</td>
-                        <td>입주자모집공고 2026.10.22</td>
+                        <td data-label="내용">84㎡·103㎡A 선착순 계약 예정</td>
+                        <td data-label="출처">입주자모집공고 2026.10.22</td>
                       </tr>
                     ) : null}
                   </tbody>
                 </table>
               </div>
-              <p>이 표의 확인 기준일은 2026-11-30입니다.</p>
+              <p>이 표의 확인 기준일은 {AS_OF}입니다.</p>
             </section>
             <p>청라 아크원 푸르지오(APT) 입주자모집공고가 2026.10.22(목) 게시되었습니다.</p>
-            <p>청라 아크원 푸르지오는 입주자모집공고 게시 2026.10.22(목) · 견본주택은 별도 공지 시까지 운영합니다. 세부 일정은 대표번호 1833-3872로 문의해 주세요.</p>
+            <p>청라 아크원 푸르지오는 입주자모집공고 게시 2026.10.22(목) · 모델하우스는 별도 공지 시까지 운영합니다. 세부 일정은 대표번호 1833-3872로 문의해 주세요.</p>
             <p>분양가(공급금액)는 입주자모집공고문(주택관리번호 2026000496)의 공급금액표에 주택형·동·층·호별로 공개되어 있습니다. 주택형과 층에 따라 금액이 다르므로 원하시는 조건은 대표번호 1833-3872로 상담해 주세요. 입주는 2031년 08월 예정이며 공정에 따라 바뀔 수 있습니다.</p>
-            <p>일정은 사업주체 사정에 따라 변경될 수 있으므로 청약 전 청약홈에 게시되는 공고문을 반드시 확인하시기 바랍니다.</p>
             <p>출처: <a href="https://www.applyhome.co.kr" target="_blank" rel="noopener noreferrer">청약홈</a> 입주자모집공고(2026.10.22 게시) · 확인 기준일 2026-10-29</p>
               </>
             )}
@@ -188,8 +187,7 @@ function SchedulePage() {
               <p>당첨자 발표 11.10(화)</p>
               <p>당첨자 서류접수 11.12(목)~11.16(월)</p>
               <p>계약 11.22(일)~11.24(화)</p>
-              <p>견본주택 별도 공지 시까지 운영 · 오시는길 약도 참고</p>
-              <p>청약은 한국부동산원 청약홈(www.applyhome.co.kr)에서 인터넷으로 신청합니다.</p>
+              <p>모델하우스 별도 공지 시까지 운영 · 오시는길 약도 참고</p>
               <p>※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다.</p>
                 </>
               )}
@@ -204,7 +202,7 @@ function SchedulePage() {
             columns={["항목", "내용", "상태"]}
             rows={[
               { label: "APT 입주자모집공고", value: "2026.10.22(목) 게시", status: "확정" },
-              { label: "견본주택 운영", value: "별도 공지 시까지", status: "확정" },
+              { label: "모델하우스 운영", value: "별도 공지 시까지", status: "확정" },
               { label: "분양가", value: "입주자모집공고문(주택관리번호 2026000496) 공급금액표에 주택형·동·층·호별 공개 · 상담 1833-3872 (분양가상한제 적용)", status: "확정" },
               { label: "중도금·대출 등 금융 조건", value: "계약금 5% · 중도금 60%(이자후불제) · 잔금 35% (공급금액 기준 비율)", status: "확정" },
               { label: "오피스텔 · 상업시설", value: "지금 계약 가능 · 계약 가능한 타입 · 호실 · 점포는 방문 상담 때 안내", status: "진행 중" },
@@ -216,7 +214,7 @@ function SchedulePage() {
               { to: "/pages/docnormal", label: "일반공급 청약 안내" },
               { to: "/pages/docspecial", label: "특별공급 청약 안내" },
               { to: "/pages/changeinfo", label: "변경된 청약제도" },
-              { to: "/pages/contact", label: "견본주택 오시는길" },
+              { to: "/pages/contact", label: "모델하우스 오시는길" },
               { to: "/compare", label: "아파트·오피스텔 비교" },
               { to: "/pages/overview", label: "분양 사업개요" },
             ]}
@@ -229,10 +227,10 @@ function SchedulePage() {
               <li>특별공급 대상 여부와 필요 서류는 공고문과 특별공급 안내를 함께 확인합니다.</li>
               <li>분양가·납부 일정 등 계약 조건은 입주자모집공고문으로 확인합니다.</li>
             </ul>
-            <h3 className="seo-guide__subtitle">사전고객등록 안내</h3>
+            <h3 className="seo-guide__subtitle">관심고객등록 안내</h3>
             <div className="seo-guide__answer">
               <p>
-                등록은 <Link to="/register">사전고객등록 페이지</Link>에서 할 수 있고, 등록 확인은 대표번호 1833-3872로 문의해
+                등록은 <Link to="/register">관심고객등록 페이지</Link>에서 할 수 있고, 등록 확인은 대표번호 1833-3872로 문의해
                 주세요.
               </p>
             </div>

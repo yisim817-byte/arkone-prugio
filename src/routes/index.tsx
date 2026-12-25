@@ -167,7 +167,7 @@ function Home() {
               <span className="hero__title_ko">{tx("청라 아크원 푸르지오", "Cheongna Ark-One Prugio")}</span>
             </h1>
             <span className="hero__open">
-              {isOtMainHost() ? <><span className="hero__open_phrase"><strong>오피스텔 · 상가 지금 계약 가능</strong></span> · <span className="hero__open_phrase">{APT_PHRASE[aptMode()]}</span></> : <><span className="hero__open_phrase">{tx("입주자모집공고 게시", "Recruitment notice posted")} <strong>2026.10.22</strong>{tx("(목)", " Thu")}</span> · <span className="hero__open_phrase">{tx("견본주택 방문", "Model house visits")} <strong>{tx("사전 예약제", "by reservation only")}</strong></span></>}
+              {isOtMainHost() ? <><span className="hero__open_phrase"><strong>오피스텔 · 상가 지금 계약 가능</strong></span> · <span className="hero__open_phrase">{APT_PHRASE[aptMode()]}</span></> : <><span className="hero__open_phrase">{tx("입주자모집공고 게시", "Recruitment notice posted")} <strong>2026.10.22</strong>{tx("(목)", " Thu")}</span> · <span className="hero__open_phrase">{tx("모델하우스 방문", "Model house visits")} <strong>{tx("사전 예약제", "by reservation only")}</strong></span></>}
             </span>
           </div>
           <div className="hero__ui">
@@ -189,7 +189,7 @@ function Home() {
               <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
               <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
             </div>
-            <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="사전고객등록">
+            <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="관심고객등록">
               <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
               <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
             </Link>
@@ -341,7 +341,7 @@ function Home() {
               { y: "2026", img: "history_img_2026.v4.webp", cap: ["청라하늘대교 (개통)", "하나드림타운 (그룹헤드쿼터 준공)"] },
               { y: "2028", img: "history_img_2028.v4.jpg", cap: ["돔구장&스타필드 청라 (개장 예정)"] },
               { y: "2029", img: "history_img_2029.v4.jpg", cap: ["서울아산청라병원 (예정)"] },
-              { y: "개통 시기 미정", img: "history_img_2030.v4.webp", cap: ["7호선 국제업무단지역 (예정)"] },
+              { y: "건설 중 · 개통시기 미정", img: "history_img_2030.v4.webp", cap: ["7호선 국제업무단지역"] },
               { y: "시기 미정", img: "history_img_2031.v4.jpg", cap: ["영상문화복합단지 (계획)"] },
               { y: "2031.08", img: "history_img_ark_one.v4.jpg", cap: ["청라 아크원 푸르지오 (2031년 08월 입주예정)"] },
             ].map((ev) => (
@@ -437,14 +437,13 @@ function Home() {
             <p>아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포</p>
             <p>계약 가능한 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
             <p>입주자모집공고 게시 2026.10.22(목)</p>
-            <p>견본주택 별도 공지 시까지 운영</p>
-            <p>청약은 한국부동산원 청약홈(www.applyhome.co.kr)에서 인터넷으로 신청합니다.</p>
+            <p>모델하우스 별도 공지 시까지 운영</p>
             <p>세부 일정 문의: 대표번호 1833-3872</p>
             <small>※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다.</small>
           </div>
           <div className="contact-home-grid">
             <article className="contact-home-card">
-              <h3>모델하우스(견본주택)</h3>
+              <h3>모델하우스</h3>
               <Img src="/resources/img/pages/main/contact_map_01.v4.png" alt="청라 아크원 푸르지오 모델하우스 약도" />
               <p>방문 전 대표번호로 예약해 주세요</p>
             </article>

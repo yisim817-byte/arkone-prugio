@@ -44,7 +44,7 @@ function loadKakao(): Promise<KakaoSdk | null> {
 
 export function shareText(receipt: string, at: string) {
   return [
-    "[청라 아크원 푸르지오] 사전등록 완료되었습니다.",
+    "[청라 아크원 푸르지오] 관심고객등록이 완료되었습니다.",
     `접수번호 ${receipt}${at ? ` · 접수시각 ${at}` : ""}`,
     "고객등록 확인은 대표번호 1833-3872",
   ].join("\n");
@@ -77,7 +77,7 @@ export function PreregShare({ receipt, at }: { receipt: string; at: string }) {
     }
     if (navigator.share) {
       try {
-        await navigator.share({ title: "청라 아크원 푸르지오 사전등록", text: `${text}\n${url}` });
+        await navigator.share({ title: "청라 아크원 푸르지오 관심고객등록", text: `${text}\n${url}` });
         return;
       } catch (e) {
         if ((e as Error)?.name === "AbortError") return;

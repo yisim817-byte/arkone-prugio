@@ -42,7 +42,7 @@ export const NAV: NavItem[] = [
       { krName: "변경된 청약제도", enName: "Change", to: "/pages/changeinfo" },
       { krName: "특별공급", enName: "Special", to: "/pages/docspecial" },
       { krName: "일반공급", enName: "General", to: "/pages/docnormal" },
-      { krName: "103㎡B 선착순 안내", enName: "103B", to: "/103b" },
+      { krName: "103㎡B 계약 안내", enName: "103B", to: "/103b" },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const NAV: NavItem[] = [
     to: "/register",
     children: [
       { krName: "선착순 참여 고객등록", enName: "First Come", to: "/fcfs" },
-      { krName: "사전고객등록", enName: "Register", to: "/register" },
+      { krName: "관심고객등록", enName: "Register", to: "/register" },
       { krName: "방문예약", enName: "Visit", to: "/visit" },
       { krName: "견본주택 안내", enName: "MODEL HOUSE", to: "/event" },
       { krName: "오시는길", enName: "Contact", to: "/pages/contact" },
@@ -133,13 +133,13 @@ export const PAGE_META: Record<
     parentKr: "청약안내",
     parentEn: "INFORMATION",
   },
-  "/103b": { en: "INFORMATION", kr: "103㎡B 선착순 안내", parentKr: "청약안내", parentEn: "INFORMATION" },
+  "/103b": { en: "INFORMATION", kr: "103㎡B 계약 안내", parentKr: "청약안내", parentEn: "INFORMATION" },
   "/pages/officetel": { en: "OFFICETEL", kr: "공급금액·평면·옵션", parentKr: "오피스텔", parentEn: "OT" },
   "/board/news_list": { en: "NEWS", kr: "언론보도", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/video": { en: "MEDIA", kr: "홍보영상", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/pages/plans": { en: "PLANS", kr: "평면정보", parentKr: "아파트", parentEn: "APT" },
   "/fcfs": { en: "FIRST COME", kr: "선착순 참여 고객등록", parentKr: "홍보센터", parentEn: "MEDIA" },
-  "/register": { en: "REGISTER", kr: "사전고객등록", parentKr: "홍보센터", parentEn: "MEDIA" },
+  "/register": { en: "REGISTER", kr: "관심고객등록", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/visit": { en: "VISIT", kr: "방문예약", parentKr: "홍보센터", parentEn: "MEDIA" },
   "/event": { en: "MODEL HOUSE", kr: "견본주택 안내", parentKr: "홍보센터", parentEn: "MEDIA" },
 };

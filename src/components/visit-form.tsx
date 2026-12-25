@@ -6,7 +6,7 @@ import { tx } from "@/lib/seo-host";
 import { trackPixel } from "@/lib/meta-pixel";
 const ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-visit-submit";
 const CONSENT_VERSION = "visit-2026-10-22-v1";
-const INTERESTS = ["아파트", "오피스텔", "상가"] as const;
+const INTERESTS = ["오피스텔", "아파트", "상가"] as const;
 
 function hyphen(raw: string) {
   const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -116,7 +116,7 @@ export function VisitForm() {
         <h3>방문예약 신청이 접수되었습니다.</h3>
         <p>{when ? `${when} · ` : ""}담당자가 확인 후 전화로 방문 시간을 안내해 드립니다.</p>
         {done.receipt ? <p>{done.duplicate ? "이미 접수된 신청입니다. 접수번호" : "접수번호"} <b>{done.receipt}</b></p> : null}
-        <p><Link className="reg__submit" to="/register">사전고객등록도 하기</Link></p>
+        <p><Link className="reg__submit" to="/register">관심고객등록도 하기</Link></p>
         <p>※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
       </div>
     );
@@ -126,7 +126,7 @@ export function VisitForm() {
     <div className="reg visit-form">
       <p className="reg__lead"><b>{tx("청라 아크원 푸르지오", "Cheongna Ark-One Prugio")}</b> {tx("모델하우스 방문예약", "model house visit")}</p>
       <p className="visit-form__desc">{tx("방문 희망 날짜를 남겨 주시면, 담당자가 확인 후 방문 시간을 전화로 안내해 드립니다.", "Leave a preferred date. Staff will call to confirm the visit time.")}</p>
-      <p className="visit-form__loc">견본주택 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영</p>
+      <p className="visit-form__loc">모델하우스 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영</p>
       <form onSubmit={onSubmit} noValidate>
         {alert ? <p className="reg__error" role="alert">{alert}</p> : null}
         <div className={`reg__field${errors.name ? " is-err" : ""}`}>
@@ -176,7 +176,7 @@ export function VisitForm() {
       </form>
       <p className="visit-block__note">※ 방문 시간은 담당자가 전화로 확정 안내합니다.</p>
       <p className="visit-block__note">※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
-      <p className="visit-block__note">※ 방문예약은 사전고객등록과 별개입니다. <Link to="/register">사전고객등록 하기</Link></p>
+      <p className="visit-block__note">※ 방문예약은 관심고객등록과 별개입니다. <Link to="/register">관심고객등록 하기</Link></p>
     </div>
   );
 }

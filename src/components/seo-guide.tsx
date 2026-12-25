@@ -57,8 +57,8 @@ export function GuideDetail({
                 {rows.map((row) => (
                   <tr key={row.label}>
                     <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
-                    <td>{row.status ?? ""}</td>
+                    <td data-label={columns[1]}>{row.value}</td>
+                    <td data-label={columns[2]}>{row.status ?? ""}</td>
                   </tr>
                 ))}
               </tbody>

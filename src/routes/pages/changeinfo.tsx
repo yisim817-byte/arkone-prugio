@@ -12,7 +12,7 @@ const FAQ_KO: GuideFaq[] = [
   { q: "바뀐 청약 일정은 무엇을 기준으로 하나요?", a: "청라 아크원 푸르지오 청약 일정은 2026.10.22에 게시된 입주자모집공고 기준입니다." },
   { q: "분양가 상한제 적용 단지인가요?", a: "청라 아크원 푸르지오 아파트는 분양가 상한제가 적용됩니다. 예상 가격이나 시세는 적지 않습니다." },
   { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: "아파트 103㎡B, 오피스텔, 상업시설은 지금 계약할 수 있습니다. 계약 가능한 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다." },
-  { q: "견본주택은 언제까지 운영하나요?", a: "견본주택은 별도 공지 시까지 운영합니다." },
+  { q: "모델하우스는 언제까지 운영하나요?", a: "모델하우스는 별도 공지 시까지 운영합니다." },
   { q: "무순위 세대수나 경쟁률도 안내하나요?", a: "무순위 세대수와 경쟁률은 이 페이지에 없습니다. 입주자모집공고문과 청약홈에서 확인하세요." },
 ];
 
@@ -47,7 +47,7 @@ function ChangeInfoPage() {
                 </p>
               </section>
             )}
-            <p>{tx("청라 아크원 푸르지오에 적용되는 공급 유형·자격 요건·청약 일정은 2026.10.22(목) 게시된 입주자모집공고 기준으로 청약 일정·일반공급·특별공급 안내에 정리했습니다. 청라 아크원 푸르지오는 입주자모집공고 게시 2026.10.22(목) · 견본주택은 별도 공지 시까지 운영합니다. 세부 일정은 대표번호 1833-3872로 문의해 주세요.", "Supply type eligibility and the application schedule for Cheongna Ark-One Prugio follow the recruitment notice posted on 22 Oct 2026. The notice was posted on 22 Oct 2026 and the model house is open until further notice. Call 1833-3872 for details.")}</p>
+            <p>{tx("청라 아크원 푸르지오에 적용되는 공급 유형·자격 요건·청약 일정은 2026.10.22(목) 게시된 입주자모집공고 기준으로 청약 일정·일반공급·특별공급 안내에 정리했습니다. 청라 아크원 푸르지오는 입주자모집공고 게시 2026.10.22(목) · 모델하우스는 별도 공지 시까지 운영합니다. 세부 일정은 대표번호 1833-3872로 문의해 주세요.", "Supply type eligibility and the application schedule for Cheongna Ark-One Prugio follow the recruitment notice posted on 22 Oct 2026. The notice was posted on 22 Oct 2026 and the model house is open until further notice. Call 1833-3872 for details.")}</p>
           </GuideAnswer>
           <figure>
             <img src={src} alt="청라 아크원 푸르지오 신생아·신혼·생애최초 변경 전후를 적은 청약제도 안내문" {...imgDims(src)} data-dims="" />

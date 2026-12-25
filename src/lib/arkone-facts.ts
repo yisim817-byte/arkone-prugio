@@ -7,10 +7,10 @@ export const SRC_APPLYHOME = {
   date: FACT_DATE,
 };
 export const SRC_SCHEDULE = {
-  label: "본 사이트 분양 일정 안내(APT 입주자모집공고·견본주택 운영, APT 입주자모집공고 2026.10.22 게시 기준)",
+  label: "본 사이트 분양 일정 안내(APT 입주자모집공고·모델하우스 운영, APT 입주자모집공고 2026.10.22 게시 기준)",
   date: FACT_DATE,
 };
 
 export const ADDRESS_SITE = "인천광역시 서해구 청라동 86-1번지";
-export const SCHEDULE_NOTICE = "입주자모집공고 게시 2026.10.22(목) · 견본주택 별도 공지 시까지 운영";
-export const SCHEDULE_OPEN = "입주자모집공고 게시 2026.10.22(목) · 견본주택 별도 공지 시까지 운영";
+export const SCHEDULE_NOTICE = "입주자모집공고 게시 2026.10.22(목) · 모델하우스 별도 공지 시까지 운영";
+export const SCHEDULE_OPEN = "입주자모집공고 게시 2026.10.22(목) · 모델하우스 별도 공지 시까지 운영";

@@ -4,24 +4,22 @@
    · 날짜는 한국시간. 미리보기(*.vercel.app)·로컬에서만 ?lv1date=YYYY-MM-DD 로 날짜를 바꿔 볼 수 있다. */
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestUrl } from "@tanstack/react-start/server";
-import { APT_ALL_TYPES_NOW } from "@/lib/sales-switch";
+import { APT_ALL_TYPES_NOW, AS_OF } from "@/lib/sales-switch";
 
-export { APT_ALL_TYPES_NOW };
+export { APT_ALL_TYPES_NOW, AS_OF };
 
-/** 판매 현황 기준일(지시서 5절: 「2026.11.29 기준」 → 2026.12.22) */
-export const AS_OF = "2026.12.22";
-export const AS_OF_ISO = "2026-12-22";
+export const AS_OF_ISO = AS_OF.replaceAll(".", "-");
 
 const readUrl = createIsomorphicFn()
   .server(() => getRequestUrl({ xForwardedHost: true }).href)
   .client(() => window.location.href);
 
-/** 지금 주소의 쿼리 값(서버·브라우저 공통) */
-export function searchParam(name: string): string | null {
+/** 지금 주소의 쿼리(서버·브라우저 공통) */
+export function searchParams(): URLSearchParams {
   try {
-    return new URL(readUrl()).searchParams.get(name);
+    return new URL(readUrl()).searchParams;
   } catch {
-    return null;
+    return new URLSearchParams();
   }
 }
 

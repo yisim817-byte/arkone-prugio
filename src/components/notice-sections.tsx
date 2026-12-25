@@ -26,7 +26,7 @@ function Table({ columns, rows }: { columns: string[]; rows: (string | number)[]
           {rows.map((r) => (
             <tr key={String(r[0])}>
               <th scope="row">{r[0]}</th>
-              {r.slice(1).map((v, i) => <td key={i}>{v}</td>)}
+              {r.slice(1).map((v, i) => <td key={i} data-label={columns[i + 1]}>{v}</td>)}
             </tr>
           ))}
         </tbody>
@@ -110,7 +110,7 @@ export function NoticeSpecial() {
   );
 }
 
-export const PLAN_NOTE = "분양 안내 자료의 평면을 다시 그린 안내용 이미지입니다. 실제와 다를 수 있으며 입주자모집공고문과 견본주택이 우선합니다.";
+export const PLAN_NOTE = "분양 안내 자료의 평면을 다시 그린 안내용 이미지입니다. 실제와 다를 수 있으며 입주자모집공고문과 모델하우스가 우선합니다.";
 
 /** 작업지시서 12 · 평면 안내도(재작도 v2). 누르면 원본 PNG 를 새 창으로 연다(휴대폰 확대용). */
 export function PlanFigure({ plan, withPrice = false }: { plan: "84c" | "103a"; withPrice?: boolean }) {
@@ -157,10 +157,10 @@ export function NoticeTypes({ after84c, after103a, gallery }: { after84c?: React
         {after84c}
         <p>103㎡A — 알파룸을 더해 방 4개처럼 쓸 수 있는 구성, 넓은 팬트리, 별도 세탁실</p>
         {after103a}
-        <p>※ 특화 내용은 현장 상품 설명 자료 기준이며 주택형·옵션 선택에 따라 다를 수 있으니 견본주택에서 확인해 주세요.</p>
-        <p>견본주택에는 84A·103A 유니트가 설치되어 있습니다.</p>
+        <p>※ 특화 내용은 현장 상품 설명 자료 기준이며 주택형·옵션 선택에 따라 다를 수 있으니 모델하우스에서 확인해 주세요.</p>
+        <p>모델하우스에는 84A·103A 유니트가 설치되어 있습니다.</p>
         <p>학교: (가칭)청라10초 배치 예정(2031년 9월 개교 목표). 개교 전 입주하면 인근 학교에 임시 배치될 수 있고 개교 일정은 조정될 수 있습니다.</p>
-        <p>※ 면적은 소수점 넷째 자리까지 표기하며 등기 면적과 차이가 있을 수 있습니다. 평면 형태와 마감은 견본주택과 입주자모집공고문으로 확인해 주세요.</p>
+        <p>※ 면적은 소수점 넷째 자리까지 표기하며 등기 면적과 차이가 있을 수 있습니다. 평면 형태와 마감은 모델하우스와 입주자모집공고문으로 확인해 주세요.</p>
       </div>
       {gallery}
     </Block>

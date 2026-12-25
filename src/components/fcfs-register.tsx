@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 // 이름·휴대전화만 받는다. 접수·담당자 배정·등록 문자는 Supabase edge function arkone-fcfs-submit.
 
 type FcfsInstance = { destroy: () => void };
-type FcfsApi = { mount: (el: HTMLElement) => FcfsInstance | null };
+type FcfsApi = { mount: (el: HTMLElement, opt?: { hub?: boolean; onDone?: (receipt: string, at: string) => void }) => FcfsInstance | null };
 
 declare global {
   interface Window {
@@ -12,8 +12,8 @@ declare global {
   }
 }
 
-export const FCFS_CSS = "/fcfs/fcfs.css?v=1";
-const FCFS_JS = "/fcfs/fcfs.js?v=1";
+export const FCFS_CSS = "/fcfs/fcfs.css?v=20261225";
+const FCFS_JS = "/fcfs/fcfs.js?v=20261225";
 
 let loading: Promise<FcfsApi> | null = null;
 
@@ -40,14 +40,15 @@ function loadFcfs(): Promise<FcfsApi> {
   return loading;
 }
 
-export function FcfsRegister() {
+/** hub: 통합 관심고객등록에서 「아파트」를 골랐을 때 쓰는 모양(보내는 요청은 같다) */
+export function FcfsRegister({ hub = false, onDone }: { hub?: boolean; onDone?: (receipt: string, at: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let inst: FcfsInstance | null = null;
     let cancelled = false;
     loadFcfs()
       .then((api) => {
-        if (!cancelled && ref.current) inst = api.mount(ref.current);
+        if (!cancelled && ref.current) inst = api.mount(ref.current, { hub, onDone });
       })
       .catch(() => {
         if (!cancelled && ref.current) {
@@ -58,6 +59,6 @@ export function FcfsRegister() {
       cancelled = true;
       inst?.destroy();
     };
-  }, []);
+  }, [hub, onDone]);
   return <div ref={ref} className="fcfs-host" style={{ minHeight: 560 }} />;
 }

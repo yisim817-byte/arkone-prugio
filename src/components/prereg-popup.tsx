@@ -92,8 +92,8 @@ export function PreregPopup() {
   if (!open) {
     if (!strip) return null;
     return (
-      <div className="prereg-strip" role="region" aria-label="예비당첨자 사전고객등록 안내">
-        <span className="prereg-strip__txt">예비당첨자 사전고객등록 접수 중</span>
+      <div className="prereg-strip" role="region" aria-label="예비당첨자 관심고객등록 안내">
+        <span className="prereg-strip__txt">예비당첨자 관심고객등록 접수 중</span>
         <button type="button" className="prereg-strip__more" onClick={openFromStrip}>자세히</button>
         <button type="button" className="prereg-strip__x" aria-label="닫기" onClick={closeStrip}>✕</button>
       </div>
@@ -104,13 +104,13 @@ export function PreregPopup() {
       <button type="button" className="prereg-pop__bg" aria-label="닫기" onClick={() => close()} />
       <div className="prereg-pop__panel">
         <button type="button" className="prereg-pop__x" aria-label="닫기" onClick={() => close()}>✕</button>
-        <h2 id="prereg-pop-title" style={{ fontSize: "clamp(22px, 6.4vw, 28px)", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em", wordBreak: "keep-all" }}>예비당첨자 사전고객등록</h2>
+        <h2 id="prereg-pop-title" style={{ fontSize: "clamp(22px, 6.4vw, 28px)", fontWeight: 800, lineHeight: 1.3, letterSpacing: "-0.02em", wordBreak: "keep-all" }}>예비당첨자 관심고객등록</h2>
         <p style={{ fontWeight: 700 }}>청라 아크원 푸르지오 아파트 예비당첨자 안내</p>
         <p className="prereg-deadline" style={{ color: "#a8834a", fontWeight: 700, letterSpacing: "-0.01em" }}>예비당첨자 추첨 11.28(토) 예정 · 세부 일정은 사업주체가 개별 안내</p>
-        <p>예비당첨자로 선정되신 고객께서 사전고객등록을 해 주시면 계약 일정·절차·준비 서류를 담당자가 개별 안내해 드립니다.</p>
-        <Link className="reg__submit" to="/register">예비당첨자 사전고객등록하기</Link>
-        <p className="prereg-confirm">사전고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>{SITE_PHONE}</a>로 문의해 주세요.</p>
-        <p className="prereg-fine">※ 사전고객등록은 공식 청약·계약 신청이 아닙니다. 예비당첨자 선정 여부와 순번은 청약홈·입주자모집공고를 따릅니다.</p>
+        <p>예비당첨자로 선정되신 고객께서 관심고객등록을 해 주시면 계약 일정·절차·준비 서류를 담당자가 개별 안내해 드립니다.</p>
+        <Link className="reg__submit" to="/register">예비당첨자 관심고객등록하기</Link>
+        <p className="prereg-confirm">관심고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>{SITE_PHONE}</a>로 문의해 주세요.</p>
+        <p className="prereg-fine">※ 관심고객등록은 공식 청약·계약 신청이 아닙니다. 예비당첨자 선정 여부와 순번은 청약홈·입주자모집공고를 따릅니다.</p>
         <p className="prereg-fine">※ 예비당첨자 계약은 당첨자 계약 종료 후 잔여 세대가 있는 경우 공고문 기준으로 진행됩니다.</p>
         <div className="prereg-pop__actions">
           <button type="button" onClick={() => close(true)}>오늘 하루 보지 않기</button>

@@ -3,7 +3,6 @@ import { SiteShell } from "@/components/site-shell";
 import { canonicalLinks } from "@/lib/seo-host";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
 import { OTD_CSS, OtDetail } from "@/components/ot-detail";
-import { OT_NOW } from "@/lib/sales-state";
 
 // 오피스텔 상세 페이지(상단 배너·메뉴가 모두 이곳으로 온다). 2026-12-03 PM 지시로 기존 안내 본문(일정·자격·공급금액 표, FAQ)은 삭제하고
 // 위젯 하나만 둔다. 8타입 평면·면적·동·층별 공급금액·납부일정·유상옵션. 오피스텔 분양광고(2026.11.20) 기준.
@@ -28,9 +27,7 @@ function OfficetelPage() {
       <div className="page_content">
         <section className="page_container">
           <header style={{ margin: "1.5rem auto", maxWidth: "72rem", padding: "0 1rem" }}>
-            <h1>청라 아크원 푸르지오 오피스텔 지금 계약 가능 · 타입별 공급금액</h1>
-            <p>{OT_NOW}</p>
-            <p><a href="https://www.arkone-prugio.com/pages/gonggo_ot">사업주체 오피스텔 정정 분양광고</a> · <Link to="/pages/schedule">전체 분양 일정</Link></p>
+            <h1>오피스텔 987실, 지금 계약할 수 있습니다. 타입 · 호실은 방문 상담 때 안내합니다.</h1>
           </header>
           <OtDetail headerSelector=".header" />
 

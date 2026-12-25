@@ -15,7 +15,7 @@ export function NoticeSummary() {
       <div className="notice-summary__inner">
         <h2 id="notice-summary-title">입주자모집공고 요약 · 2026.10.22 게시 (주택관리번호 2026000496)</h2>
         <dl className="notice-summary__list">
-          <div><dt>일정</dt><dd>지금 계약 가능 : 아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 · 견본주택 별도 공지 시까지 운영</dd></div>
+          <div><dt>일정</dt><dd>지금 계약 가능 : 아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포 · 모델하우스 별도 공지 시까지 운영</dd></div>
           <div><dt>공급</dt><dd>{`총 ${supply.total}세대 (특별공급 ${supply.special} · 일반공급 ${supply.general}) · ${supply.buildings}개동 · ${supply.floors} · 입주예정 2031년 08월`}</dd></div>
           <div>
             <dt>금액</dt>

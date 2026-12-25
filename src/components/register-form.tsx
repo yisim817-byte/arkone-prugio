@@ -1,15 +1,19 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
 import { PreregShare } from "@/components/prereg-share";
 import { Link } from "@tanstack/react-router";
 import { isOtMainHost } from "@/lib/seo-host";
 import { trackPixel } from "@/lib/meta-pixel";
+import { FcfsRegister } from "@/components/fcfs-register";
 
 const ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-prereg-submit";
 const CONSENT_VERSION = "2026-09-26-v2+r13"; // 작업지시서 13: 방문 항목을 뺀 동의(+visit1 → +r13)
 const SIDO = ["서울특별시","부산광역시","대구광역시","인천광역시","광주광역시","대전광역시","울산광역시","세종특별자치시","경기도","강원특별자치도","충청북도","충청남도","전북특별자치도","전라남도","경상북도","경상남도","제주특별자치도"];
-const PHRASE = "사전고객등록 확인은 대표번호 1833-3872로 문의해 주세요.";
-type Product = "" | "apt" | "officetel" | "commercial";
+const TITLE = "관심고객등록";
+const GUIDE = "관심 상품을 고르고 연락처를 남겨 주세요.";
+const PRODUCTS = [["officetel", "오피스텔"], ["apt", "아파트"], ["commercial", "상가"]] as const;
+type Product = "" | (typeof PRODUCTS)[number][0];
+const productLabel = (p: Product) => PRODUCTS.find(([v]) => v === p)?.[1] ?? "";
 
 function hyphen(raw: string) {
   const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -56,7 +60,6 @@ export function RegisterForm() {
   const [sigungu, setSigungu] = useState("");
   const [dong, setDong] = useState("");
   const [interest, setInterest] = useState("");
-  const [special, setSpecial] = useState("");
   const [open, setOpen] = useState("");
   const [dialog, setDialog] = useState(false);
   const [age14, setAge14] = useState(false);
@@ -83,14 +86,12 @@ export function RegisterForm() {
       }
       const params = new URLSearchParams(location.search);
       const requestedProduct = params.get("product");
-      // PM 지시(2026-12-04): 아파트 사전고객등록은 없애고 선착순 참여 고객등록(/fcfs)으로 받는다. 옛 아파트 주소는 register 라우트가 /fcfs 로 보낸다.
-      if (requestedProduct === "officetel" || requestedProduct === "commercial") {
-        setProduct(requestedProduct);
-        setDialog(true);
-        if (requestedProduct === "officetel") setInterest("오피스텔");
-        if (requestedProduct === "commercial") setInterest("상가");
-      }
       const src = params.get("src");
+      const requested = PRODUCTS.find(([v]) => v === requestedProduct)?.[0] ?? (src === "fcfs1226" ? "apt" : "");
+      if (requested) {
+        choose(requested);
+        setDialog(true);
+      }
       if (src === "fcfs1226" && !sessionStorage.getItem("utm_content")) sessionStorage.setItem("utm_content", src);
       ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((key) => {
         const value = params.get(key);
@@ -98,6 +99,16 @@ export function RegisterForm() {
       });
     } catch { /* ignore */ }
   }, []);
+
+  const [aptDone, setAptDone] = useState<[string, string] | null>(null);
+  const onAptDone = useCallback((receiptNo: string, at: string) => setAptDone([receiptNo, at]), []);
+
+  // 아파트는 /fcfs 와 같은 위젯이 받는다(요청 주소·항목 같음). 오피스텔·상가만 이 폼으로 보낸다.
+  function choose(value: Product) {
+    setProduct(value);
+    setInterest(value === "apt" ? "" : productLabel(value));
+    setAlert("");
+  }
 
   async function post(body: Record<string, unknown>) {
     setBusy(true);
@@ -142,7 +153,7 @@ export function RegisterForm() {
     event.preventDefault();
     const digits = phone.replace(/\D/g, "");
     const next: Record<string, string> = {};
-    if (!product) next.product = "오피스텔·상업시설 중 등록하실 상품을 선택해 주세요.";
+    if (!product) next.product = "오피스텔·아파트·상가 중 등록하실 상품을 선택해 주세요.";
     if (!age14) next.age = "만 14세 이상만 등록할 수 있습니다.";
     if (name.trim().length < 2 || name.trim().length > 20) next.name = "2~20자로 입력해 주세요.";
     if (!(digits.startsWith("010") && digits.length === 11)) next.phone = "010으로 시작하는 11자리를 입력해 주세요.";
@@ -190,7 +201,7 @@ export function RegisterForm() {
       addr_sigungu: any ? sigungu.trim() : "",
       addr_dong: any ? dong.trim() : "",
       interest_type: interest,
-      special_supply: special,
+      special_supply: "",
       consent_mgm: false,
       consent_version: CONSENT_VERSION,
     });
@@ -203,17 +214,15 @@ export function RegisterForm() {
     return (
       <div className="reg reg__done" tabIndex={-1}>
         <p>청라 아크원 푸르지오</p>
-        <h3>{product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</h3>
-        <p>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상업시설" : "아파트"}</p>
-        {duplicate ? <p role="status">이미 사전등록된 번호입니다. 최초 접수번호 <b>{receipt}</b></p> : <p>접수번호 <b>{receipt}</b></p>}
+        <h3>관심고객등록이 완료되었습니다</h3>
+        <p>등록 상품 {productLabel(product)}</p>
+        {duplicate ? <p role="status">이미 등록된 번호입니다. 최초 접수번호 <b>{receipt}</b></p> : <p>접수번호 <b>{receipt}</b></p>}
         <p>접수시각 {formatKst(createdAt)}</p>
         <PreregShare receipt={receipt} at={formatKst(createdAt)} />
         <p>이 화면을 캡처해 두시면 등록 확인이 빠릅니다.</p>
-        <p className="prereg-confirm">{PHRASE.slice(0, 16)}<a href={SITE_TEL_HREF}>1833-3872</a>{PHRASE.slice(25)}</p>
-        <p>STEP 1 홈페이지 사전고객등록 완료</p>
-        {product === "apt" ? <>
-          <p>STEP 2 청약 진행 (입주자모집공고 기준)</p>
-        </> : product === "commercial" ? <p>선택하신 상업시설 상품으로 담당자가 안내드립니다.</p> : <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>}
+        <p className="prereg-confirm">관심고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
+        <p>STEP 1 홈페이지 관심고객등록 완료</p>
+        {product === "commercial" ? <p>선택하신 상가 상품으로 담당자가 안내드립니다.</p> : <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>}
         <p><a className="reg__submit" href={SITE_TEL_HREF}>등록 확인 전화하기 1833-3872</a></p>
         <p><Link className="reg__skip" to="/visit">모델하우스 방문예약 하기</Link></p>
         <p>일정이 변경되면 담당자가 등록하신 휴대전화로 연락드립니다.</p>
@@ -223,36 +232,36 @@ export function RegisterForm() {
 
   return (
     <div className="reg-gate">
-      <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="" />
-      <h2 className="reg-gate__title">청라 아크원 푸르지오 사전고객</h2>
-      <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>사전고객등록</button>
+      <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="청라 아크원 푸르지오 관심고객등록 안내 이미지" />
+      <h2 className="reg-gate__title">{TITLE}</h2>
+      <p className="reg-gate__guide">{GUIDE}</p>
+      <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>{TITLE}</button>
       <div className="reg-dialog" hidden={!dialog} onClick={(e) => { if (e.target === e.currentTarget) setDialog(false); }}>
           <div className="reg-dialog__sheet">
           <button type="button" className="reg-dialog__x" aria-label="닫기" onClick={() => setDialog(false)}>✕</button>
           <div className="reg-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="reg-dialog-title">
             <div className="reg-dialog__head">
               <button type="button" className="reg-dialog__back" aria-label="뒤로" onClick={() => setDialog(false)}>‹</button>
-              <h2 id="reg-dialog-title">참여하기</h2>
+              <h2 id="reg-dialog-title">{TITLE}</h2>
             </div>
-            <form onSubmit={step === 1 ? onStep1 : onStep2} noValidate data-complete="사전등록 완료되었습니다">
+            <form onSubmit={step === 1 ? onStep1 : onStep2} noValidate data-complete="관심고객등록이 완료되었습니다">
               {step === 2 ? <div className="reg__receipt reg__receipt--done" role="status">
-                <strong className="reg__done-title">{product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</strong>
-                <span>{duplicate ? "이미 사전등록된 번호입니다. 최초 접수번호" : "접수번호"} {receipt} · 접수시각 {formatKst(createdAt)}</span>
-                <span>등록 상품 {product === "officetel" ? "오피스텔" : product === "commercial" ? "상업시설" : "아파트"} · 성명 {name} · 휴대전화 {phone} · 생년월일 {birth}</span>
+                <strong className="reg__done-title">관심고객등록이 완료되었습니다</strong>
+                <span>{duplicate ? "이미 등록된 번호입니다. 최초 접수번호" : "접수번호"} {receipt} · 접수시각 {formatKst(createdAt)}</span>
+                <span>등록 상품 {productLabel(product)} · 성명 {name} · 휴대전화 {phone} · 생년월일 {birth}</span>
                 <PreregShare receipt={receipt} at={formatKst(createdAt)} />
               </div> : null}
               {alert ? <p className="reg__error" role="alert">{alert}</p> : null}
               <div hidden={step === 2}>
-                <p className="reg-dialog__subject">청라 아크원 푸르지오 사전고객</p>
+                <p className="reg-dialog__subject">{GUIDE}</p>
                 <fieldset className={`reg__product${errors.product ? " is-err" : ""}`}>
                   <legend>등록 상품</legend>
                   <div className="reg__product-options">
-                    <label><input type="radio" name="product" value="officetel" checked={product === "officetel"} onChange={() => { setProduct("officetel"); setInterest("오피스텔"); setSpecial(""); }} /><span>오피스텔</span></label>
-                    <label><input type="radio" name="product" value="commercial" checked={product === "commercial"} onChange={() => { setProduct("commercial"); setInterest("상가"); setSpecial(""); }} /><span>상업시설</span></label>
+                    {PRODUCTS.map(([value, text]) => <label key={value}><input type="radio" name="product" value={value} checked={product === value} onChange={() => choose(value)} /><span>{text}</span></label>)}
                   </div>
                   {errors.product ? <p className="reg__msg">{errors.product}</p> : null}
-                  <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: 1.5 }}>아파트는 <a href="/fcfs" style={{ color: "#c3395a", fontWeight: 700, textDecoration: "underline" }}>선착순 참여 고객등록 ›</a>(이름·휴대전화)으로 접수합니다.</p>
                 </fieldset>
+                <div hidden={product === "apt"}>
                 <label className="reg-dialog__all">
                   <input type="checkbox" checked={age14 && collect && mkPhone && mkSms} onChange={(e) => { const on = e.target.checked; setAge14(on); setCollect(on); setMarketing(on); }} />
                   모두 확인하였으며 동의합니다.
@@ -278,7 +287,7 @@ export function RegisterForm() {
                 {errors.age ? <p className="reg__msg">{errors.age}</p> : null}
                 {errors.collect ? <p className="reg__msg">{errors.collect}</p> : null}
                 <p className="reg-dialog__guide"><button type="button" onClick={() => setOpen(open === "collect" ? "" : "collect")}>개인정보 수집 및 이용 안내를 확인해주세요.</button></p>
-                <p className="reg-dialog__ask">청라 아크원 푸르지오 사전고객을 위해 성명, 휴대폰번호, 생년월일을 입력해 주시기 바랍니다.</p>
+                <p className="reg-dialog__ask">청라 아크원 푸르지오 관심고객등록을 위해 성명, 휴대폰번호, 생년월일을 입력해 주시기 바랍니다.</p>
                 <div className={`reg__field${errors.name ? " is-err" : ""}`}>
                   <label className="blind" htmlFor="f-name">성명</label>
                   <input id="f-name" name="name" type="text" placeholder="성명을 입력하세요." value={name} maxLength={20} autoComplete="name" onChange={(e) => setName(e.target.value)} />
@@ -308,26 +317,27 @@ export function RegisterForm() {
                 </div>
                 <div className="prereg-hidden-hp" aria-hidden="true"><label>회사<input name="hp" tabIndex={-1} autoComplete="off" /></label></div>
                 <button className="reg__submit" type="submit" disabled={busy || !(product && age14 && collect && name.trim().length >= 2 && phone.replace(/\D/g, "").length === 11 && validDate(birth))}>{busy ? "접수 중…" : "등록"}</button>
+                </div>
               </div>
-              <p className="prereg-confirm">사전고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
+              <p className="prereg-confirm" hidden={product === "apt"}>관심고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
               {step === 2 ? (
                 <div id="additional-information" className="prereg-additional">
                   <p className="prereg-step">[2/2] 추가 정보 · 선택 (접수번호 {receipt})</p>
-                  <p>입력하지 않으셔도 사전등록은 완료되었습니다.</p>
+                  <p>입력하지 않으셔도 관심고객등록은 완료되었습니다.</p>
                   <p>접수번호 {receipt} · 접수시각 {formatKst(createdAt)}</p>
                   <p>주민등록상 주소 (선택)</p>
                   <div className="reg__field"><label htmlFor="f-sido">시·도</label><select id="f-sido" value={sido} onChange={(e) => setSido(e.target.value)}><option value="">선택</option>{SIDO.map((item) => <option key={item}>{item}</option>)}</select></div>
                   <div className="reg__field"><label htmlFor="f-sigungu">시·군·구</label><input id="f-sigungu" value={sigungu} maxLength={20} onChange={(e) => setSigungu(e.target.value)} /></div>
                   <div className="reg__field"><label htmlFor="f-dong">읍·면·동</label><input id="f-dong" value={dong} maxLength={20} onChange={(e) => setDong(e.target.value)} /></div>
                   <p>관심타입</p>
-                  <div className="prereg-chips">{(product === "apt" ? ["APT 84㎡","APT 103㎡","미정"] : product === "commercial" ? ["상가"] : ["오피스텔"]).map((item) => <label key={item}><input type="radio" name="interest_type" checked={interest === item} onChange={() => setInterest(item)} /><span>{item}</span></label>)}</div>
-                  {product === "apt" ? <><p>특별공급 관심</p>
-                  <div className="prereg-chips">{["신혼부부","생애최초","신생아","다자녀","노부모","기관추천","해당없음","모름"].map((item) => <label key={item}><input type="radio" name="special_supply" checked={special === item} onChange={() => setSpecial(item)} /><span>{item}</span></label>)}</div></> : null}
+                  <div className="prereg-chips">{[productLabel(product)].map((item) => <label key={item}><input type="radio" name="interest_type" checked={interest === item} onChange={() => setInterest(item)} /><span>{item}</span></label>)}</div>
                   <button className="reg__submit" type="submit" disabled={busy}>{busy ? "접수 중…" : "추가 정보 저장"}</button>
                   <button className="reg__skip" type="button" onClick={() => setStep("done")}>건너뛰고 완료</button>
                 </div>
               ) : null}
             </form>
+            {product === "apt" ? <FcfsRegister hub onDone={onAptDone} /> : null}
+            {aptDone ? <PreregShare receipt={aptDone[0]} at={aptDone[1]} /> : null}
           </div>
           </div>
         </div>
