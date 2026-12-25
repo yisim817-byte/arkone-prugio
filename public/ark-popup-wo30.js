@@ -57,7 +57,7 @@
   var CARDS = [
     { key: "gift", title: "방문예약 고객 사은품 증정", art: GIFT_ART, item: "스타벅스 커피 쿠폰", cut: "이미지컷", sub: "방문고객등록 후 모델하우스 방문",
       txt: ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + '<b class="g-tel">' + TEL + "</b>"], go: "방문예약", href: "/visit" },
-    { key: "apt", to: "2026-12-26", off: APT_ALL, title: "아파트 선착순 계약", color: "#C3395A", big: ["12.26(토)"], small: "선착순 계약 예정", item: "84㎡A · B · C · D · 103㎡A",
+    { key: "apt", to: "2026-12-26", off: APT_ALL, title: "아파트 선착순 계약", color: "#C3395A", big: ["12.26(토)"], small: "선착순 계약 예정", item: '84㎡A · B · C · D · <b class="g-tel">103㎡A</b>',
       cut: "일정 · 대상은 사업주체 공지에 따릅니다", sub: "103㎡B는 지금 계약 가능", txt: ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], go: "선착순 참여 고객등록", href: "/fcfs" },
     { key: "ev", to: "2026-12-27", title: "모델하우스 행사", color: "rgb(21,66,55)", big: ["12.27(일)"], item: "경품 추첨 14시 · 16시", go: "방문예약", href: "/visit" },
     { key: "c1", from: "2026-12-27", to: "2026-12-31", title: "계약 고객 사은품", color: "#32555B", big: ["12.27(일)", "~12.31(목)"], item: "텀블러 + 코스트코 회원권",

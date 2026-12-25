@@ -294,6 +294,7 @@
   }
   window.addEventListener("scroll", onMove, { passive: true });
   window.addEventListener("load", onMove);
+  onMove();
   launch.addEventListener("click", open);
   x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
