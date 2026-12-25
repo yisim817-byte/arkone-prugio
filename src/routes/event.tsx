@@ -25,16 +25,12 @@ function EventPage() {
           <p className="oe-hero__eye">MODEL HOUSE</p>
           <h1>{tx("견본주택 안내", "MODEL HOUSE")}</h1>
           <p className="oe-hero__sub">{tx("별도 공지 시까지 운영", "Open until further notice")} · {tx("모델하우스 위치는 오시는길 약도 참고", "Model house location on the directions map")}</p>
-          <div className="oe-hero__actions">
-            <Link className="oe-btn oe-btn--gold" to="/visit">{tx("방문예약", "Book a visit")}</Link>
-            <a className="oe-btn oe-btn--line" href={SITE_TEL_HREF}>{tx("전화 문의", "Call")} {SITE_PHONE}</a>
-          </div>
         </header>
 
         <div className="oe-cta">
-          <Link className="oe-btn oe-btn--solid" to="/visit">방문예약</Link>
+          <Link className="oe-btn oe-btn--solid" to="/visit">{tx("방문예약", "Book a visit")}</Link>
           <Link className="oe-btn oe-btn--line-dark" to="/register">관심고객등록</Link>
-          <a className="oe-btn oe-btn--line-dark" href={SITE_TEL_HREF}>전화 문의 {SITE_PHONE}</a>
+          <a className="oe-btn oe-btn--line-dark" href={SITE_TEL_HREF}>{tx("전화 문의", "Call")} {SITE_PHONE}</a>
         </div>
       </article>
     </SiteShell>

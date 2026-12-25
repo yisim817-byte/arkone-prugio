@@ -91,7 +91,7 @@ export const Route = createRootRoute({
         <script src="/ark-popup-wo30.js?v=20261225" defer />
         <script src="/plan-open-bar.js" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
         {/* 2026-12-22 AI 상담 「무엇이든 물어보세요」 — public/assets/chatbot.js, API는 server/middleware/05-ai-chat.ts */}
-        <script src="/assets/chatbot.js?v=20261225" defer />
+        <script src="/assets/chatbot.js?v=20261225b" defer />
       </body>
     </html>
   ),
