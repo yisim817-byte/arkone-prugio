@@ -11,6 +11,7 @@ import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
 import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isHeroKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
 import { HeroKr, HERO_KR_CSS } from "@/components/hero-kr";
+import { AroundKr } from "@/components/around-kr";
 import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
 import { AS_OF_ISO, VISIT_RULE } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
@@ -200,7 +201,7 @@ function Home() {
         )}
 
         {/* ARK-1226-FCFSALL: arkone-prugio.site 도 한글 도메인과 같은 랜딩 v1. 목록은 src/lib/seo-host.ts */}
-        {isLandingV1Host() ? (<><LandingV1 /><V112Role /></>) : (<>
+        {isLandingV1Host() ? (<>{heroKr && <AroundKr />}<LandingV1 /><V112Role /></>) : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
         <PlansBanner />

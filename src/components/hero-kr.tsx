@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { VISIT_RULE } from "@/lib/sales-state";
 
-export const HERO_KR_CSS = "/hero-kr/hero-kr.css?v=20261229";
+export const HERO_KR_CSS = "/hero-kr/hero-kr.css?v=20261229b";
 const V = "/hero-kr";
 
 const FACTS = [

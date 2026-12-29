@@ -108,3 +108,83 @@
 @keyframes hk-drift{to{transform:translateY(16%)}}
 @keyframes hk-leave{to{opacity:0;transform:translateY(-40px)}}
 @media (prefers-reduced-motion:reduce){.hk *{animation:none!important}.hk__mist{display:none}}
+
+/* 주변 안내: 이름과 상태를 잇는 선이 실선이면 공사 중, 점선이면 계획 */
+.ak{--ink:#0b2f2a;--line:#9a7b45;--serif:"HK Eulyoo","nanummyeongjo",serif;padding:96px 0 24px;background:#f9f4ee;color:var(--ink);word-break:keep-all;letter-spacing:-.02em}
+.ak :where(p,h2,h3,ul,figure){margin:0;padding:0}
+.ak__w{width:min(1240px,100% - 48px);margin:0 auto}
+.ak__h{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:end}
+.ak h2{font:600 clamp(32px,3.5vw,52px)/1.28 var(--serif);letter-spacing:-.04em}
+.ak__h p{max-width:25em;margin-top:18px;font-size:17px;line-height:1.65}
+.ak__h p span{white-space:nowrap}
+.ak__skip{display:inline-block;margin-top:14px;padding:10px 0;font-size:16px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.ak__h ul{list-style:none}
+.ak__h li a{display:flex;align-items:center;gap:18px;min-height:58px;color:inherit;text-decoration:none}
+.ak__h li b{font:600 24px/1.3 var(--serif)}
+.ak__h li i{flex:1;min-width:20px;border-top:2px solid var(--line);transform-origin:0 50%;transition:border-color .25s}
+.ak__h li.is-plan i{border-top-style:dashed}
+.ak__h li a:hover i{border-color:var(--ink)}
+.ak__h li span{font-size:16px;font-weight:600}
+.ak__g{display:grid;grid-template-columns:repeat(12,1fr);gap:64px 28px;margin-top:64px}
+.ak__i{grid-column:span 4;scroll-margin-top:calc(var(--header-height) + var(--pob-h,0px) + 16px)}
+.ak__i--starfield{grid-column:span 7}
+.ak__i--dome{grid-column:span 5}
+.ak__m{position:relative;height:300px;overflow:hidden;background:#dbe7ee}
+.ak__i--starfield .ak__m,.ak__i--dome .ak__m{height:400px}
+.ak__m :is(img,video,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ak__i--asan img{object-position:50% 38%}
+.ak__m video{opacity:0;transition:opacity .6s}
+.ak__m video.is-on{opacity:1}
+.ak__i figcaption{padding-top:8px;font-size:13px;line-height:1.45;color:#5d6663}
+.ak__s{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:18px!important;padding-top:14px!important;border-top:2px solid var(--line);font-size:15px}
+.is-plan .ak__s{border-top-style:dashed}
+.ak__i h3{margin-top:10px;font:600 26px/1.35 var(--serif);letter-spacing:-.035em}
+.ak__a{margin-top:10px!important;font-size:17px;line-height:1.65}
+.ak__i small{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:#5d6663}
+.ak__m text{font-size:15px;font-weight:600;fill:var(--ink)}
+.ak__m .ak__k{font:400 30px var(--font-en);fill:var(--line)}
+.ak__gx path{fill:none;stroke:var(--line);stroke-width:3;stroke-dasharray:10 8;animation:ak-run 1.6s linear infinite}
+.ak__f{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:64px}
+.ak__f p{max-width:36em;font-size:14px;line-height:1.6;color:#5d6663}
+.ak__f p a{color:var(--ink);font-weight:700;white-space:nowrap}
+.ak__f nav{display:flex;gap:10px;flex-shrink:0}
+.ak__f nav a{min-width:140px;height:54px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:2px;color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;transition:background .25s,color .25s}
+.ak__f nav a:first-child,.ak__f nav a:hover{background:var(--ink);color:#fff}
+.ak a:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+@keyframes ak-run{to{stroke-dashoffset:-18}}
+@media (max-width:1024px){
+  .ak{padding:64px 0 16px}
+  .ak__h{grid-template-columns:1fr;gap:28px}
+  .ak__i,.ak__i--starfield,.ak__i--dome{grid-column:span 6}
+  .ak__i--gtx{grid-column:1/-1}
+  .ak__f{flex-direction:column;align-items:stretch;gap:20px}
+  .ak__f nav a{flex:1;min-width:0}
+}
+@media (max-width:767px){
+  .ak__w{width:calc(100% - 40px)}
+  .ak__h p{margin-top:12px;font-size:16px}
+  .ak__skip{margin-top:4px}
+  .ak__h{gap:14px}
+  .ak__h li a{gap:10px;min-height:48px}
+  .ak__h li b{font-size:18px;white-space:nowrap}
+  .ak__h li span{font-size:14px;white-space:nowrap}
+  .ak__h li i{min-width:12px}
+  .ak__g{display:block;margin-top:32px}
+  .ak__i+.ak__i{margin-top:44px}
+  .ak__m,.ak__i--starfield .ak__m,.ak__i--dome .ak__m{height:auto;aspect-ratio:3/2;margin-inline:-20px}
+  .ak__s{margin-top:12px!important;padding-top:12px!important}
+  .ak__i h3{margin-top:6px;font-size:23px}
+  .ak__a{margin-top:8px!important;font-size:16px}
+  .ak__f{margin-top:40px}
+  .ak__f nav{gap:8px}
+}
+/* 선이 화면에 들어오며 그어진다 */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .ak__h li i{animation:ak-draw linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .ak__m :is(img,video){scale:1.08;animation:ak-pan linear both;animation-timeline:view()}
+  }
+}
+@keyframes ak-draw{from{transform:scaleX(0)}}
+@keyframes ak-pan{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
+@media (prefers-reduced-motion:reduce){.ak *{animation:none!important}}
