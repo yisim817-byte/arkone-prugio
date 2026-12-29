@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// 아파트 선착순 참여 고객등록 위젯(public/fcfs/fcfs.js) 마운트. 회사 4개 사이트가 같은 위젯을 쓴다.
+// 아파트 관심고객등록 위젯(public/fcfs/fcfs.js) 마운트. 회사 4개 사이트가 같은 위젯을 쓴다.
 // 이름·휴대전화만 받는다. 접수·담당자 배정·등록 문자는 Supabase edge function arkone-fcfs-submit.
 
 type FcfsInstance = { destroy: () => void };
@@ -12,8 +12,8 @@ declare global {
   }
 }
 
-export const FCFS_CSS = "/fcfs/fcfs.css?v=20261225";
-const FCFS_JS = "/fcfs/fcfs.js?v=20261225";
+export const FCFS_CSS = "/fcfs/fcfs.css?v=20261227";
+const FCFS_JS = "/fcfs/fcfs.js?v=20261227";
 
 let loading: Promise<FcfsApi> | null = null;
 

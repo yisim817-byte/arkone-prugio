@@ -2,7 +2,6 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { NAV, type NavChild, SITE_NAME, SITE_PHONE, SITE_TEL_HREF, navForPath } from "@/lib/site-data";
 import { isEnHost } from "@/lib/seo-host";
-import { aptMode } from "@/lib/sales-state";
 
 const GUIDE_H1_PATHS = new Set([
   "/pages/overview",
@@ -49,8 +48,6 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
   }, []);
 
   const en = isEnHost();
-  // 「선착순 참여 고객등록」 메뉴는 12-26까지만 보인다.
-  const nav = aptMode() === "fcfs" ? NAV : NAV.map((item) => ({ ...item, children: item.children.filter((c) => c.to !== "/fcfs") }));
   const inverted = home && atTop && !menuOpen;
   const LogoTag = pathname === "/" || GUIDE_H1_PATHS.has(pathname) ? "h2" : "h1";
   const close = () => setMenuOpen(false);
@@ -67,7 +64,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           </LogoTag>
           <nav className="gnb" aria-label="주요 메뉴">
             <ul className="gnb__depth1">
-              {nav.map((item) => (
+              {NAV.map((item) => (
                 <li key={item.krName} className="gnb__depth1_item">
                   <MenuAnchor to={item.to} className={`gnb__depth1_link${current?.krName === item.krName ? " is-current" : ""}`} popup={item.enName === "OT" ? "officetel" : undefined}>
                     {item.krName}
@@ -127,7 +124,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         </div>
         <nav className="allmenu__menu">
           <ul className="allmenu__depth1_container">
-            {nav.map((item) => (
+            {NAV.map((item) => (
               <li key={item.enName}>
                 <MenuAnchor to={item.to} className="allmenu__depth1_item" popup={item.enName === "OT" ? "officetel" : undefined} onClick={item.enName === "OT" ? close : undefined}>
                   <span className="allmenu__en">{item.enName}</span>

@@ -26,12 +26,17 @@ function CommercialPage() {
     <SiteShell path="/pages/commercial">
       <div className="page_content">
         <section className="page_container">
+          <header style={{ margin: "1.5rem auto", maxWidth: "72rem", padding: "0 1rem" }}>
+            <h2>아크원 · 피크원 상업시설 선착순 분양</h2>
+            <p style={{ marginTop: "0.75rem" }}>분양받을 수 있는 점포는 모델하우스 방문 상담 때 안내합니다.</p>
+          </header>
           <CmDetail headerSelector=".header" />
 
+          <p className="plans-link">방문은 방문예약 필수</p>
           <p className="plans-link">
-            <Link to="/visit">방문 예약</Link>
+            <Link to="/visit">방문예약 하기</Link>
             {" · "}
-            <a href="/register?product=commercial">상가 상담 등록</a>
+            <a href="/register?product=commercial">관심고객등록</a>
             {" · "}
             <a href={SITE_TEL_HREF}>전화 {SITE_PHONE}</a>
           </p>

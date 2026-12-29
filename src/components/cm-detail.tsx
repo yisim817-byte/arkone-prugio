@@ -20,7 +20,7 @@ declare global {
 
 export const CMD_BASE = "/cm/";
 export const CMD_CSS = `${CMD_BASE}cmd.css?v=4`;
-const CMD_JS = `${CMD_BASE}cmd.js?v=4`;
+const CMD_JS = `${CMD_BASE}cmd.js?v=5`;
 
 let loading: Promise<CmdApi> | null = null;
 

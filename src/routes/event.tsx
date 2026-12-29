@@ -25,6 +25,7 @@ function EventPage() {
           <p className="oe-hero__eye">MODEL HOUSE</p>
           <h1>{tx("견본주택 안내", "MODEL HOUSE")}</h1>
           <p className="oe-hero__sub">{tx("별도 공지 시까지 운영", "Open until further notice")} · {tx("모델하우스 위치는 오시는길 약도 참고", "Model house location on the directions map")}</p>
+          <p className="oe-hero__sub">{tx("모델하우스 방문은 방문예약 필수입니다", "Visits by reservation only")}</p>
         </header>
 
         <div className="oe-cta">

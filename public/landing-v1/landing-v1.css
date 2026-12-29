@@ -154,7 +154,7 @@ html.lv1-js .lv1.lv1.lv1.lv1 .lv1-kb.lv1-in img{transform:scale(1)}
 .lv1.lv1.lv1.lv1 .lv1-flow .lv1-now2{background:var(--rose);color:#fff}
 .lv1.lv1.lv1.lv1 .lv1-flow .lv1-now2 b{color:#fff}
 .lv1.lv1.lv1.lv1 .lv1-flow .lv1-arr{padding:0 4px;color:var(--taupe)}
-.lv1.lv1.lv1.lv1 .lv1-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:54px;border:1px solid var(--line);background:#fff}
+.lv1.lv1.lv1.lv1 .lv1-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:54px;border:1px solid var(--line);background:#fff}
 .lv1.lv1.lv1.lv1 .lv1-tab{padding:20px 10px;text-align:center;border-right:1px solid var(--line);transition:background .25s,color .25s;position:relative}
 .lv1.lv1.lv1.lv1 .lv1-tab:last-child{border-right:0}
 .lv1.lv1.lv1.lv1 .lv1-tab b{display:block;font-family:var(--en);font-weight:400;font-size:26px;letter-spacing:.02em;color:var(--ink)}
@@ -311,7 +311,7 @@ html.lv1-on body{padding-bottom:64px!important}
 .lv1.lv1.lv1.lv1 .lv1-btn{height:54px;padding:0 22px;font-size:15px;flex:1 1 auto}
 .lv1.lv1.lv1.lv1 .lv1-btns{margin-top:28px}
 .lv1.lv1.lv1.lv1 .lv1-spec{grid-template-columns:1fr}
-.lv1.lv1.lv1.lv1 .lv1-tabs{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
+.lv1.lv1.lv1.lv1 .lv1-tabs{grid-template-columns:repeat(6,minmax(96px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
 .lv1.lv1.lv1.lv1 .lv1-tab{scroll-snap-align:start}
 .lv1.lv1.lv1.lv1 .lv1-pt b{font-size:21px;white-space:nowrap}
 .lv1.lv1.lv1.lv1 .lv1-tab{padding:14px 6px}

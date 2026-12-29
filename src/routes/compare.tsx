@@ -2,16 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site-shell";
 import { canonicalLinks, isEnHost, isKrHost, KR_ORIGIN, LEGACY_ORIGIN, EN_ORIGIN } from "@/lib/seo-host";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
-import { AS_OF, AS_OF_ISO, OT_NOW, aptMode } from "@/lib/sales-state";
+import { AS_OF, AS_OF_ISO, OT_NOW } from "@/lib/sales-state";
 
 const TITLE = "청라 아크원 푸르지오 아파트 vs 오피스텔 비교 | 가격·면적·청약자격·전매·중도금";
 const DESC =
-  "청라 아크원 푸르지오 아파트와 오피스텔을 공급금액·전용면적·청약자격·일정으로 비교한 허브 페이지입니다(" + AS_OF + " 기준).";
+  "청라 아크원 푸르지오 아파트와 오피스텔을 공급금액·전용면적·청약자격·일정으로 비교한 허브 페이지입니다. 두 상품 모두 선착순 분양 중입니다.";
 const LEAD =
   "청라 아크원 푸르지오는 한 단지 안에 아파트 868세대와 오피스텔 987실을 함께 공급합니다. 두 상품의 공급금액·넓이·청약자격·전매·중도금 조건을 공고 원문 기준으로 나란히 정리했습니다.";
 
-// ARK-1222-WEBFIX C2: 맨 아래 현황 줄은 판매 상태(날짜·스위치)에 따라 만든다.
-function rows(): ReadonlyArray<readonly [string, string, string]> { const apt = aptMode(); return [
+const ROWS: ReadonlyArray<readonly [string, string, string]> = [
   ["규모", "868세대 · 최고 44층", "987실 · 3개 동(301~303동) · 최고 49층"],
   ["타입(전용)", "84㎡ 4개 타입(84A~84D) · 103㎡ 2개 타입(103A·103B)", "105㎡ 423실 · 121㎡ 282실 · 136㎡ 282실"],
   ["가장 넓은/좁은 전용", "최대 103.99㎡(103B)", "최소 105.85㎡(105OA)"],
@@ -27,10 +26,10 @@ function rows(): ReadonlyArray<readonly [string, string, string]> { const apt = 
   ["입주 예정", "2031년 8월 예정", "2031년 8월 예정"],
   ["취득세", "주택 취득세율 적용(보유 주택 수·금액 구간별로 다름)", "4.6%(취득세·지방교육세·농어촌특별세 포함)"],
   ["커뮤니티", "일부 부대복리시설은 아파트·오피스텔 공동 사용", "같음"],
-  [`${AS_OF} 기준`, apt === "fcfs" ? "103㎡B 지금 계약 가능 · 84㎡·103㎡A 12.26(토) 선착순 계약 예정" : apt === "all" ? "지금 계약 가능" : "103㎡B 지금 계약 가능 · 84㎡·103㎡A 계약 상담", "지금 계약 가능 · 계약 가능한 타입 · 호실은 방문 상담 때 안내"],
-]; }
+  [`${AS_OF} 기준`, "잔여 세대 전 타입 선착순 분양 중 · 분양받을 수 있는 동 · 호는 모델하우스 방문 상담 때 안내", "선착순 분양 중 · 분양받을 수 있는 타입 · 호실은 모델하우스 방문 상담 때 안내"],
+];
 
-function faq(): ReadonlyArray<{ q: string; a: string }> { const apt = aptMode(); return [
+const FAQ: ReadonlyArray<{ q: string; a: string }> = [
   {
     q: "아파트와 오피스텔 중 어느 쪽 전용면적이 더 넓나요?",
     a: "오피스텔 가장 작은 타입(105OA, 전용 105.85㎡)이 아파트 가장 큰 타입(103B, 전용 103.99㎡)보다 넓습니다. 전용률은 오피스텔 47.7~48.4%, 아파트 44.9~45.3%입니다(공고 면적표 기준 계산).",
@@ -48,15 +47,10 @@ function faq(): ReadonlyArray<{ q: string; a: string }> { const apt = aptMode();
     a: "둘 다 중도금 60%를 융자알선할 예정입니다. 아파트는 이자후불제, 오피스텔은 무이자 조건입니다. 정부 정책·금융권 사정에 따라 변경될 수 있고 대출 가능 여부는 금융기관 심사로 결정됩니다.",
   },
   {
-    q: "지금 아파트는 어떤 방법으로 계약할 수 있나요?",
-    a:
-      apt === "fcfs"
-        ? `${AS_OF} 기준 103㎡B는 지금 계약할 수 있으며, 84㎡·103㎡A는 12.26(토) 선착순 계약이 예정되어 있습니다. 문의는 1833-3872로 해 주세요.`
-        : apt === "all"
-          ? `${AS_OF} 기준 아파트는 지금 계약할 수 있습니다. 계약 가능한 동 · 호는 방문 상담 때 안내합니다. 문의는 1833-3872로 해 주세요.`
-          : `${AS_OF} 기준 103㎡B는 지금 계약할 수 있으며, 84㎡·103㎡A는 계약 상담을 진행합니다. 문의는 1833-3872로 해 주세요.`,
+    q: "아파트는 지금 어떻게 분양받을 수 있나요?",
+    a: "아파트 잔여 세대 전 타입을 선착순으로 분양하고 있습니다. 방문예약 후 모델하우스에서 상담하고, 남아 있는 동 · 호를 확인해 계약합니다. 문의는 1833-3872로 해 주세요.",
   },
-]; }
+];
 
 export const Route = createFileRoute("/compare")({
   component: ComparePage,
@@ -80,7 +74,7 @@ export const Route = createFileRoute("/compare")({
           "@type": "FAQPage",
           "@id": `${url}#faq`,
           isPartOf: { "@id": `${url}#webpage` },
-          mainEntity: faq().map((item) => ({
+          mainEntity: FAQ.map((item) => ({
             "@type": "Question",
             name: item.q,
             acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -117,7 +111,7 @@ function ComparePage() {
               </tr>
             </thead>
             <tbody>
-              {rows().map(([item, apt, ot]) => (
+              {ROWS.map(([item, apt, ot]) => (
                 <tr key={item}>
                   <th scope="row">{item}</th>
                   <td>{apt}</td>
@@ -137,19 +131,19 @@ function ComparePage() {
 
         <h2>고를 때 확인할 것</h2>
         <ul className="cmp-check">
-          <li>청약통장이 없거나 거주지 요건이 맞지 않으면 → <Link to="/pages/officetel">오피스텔 계약 안내</Link>를 확인하세요.</li>
-          <li>103㎡B를 찾고 있다면 → 지금 계약이 진행 중이니 방문예약 후 계약 가능 동·호를 상담하세요.</li>
+          <li>청약통장이 없거나 거주지 요건이 맞지 않으면 → <Link to="/pages/officetel">오피스텔 선착순 분양 안내</Link>를 확인하세요.</li>
+          <li>아파트를 찾고 있다면 → 잔여 세대 전 타입 선착순 분양 중입니다. 방문예약 후 분양받을 수 있는 동·호를 상담하세요.</li>
           <li>세금·주택 수는 보유 현황과 사용 용도에 따라 달라지므로 계약 전에 세무 전문가와 확인하세요.</li>
         </ul>
 
         <div className="cmp-cta">
-          <Link className="cmp-btn cmp-btn--solid" to="/visit">방문고객등록 하기</Link>
+          <Link className="cmp-btn cmp-btn--solid" to="/visit">방문예약 하기</Link>
           <a className="cmp-btn cmp-btn--line" href={SITE_TEL_HREF}>분양문의 {SITE_PHONE}</a>
         </div>
 
         <h2>자주 묻는 질문</h2>
         <div className="cmp-faq">
-          {faq().map((item) => (
+          {FAQ.map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
               <p>{item.a}</p>

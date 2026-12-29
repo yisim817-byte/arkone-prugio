@@ -6,15 +6,15 @@ import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide"
 import { FAQ_SCHEDULE, META, withPrice } from "@/lib/i18n/en";
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { NoticePayment, NoticePrice, PRICE_FAQ_ANSWER } from "@/components/notice-sections";
-import { AS_OF, B103_NOW, aptMode, nowSentence } from "@/lib/sales-state";
+import { AS_OF, B103_NOW, NOW_SENTENCE } from "@/lib/sales-state";
 
 const FAQ: GuideFaq[] = [
   { q: "청라 아크원 푸르지오 청약 결과는 어떻게 나왔나요?", a: "한국부동산원 청약홈 집계를 인용한 보도(스트레이트뉴스, 2026-11-04)에 따르면 1순위는 604가구 모집에 1,348건이 접수되어 평균 2.23대 1을 기록했습니다. 84㎡A는 1순위에서 마감되었고, 일부 주택형은 1순위에서 모집 가구 수를 채우지 못해 2순위로 이어졌습니다. 정확한 결과는 청약홈에서 확인할 수 있습니다." },
-  { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: `${AS_OF} 기준 ${B103_NOW}` },
-  { q: "청라 아크원 푸르지오 오피스텔·상가는 지금 계약할 수 있나요?", a: "" },
+  { q: "청라 아크원 푸르지오 103㎡B는 지금 분양받을 수 있나요?", a: `네. ${B103_NOW}` },
+  { q: "청라 아크원 푸르지오 오피스텔·상가는 지금 분양받을 수 있나요?", a: "네. 오피스텔과 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 타입 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다." },
   {
     q: "청라 아크원 푸르지오 분양 일정은 어떻게 되나요?",
-    a: "입주자모집공고는 2026.10.22(목) 게시되었습니다. 아파트 103㎡B, 오피스텔, 상업시설은 지금 계약할 수 있습니다. 계약 가능한 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다.",
+    a: "입주자모집공고는 2026.10.22(목) 게시되었습니다. 아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다.",
   },
   {
     q: "분양가는 얼마인가요?",
@@ -50,10 +50,8 @@ const FAQ: GuideFaq[] = [
   },
 ];
 
-// ARK-1222-WEBFIX C1: 오피스텔·상가 답은 판매 상태(날짜·스위치)에 따라 만든다.
 function scheduleFaq(): GuideFaq[] {
-  const now = nowSentence(aptMode());
-  return tx(FAQ.map((f) => (f.a ? f : { ...f, a: `네. ${now} 계약 가능한 타입 · 호실 · 점포는 방문 상담 때 안내합니다.` })), withPrice(FAQ_SCHEDULE));
+  return tx(FAQ, withPrice(FAQ_SCHEDULE));
 }
 
 const OT_FAQ_MARK = "오피스텔 청약 안내";
@@ -92,13 +90,11 @@ export const Route = createFileRoute("/pages/schedule")({
   component: SchedulePage,
   head: () => ({
     meta: [
-      { title: tx(aptMode() === "fcfs" ? "청라 아크원 푸르지오 분양 일정 | 계약 진행 · 12.26 선착순 예정" : "청라 아크원 푸르지오 분양 일정 | 계약 진행", META.schedule.title) },
+      { title: tx("청라 아크원 푸르지오 분양 일정 | 선착순 분양", META.schedule.title) },
       {
         name: "description",
         content: tx(
-          aptMode() === "fcfs"
-            ? "청라 아크원 푸르지오 날짜별 일정표. 아파트 103㎡B · 오피스텔 · 상업시설 계약 진행, 84·103A 12.26(토) 선착순 예정."
-            : "청라 아크원 푸르지오 날짜별 일정표. 아파트 · 오피스텔 · 상업시설 계약 진행.",
+          "청라 아크원 푸르지오 날짜별 일정표. 아파트 · 오피스텔 · 상업시설 선착순 분양.",
           META.schedule.desc,
         ),
       },
@@ -126,7 +122,7 @@ function SchedulePage() {
               <>
             <section className="seo-guide" aria-label="날짜별 일정표">
               <h2 className="seo-guide__subtitle">날짜별 일정표</h2>
-              <p>{nowSentence(aptMode())}</p>
+              <p>{NOW_SENTENCE}</p>
               <div className="seo-guide__table_wrap">
                 <table className="seo-guide__table">
                   <thead>
@@ -139,16 +135,9 @@ function SchedulePage() {
                   <tbody>
                     <tr>
                       <th scope="row">{AS_OF} 기준</th>
-                      <td data-label="내용">계약 진행 중: <Link to="/103b">아파트 103㎡B</Link> · <Link to="/pages/officetel">오피스텔</Link> · <Link to="/pages/commercial">상업시설</Link></td>
+                      <td data-label="내용">선착순 분양 중: <Link to="/pages/plans">아파트 잔여 세대 전 타입</Link> · <Link to="/pages/officetel">오피스텔</Link> · <Link to="/pages/commercial">상업시설</Link></td>
                       <td data-label="출처">사업주체 안내</td>
                     </tr>
-                    {aptMode() === "fcfs" ? (
-                      <tr>
-                        <th scope="row">12.26(토)</th>
-                        <td data-label="내용">84㎡·103㎡A 선착순 계약 예정</td>
-                        <td data-label="출처">입주자모집공고 2026.10.22</td>
-                      </tr>
-                    ) : null}
                   </tbody>
                 </table>
               </div>
@@ -205,7 +194,7 @@ function SchedulePage() {
               { label: "모델하우스 운영", value: "별도 공지 시까지", status: "확정" },
               { label: "분양가", value: "입주자모집공고문(주택관리번호 2026000496) 공급금액표에 주택형·동·층·호별 공개 · 상담 1833-3872 (분양가상한제 적용)", status: "확정" },
               { label: "중도금·대출 등 금융 조건", value: "계약금 5% · 중도금 60%(이자후불제) · 잔금 35% (공급금액 기준 비율)", status: "확정" },
-              { label: "오피스텔 · 상업시설", value: "지금 계약 가능 · 계약 가능한 타입 · 호실 · 점포는 방문 상담 때 안내", status: "진행 중" },
+              { label: "오피스텔 · 상업시설", value: "선착순 분양 중 · 분양받을 수 있는 타입 · 호실 · 점포는 모델하우스 방문 상담 때 안내", status: "진행 중" },
               { label: "입주 시기", value: "입주예정 2031년 08월", status: "공고 기준" },
             ]}
             faq={undefined}

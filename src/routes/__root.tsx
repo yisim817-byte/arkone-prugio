@@ -1,5 +1,4 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { APT_ALL_TYPES_NOW } from "@/lib/sales-state";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -75,7 +74,7 @@ export const Route = createRootRoute({
   };
   },
   component: () => (
-    <html lang={isEnHost() ? "en" : "ko"} translate="no" className="notranslate" data-apt-all={APT_ALL_TYPES_NOW ? "1" : undefined} suppressHydrationWarning>
+    <html lang={isEnHost() ? "en" : "ko"} translate="no" className="notranslate" suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* 2026-12-01 메타 픽셀 기본 코드(PageView) — src/lib/meta-pixel.ts */}
@@ -88,10 +87,10 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js?v=20261225" defer />
-        <script src="/plan-open-bar.js" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
+        <script src="/ark-popup-wo30.js?v=20261227" defer />
+        <script src="/plan-open-bar.js?v=20261227" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
         {/* 2026-12-22 AI 상담 「무엇이든 물어보세요」 — public/assets/chatbot.js, API는 server/middleware/05-ai-chat.ts */}
-        <script src="/assets/chatbot.js?v=20261225b" defer />
+        <script src="/assets/chatbot.js?v=20261227" defer />
       </body>
     </html>
   ),

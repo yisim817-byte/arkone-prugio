@@ -30,7 +30,7 @@ function PlansPage() {
             주택형별 면적은 <Link to="/compare">아파트·오피스텔 비교</Link>, 청약 일정은 <Link to="/pages/schedule">분양 일정·청약 안내</Link>에서 볼 수 있습니다.
           </p>
           <p className="plans-page__more">
-            청라 아크원 푸르지오 103㎡B 계약 현황은 <Link to="/103b">103㎡B 안내</Link>에서 볼 수 있습니다.
+            아파트 잔여 세대 전 타입 선착순 분양 중입니다. 103㎡B 상세는 <Link to="/103b">103㎡B 안내</Link>에서 볼 수 있습니다.
           </p>
         </section>
       </div>

@@ -1,25 +1,25 @@
-/* landing-v1.js — 청라 아크원 푸르지오 메인 랜딩 v1 (작업지시서 33, 20261129 · ARK-1222-WEBFIX 20261222)
+/* landing-v1.js — 청라 아크원 푸르지오 메인 랜딩 v1 (작업지시서 33, 20261129 · ARK-1226-FCFSALL 20261227)
    · 이 파일은 고치지 말고 그대로 복사합니다. 문구·날짜를 바꿀 때는 새 작업지시서로만 바꿉니다.
-   · 하는 일: 기준일·D-day, 날짜별 문구 전환(data-lv1-on / data-lv1-hi), 타입 탭, 등장 모션,
+   · 하는 일: 타입 탭, 등장 모션,
      우측 챕터 내비, 고정 요소(챕터 내비·모바일 하단바)를 body 로 옮기기, 버튼 클릭 측정.
    · 정적 사이트: <div id="lv1"> 가 있으면 문서가 준비될 때 스스로 시작합니다.
    · React 사이트: data-lv1-host 안에 있으면 스스로 시작하지 않습니다. 컴포넌트가 LV1.init / LV1.destroy 를 부릅니다. */
 (function () {
   "use strict";
   if (window.LV1) return;
-  var VER = "20261222";
-  var FCFS = "2026-12-26";
+  var VER = "20261227";
   var ASSET = "/landing-v1/img/";
   var T = {
     "84A": { u: "248세대", a: "84.9443㎡", l: "3·5호 · 남동·남서", s: "판상형", p: "8억 3,780만~9억 2,070만원", on: ["3", "5"] },
     "84B": { u: "124세대", a: "84.9210㎡", l: "4호 · 남동", s: "타워형", p: "8억 5,880만~9억 50만원", on: ["4"] },
     "84C": { u: "124세대", a: "84.8592㎡", l: "6호 · 북서", s: "판상형", p: "8억 4,200만~9억 880만원", on: ["6"], img: "plan_84c.jpg", w: 1600, h: 1000 },
     "84D": { u: "124세대", a: "84.9540㎡", l: "7호 · 북동", s: "타워형", p: "8억 4,720만~9억 520만원", on: ["7"] },
-    "103A": { u: "124세대", a: "103.8518㎡", l: "2호 · 북동", s: "모델하우스에서 확인", p: "11억 1,680만~11억 7,100만원", on: ["2"], img: "plan_103a.jpg", w: 1600, h: 1000 }
+    "103A": { u: "124세대", a: "103.8518㎡", l: "2호 · 북동", s: "모델하우스에서 확인", p: "11억 1,680만~11억 7,100만원", on: ["2"], img: "plan_103a.jpg", w: 1600, h: 1000 },
+    "103B": { u: "124세대", a: "103.9916㎡", l: "1호", s: "코너형 · LDK 3면 개방(일부 가구)", p: "10억 8,880만~11억 6,340만원", on: ["1"] }
   };
-  var CHAPTERS = ["now", "b103", "fcfs", "officetel", "retail", "compare", "why", "visit"];
+  var CHAPTERS = ["now", "apt", "officetel", "retail", "compare", "why", "visit"];
   /* 사이트 헤더·히어로에 남아 있는 옛 구간 링크(#location 등)를 랜딩 챕터로 잇는다. 그 id 가 문서에 없을 때만 쓴다. */
-  var ALIAS = { overview: "now", "om-overview": "now", products: "now", plans: "fcfs", location: "why", brand: "why", history: "why", premium: "premium", consult: "visit", inquiry: "visit", contact: "visit", faq: "visit" };
+  var ALIAS = { overview: "now", "om-overview": "now", products: "now", plans: "apt", location: "why", brand: "why", history: "why", premium: "premium", consult: "visit", inquiry: "visit", contact: "visit", faq: "visit" };
   function resolve(href) {
     var m = String(href || "").match(/^(?:\/)?#([\w-]+)$/);
     if (!m) return null;
@@ -27,7 +27,7 @@
     if (document.getElementById(m[1]) || !ALIAS[m[1]]) return null;
     return document.getElementById("lv1-" + ALIAS[m[1]]);
   }
-  var DARK = { b103: 1, officetel: 1, retail: 1, why: 1 };
+  var DARK = { officetel: 1, retail: 1, why: 1 };
   var html = document.documentElement;
   var live = [];
 
@@ -42,15 +42,6 @@
     return k.getUTCFullYear() + "-" + pad(k.getUTCMonth() + 1) + "-" + pad(k.getUTCDate());
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function inRange(spec, d) {
-    var p = String(spec).split("~");
-    var from = (p[0] || "").trim(), to = (p.length > 1 ? p[1] : p[0] || "").trim();
-    return (!from || d >= from) && (!to || d <= to);
-  }
-  function days(a, b) {
-    var x = a.split("-"), y = b.split("-");
-    return Math.round((Date.UTC(+y[0], y[1] - 1, +y[2]) - Date.UTC(+x[0], x[1] - 1, +x[2])) / 864e5);
-  }
   function all(scope, sel) { return Array.prototype.slice.call(scope.querySelectorAll(sel)); }
 
   function lineGrid(on) {
@@ -75,7 +66,6 @@
     html.classList.add("lv1-js", "lv1-on");
     var d = today();
     root.setAttribute("data-lv1-today", d);
-    var APT = html.getAttribute("data-apt-all") === "1" ? "all" : d <= FCFS ? "fcfs" : "consult";
 
     /* 고정 요소를 body 로 옮긴다(사이트의 transform·overflow 영향을 받지 않게) */
     var portal = document.createElement("div");
@@ -89,25 +79,6 @@
     document.body.appendChild(portal);
     st.portal = portal;
     var scopes = [root, portal];
-
-    /* 날짜별 문구 · 강조 */
-    scopes.forEach(function (sc) {
-      all(sc, "[data-lv1-on]").forEach(function (e) { e.classList.toggle("lv1-off", !inRange(e.getAttribute("data-lv1-on"), d)); });
-      all(sc, "[data-lv1-hi]").forEach(function (e) { e.classList.toggle("lv1-hi", inRange(e.getAttribute("data-lv1-hi"), d)); });
-      // ARK-1222-WEBFIX 3절 스위치: <html data-apt-all="1"> 이면 선착순(fcfs) 요소를 내리고 그 뒤(post) 요소를 올린다.
-      all(sc, "[data-lv1-apt]").forEach(function (e) {
-        var off = (e.getAttribute("data-lv1-apt") === "fcfs") !== (APT === "fcfs") || (e.hasAttribute("data-lv1-on") && !inRange(e.getAttribute("data-lv1-on"), d));
-        e.classList.toggle("lv1-off", off);
-      });
-    });
-    var dd = days(d, FCFS);
-    scopes.forEach(function (sc) {
-      all(sc, ".lv1-dday").forEach(function (e) {
-        if (dd > 0) { e.textContent = "D-" + dd; e.classList.remove("lv1-off"); }
-        else if (dd === 0) { e.textContent = "D-DAY"; e.classList.remove("lv1-off"); }
-        else e.classList.add("lv1-off");
-      });
-    });
 
     /* 타입 탭 */
     var tabs = all(root, ".lv1-tab");

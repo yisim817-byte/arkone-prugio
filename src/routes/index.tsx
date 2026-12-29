@@ -10,23 +10,18 @@ import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
 import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
-import { v112HomeDesc, v112HomeFaq, v112HomeRoleHtml, v112HomeTitle } from "@/lib/v112-home";
-import { APT_PHRASE, AS_OF_ISO, aptMode } from "@/lib/sales-state";
+import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
+import { AS_OF_ISO, VISIT_RULE } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
   component: Home,
-  head: () => { const apt = aptMode(); return {
+  head: () => ({
     meta: [
-      { title: isLandingV1Host() ? v112HomeTitle(apt) : tx("청라 아크원 푸르지오 | 분양 일정·비교·청약 안내", META.home.title) },
+      { title: tx(V112_HOME_TITLE, META.home.title) },
       {
         name: "description",
-        content: isLandingV1Host()
-          ? v112HomeDesc(apt)
-          : tx(
-              "청라 아크원 푸르지오 분양 일정·청약 안내. 공고 2026.10.22 게시. 아파트 103㎡B, 오피스텔, 상업시설은 지금 계약할 수 있습니다. 계약 가능한 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다.",
-              META.home.desc,
-            ),
+        content: tx(V112_HOME_DESC, META.home.desc),
       },
     ],
     links: isLandingV1Host() ? [...canonicalLinks("/"), { rel: "stylesheet", href: LANDING_V1_CSS }] : canonicalLinks("/"),
@@ -35,9 +30,9 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: homeJsonLd(isEnHost() ? EN_ORIGIN : isKrHost() ? KR_ORIGIN : LEGACY_ORIGIN, isEnHost()),
       },
-      ...(isLandingV1Host() ? faqJsonLd(v112HomeFaq(apt), "/") : []),
+      ...(isLandingV1Host() ? faqJsonLd(V112_HOME_FAQ, "/") : []),
     ],
-  }; },
+  }),
 });
 
 function homeJsonLd(origin: string, en: boolean) {
@@ -60,8 +55,8 @@ function homeJsonLd(origin: string, en: boolean) {
         "@type": "WebPage",
         "@id": `${origin}/#webpage`,
         url: `${origin}/`,
-        name: isLandingV1Host() && !en ? v112HomeTitle(aptMode()) : name,
-        ...(isLandingV1Host() && !en ? { description: v112HomeDesc(aptMode()) } : {}),
+        name: isLandingV1Host() && !en ? V112_HOME_TITLE : name,
+        ...(isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
         dateModified: isLandingV1Host() ? AS_OF_ISO : "2026-11-25",
@@ -71,10 +66,10 @@ function homeJsonLd(origin: string, en: boolean) {
 }
 
 
-// ARK-1222-WEBFIX B9·B10: 판매 현황 · 질문 5개(날짜·스위치에 따라 갈림). 한 번만 만든다(React 19 innerHTML 재작성 방지).
+// 분양 현황 · 질문 3개. 객체를 한 번만 만든다(React 19 innerHTML 재작성 방지).
+const V112_ROLE = { __html: V112_HOME_HTML };
 function V112Role() {
-  const [html] = useState(() => ({ __html: v112HomeRoleHtml(aptMode()) }));
-  return <div data-v112-role="" suppressHydrationWarning dangerouslySetInnerHTML={html} />;
+  return <div data-v112-role="" suppressHydrationWarning dangerouslySetInnerHTML={V112_ROLE} />;
 }
 
 const SECTIONS = ["hero", "overview", "location", "history", "premium", "brand", "contact"] as const;
@@ -167,7 +162,7 @@ function Home() {
               <span className="hero__title_ko">{tx("청라 아크원 푸르지오", "Cheongna Ark-One Prugio")}</span>
             </h1>
             <span className="hero__open">
-              {isOtMainHost() ? <><span className="hero__open_phrase"><strong>오피스텔 · 상가 지금 계약 가능</strong></span> · <span className="hero__open_phrase">{APT_PHRASE[aptMode()]}</span></> : <><span className="hero__open_phrase">{tx("입주자모집공고 게시", "Recruitment notice posted")} <strong>2026.10.22</strong>{tx("(목)", " Thu")}</span> · <span className="hero__open_phrase">{tx("모델하우스 방문", "Model house visits")} <strong>{tx("사전 예약제", "by reservation only")}</strong></span></>}
+              <span className="hero__open_phrase"><strong>{tx("아파트 · 오피스텔 · 상업시설 선착순 분양 중", "First-come sale")}</strong></span>{" "}<br /><span className="hero__open_phrase">{tx(VISIT_RULE, "Model house visits by reservation only")}</span>
             </span>
           </div>
           <div className="hero__ui">
@@ -196,7 +191,7 @@ function Home() {
           </div>
         </section>
 
-        {/* 작업지시서 33: 한글 도메인은 랜딩 v1, 그 밖(arkone-prugio.site)은 기존 메인 그대로 */}
+        {/* ARK-1226-FCFSALL: arkone-prugio.site 도 한글 도메인과 같은 랜딩 v1. 목록은 src/lib/seo-host.ts */}
         {isLandingV1Host() ? (<><LandingV1 /><V112Role /></>) : (<>
         {isOtMainHost() ? <OtFeature /> : null}
 
@@ -433,9 +428,9 @@ function Home() {
           <Img className="bg" src="/resources/img/pages/main/contact_bg.v4.webp" alt="" aria-hidden="true" />
           <h2>CONTACT US</h2>
           <div className="contact-schedule">
-            <p><b>지금 계약 가능</b></p>
-            <p>아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포</p>
-            <p>계약 가능한 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
+            <p><b>선착순 분양 중</b></p>
+            <p>아파트 잔여 세대 전 타입 · 오피스텔 · 상업시설</p>
+            <p>분양받을 수 있는 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
             <p>입주자모집공고 게시 2026.10.22(목)</p>
             <p>모델하우스 별도 공지 시까지 운영</p>
             <p>세부 일정 문의: 대표번호 1833-3872</p>
@@ -445,7 +440,7 @@ function Home() {
             <article className="contact-home-card">
               <h3>모델하우스</h3>
               <Img src="/resources/img/pages/main/contact_map_01.v4.png" alt="청라 아크원 푸르지오 모델하우스 약도" />
-              <p>방문 전 대표번호로 예약해 주세요</p>
+              <p>{VISIT_RULE}</p>
             </article>
           </div>
         </section>

@@ -76,9 +76,8 @@ export function isEnHost(): boolean {
 // 2026-11-10 PM 지시: 오피스텔·상가 메인(v2). 23:00 www.arkone-prugio.site 먼저, 23:07 한글 도메인(아크원푸르지오.site)에도 적용.
 const OT_MAIN_HOSTS = new Set<string>(["www.arkone-prugio.site", "www.xn--2w2b19sita0u67iz2mi7g.site", "www.아크원푸르지오.site"]);
 
-// 작업지시서 33(2026-11-29): 메인 랜딩 v1 은 한글 도메인(아크원푸르지오.site)과 미리보기(*.vercel.app)·로컬에서만 켠다.
-// www.arkone-prugio.site 는 지금 메인을 그대로 둔다(같은 배포라 이 스위치로만 나눈다).
-const LANDING_V1_HOSTS = new Set<string>(["www.xn--2w2b19sita0u67iz2mi7g.site", "www.아크원푸르지오.site", "xn--2w2b19sita0u67iz2mi7g.site", "아크원푸르지오.site"]);
+// 메인 랜딩 v1 을 켜는 주소. ARK-1226-FCFSALL(PM 2026-12-26): www.arkone-prugio.site 도 같은 내용으로 나오게 넣었다.
+const LANDING_V1_HOSTS = new Set<string>(["www.xn--2w2b19sita0u67iz2mi7g.site", "www.아크원푸르지오.site", "xn--2w2b19sita0u67iz2mi7g.site", "아크원푸르지오.site", "www.arkone-prugio.site", "arkone-prugio.site"]);
 
 export function isLandingV1HostName(raw: string | null | undefined): boolean {
   const host = normalizeHost(raw);

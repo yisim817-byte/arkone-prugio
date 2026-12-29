@@ -6,13 +6,13 @@ import { META } from "@/lib/i18n/en";
 import { GuideAnswer, GuideDetail, type GuideFaq } from "@/components/seo-guide";
 import { SRC_APPLYHOME } from "@/lib/arkone-facts";
 import { imgDims } from "@/components/img";
-import { nowSentence } from "@/lib/sales-state";
+import { NOW_SENTENCE } from "@/lib/sales-state";
 import { NoticeSpecial } from "@/components/notice-sections";
 
 const FAQ_KO: GuideFaq[] = [
   { q: "특별공급에도 분양가 상한제가 적용되나요?", a: "이 아파트는 분양가 상한제 적용 단지입니다. 유형별 자격과 배정은 입주자모집공고 23면부터 36면에서 확인합니다." },
   { q: "공급금액은 공고 어디에서 보나요?", a: "아파트 공급금액표는 입주자모집공고문 6면부터 20면에 있습니다. 이 페이지에 없는 호실 금액은 그 표에서 확인합니다." },
-  { q: "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있나요?", a: "아파트 103㎡B, 오피스텔, 상업시설은 지금 계약할 수 있습니다. 계약 가능한 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다." },
+  { q: "청라 아크원 푸르지오 103㎡B는 지금 분양받을 수 있나요?", a: "아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다." },
   { q: "특별공급 경쟁률은 이 페이지에 있나요?", a: "경쟁률은 적지 않습니다. 입주자모집공고문과 청약홈에서 확인하세요." },
 ];
 
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/pages/docspecial")({
   head: () => ({
     meta: [
       { title: tx("청라 아크원 푸르지오 특별공급 안내 | 청약 자격", META.docspecial.title) },
-      { name: "description", content: tx("청라 아크원 푸르지오 특별공급 안내. 아파트 103㎡B, 오피스텔, 상업시설은 지금 계약할 수 있습니다. 계약 가능한 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 자격·물량은 2026.10.22 게시 입주자모집공고와 청약홈에서 확인하세요.", META.docspecial.desc) },
+      { name: "description", content: tx("청라 아크원 푸르지오 특별공급 안내. 아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 자격·물량은 2026.10.22 게시 입주자모집공고와 청약홈에서 확인하세요.", META.docspecial.desc) },
     ],
     links: canonicalLinks("/pages/docspecial"),
     scripts: isEnHost() ? [] : faqJsonLd(FAQ_KO, "/pages/docspecial"),
@@ -37,7 +37,7 @@ function DocSpecialPage() {
           <GuideAnswer title={tx("청라 아크원 푸르지오 특별공급 안내 요약", META.docspecial.h1)}>
             {isEnHost() ? null : (
               <section className="seo-guide" aria-label="현재 청약 상태">
-                <p>{nowSentence()}</p>
+                <p>{NOW_SENTENCE}</p>
                 <p>
                   <Link to="/103b">103㎡B</Link>
                   {" · "}

@@ -31,7 +31,7 @@ function SoonCard({ kind, portrait, headingId }: { kind: Kind; portrait?: boolea
             {ot ? null : (
               <>
                 <p className="popup_soon__english" lang="en">CHEONGNA ARK-ONE PRUGIO <br className="m-only" />COMMERCIAL FACILITIES</p>
-                <p className="popup_soon__coming">지금<br />계약 가능</p>
+                <p className="popup_soon__coming">선착순<br />분양 중</p>
               </>
             )}
           </div>
@@ -90,7 +90,7 @@ function VisitCard() {
         <p className="otp-b103__label">방문 혜택</p>
         <p className="otp-starbucks__line">관심고객등록·방문예약 후 모델하우스 방문 시</p>
         <p className="otp-starbucks__coupon">스타벅스 커피 쿠폰 증정</p>
-        <p className="otp-starbucks__body">모델하우스 방문은 사전 예약제입니다. 방문고객등록 후 방문해 주세요.</p>
+        <p className="otp-starbucks__body">모델하우스 방문은 방문예약 필수입니다. 방문고객등록 후 방문해 주세요.</p>
         <a className="otp-b103__cta" href="/visit">방문고객등록 하기</a>
         <p className="otp-b103__note">
           ※ 쿠폰 지급 기준·기간은 분양문의 1833-3872로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.
