@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestHeader, getRequestUrl } from "@tanstack/react-start/server";
 
 /**
  * Host-based indexing policy (hardcoded allowlist).
@@ -87,6 +87,21 @@ export function isLandingV1HostName(raw: string | null | undefined): boolean {
 export function isLandingV1Host(): boolean {
   try {
     return isLandingV1HostName(readHost());
+  } catch {
+    return false;
+  }
+}
+
+// ARK-1229: 새 영상 히어로는 한글 도메인만. www.arkone-prugio.site 는 기존 첫 화면을 그대로 둔다.
+// 미리보기(*.vercel.app)는 새 히어로로 보이고, ?site=arkone 을 붙이면 arkone-prugio.site 화면으로 보인다.
+const readSearch = createIsomorphicFn()
+  .server(() => getRequestUrl().search)
+  .client(() => (typeof window === "undefined" ? "" : window.location.search));
+
+export function isHeroKrHost(): boolean {
+  try {
+    const host = normalizeHost(readHost());
+    return KR_HOSTS.has(host) || (host.endsWith(".vercel.app") && new URLSearchParams(readSearch()).get("site") !== "arkone");
   } catch {
     return false;
   }

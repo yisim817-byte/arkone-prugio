@@ -8,8 +8,9 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isHeroKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
+import { HeroKr, HERO_KR_CSS } from "@/components/hero-kr";
 import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
 import { AS_OF_ISO, VISIT_RULE } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
@@ -24,7 +25,11 @@ export const Route = createFileRoute("/")({
         content: tx(V112_HOME_DESC, META.home.desc),
       },
     ],
-    links: isLandingV1Host() ? [...canonicalLinks("/"), { rel: "stylesheet", href: LANDING_V1_CSS }] : canonicalLinks("/"),
+    links: [
+      ...canonicalLinks("/"),
+      ...(isLandingV1Host() ? [{ rel: "stylesheet", href: LANDING_V1_CSS }] : []),
+      ...(isHeroKrHost() ? [{ rel: "stylesheet", href: HERO_KR_CSS }] : []),
+    ],
     scripts: [
       {
         type: "application/ld+json",
@@ -75,7 +80,8 @@ function V112Role() {
 const SECTIONS = ["hero", "overview", "location", "history", "premium", "brand", "contact"] as const;
 
 function Home() {
-  const [intro, setIntro] = useState(true);
+  const heroKr = isHeroKrHost();
+  const [intro, setIntro] = useState(!heroKr);
   const [video, setVideo] = useState(false);
   const [active, setActive] = useState("hero");
   const [heroSrc, setHeroSrc] = useState<string | null>(null);
@@ -86,10 +92,10 @@ function Home() {
   }, []);
 
   useEffect(() => {
-    if (intro) return;
+    if (intro || heroKr) return;
     const mobile = window.matchMedia("(max-width: 1024px)").matches;
     setHeroSrc(mobile ? "/resources/img/pages/main/hero_video_m.mp4?v=20261129b" : "/resources/img/pages/main/hero_video.mp4?v=20261129b");
-  }, [intro]);
+  }, [intro, heroKr]);
 
   useEffect(() => {
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -139,6 +145,7 @@ function Home() {
       </nav>
 
       <main>
+        {heroKr ? <HeroKr onVideo={() => setVideo(true)} /> : (
         <section id="hero" className="hero">
           <div className="hero__media">
             <picture>
@@ -190,6 +197,7 @@ function Home() {
             </Link>
           </div>
         </section>
+        )}
 
         {/* ARK-1226-FCFSALL: arkone-prugio.site 도 한글 도메인과 같은 랜딩 v1. 목록은 src/lib/seo-host.ts */}
         {isLandingV1Host() ? (<><LandingV1 /><V112Role /></>) : (<>
