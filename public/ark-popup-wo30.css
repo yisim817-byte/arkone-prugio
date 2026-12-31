@@ -50,3 +50,5 @@ html.akp-open{overflow:hidden}
 @container (min-width:200px) and (max-width:249.98px){.g-cc1{display:none}.g-cc2{display:inline;font-size:20px}}
 /* 팝업이 열린 동안 상단 띠(#plan-open-bar)를 뒤로 보낸다. 낮은 화면에서 띠가 닫기 단추를 덮는다. */
 html.akp-open #plan-open-bar{z-index:2147482999}
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+.g-go{background:#7A5A22;color:#fff}.akp-x span::before{content:"\2715";left:0;top:0;width:26px;height:26px;background:none;color:#fff;font:700 15px/26px Pretendard,sans-serif;text-align:center;transform:none}.akp-x span::after{content:none}

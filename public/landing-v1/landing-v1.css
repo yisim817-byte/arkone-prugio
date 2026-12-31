@@ -364,3 +364,16 @@ html:has(#lv1) .quick-mo,html:has(#lv1) nav.mbar,html:has(#lv1) .mobile-cta,html
 /* ARK-1222-WEBFIX D2: 판매 현황 카드 글자 11px 아래로 내려가지 않게 */
 .lv1.lv1.lv1.lv1 .lv1-card .lv1-tr b{font-size:max(11px,3.6cqw)}
 .lv1.lv1.lv1.lv1 .lv1-card .lv1-tr span,.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip{font-size:max(11px,3.9cqw)}
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+.lv1.lv1.lv1.lv1 .lv1-eyebrow{color:#8A6524}
+.lv1.lv1.lv1.lv1 :is(.lv1-dark,.lv1-b103) .lv1-eyebrow{color:var(--gold2)}
+.lv1.lv1.lv1.lv1 .lv1-note{color:#666}
+.lv1.lv1.lv1.lv1 .lv1-dark .lv1-note{color:rgba(255,255,255,.8)}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-pic .lv1-cap{color:rgba(255,255,255,.8)}
+.lv1.lv1.lv1.lv1 .lv1-btn-gold,.lv1.lv1.lv1.lv1 .lv1-btn-gold:hover{background:#8A6524;color:#fff}
+.lv1.lv1.lv1.lv1 .lv1-cA .lv1-cta{--cb:#8A6524;background:#8A6524;color:#fff}
+.lv1.lv1.lv1.lv1 .lv1-cA .lv1-chip{background:#8A6524;color:#fff}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{background:#8A6524;color:#fff}
+@media(max-width:759px){.lv1.lv1.lv1.lv1 .lv1-pt b{white-space:normal;word-break:keep-all}}
+.lv1.lv1.lv1.lv1 .lv1-fc-band .lv1-eyebrow{color:#fff;text-shadow:0 1px 6px rgba(20,12,32,.9)}
+.lv1.lv1.lv1.lv1 .lv1-vsteps b{color:#8A6524}

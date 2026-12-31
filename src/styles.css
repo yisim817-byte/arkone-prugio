@@ -74,7 +74,7 @@
   --line-neutral: var(--neutral-200);
   --background-normal: var(--white);
   --background-neutral: var(--neutral-100);
-  --background-allmenu: #c4beb6;
+  --background-allmenu: #efeae3;
   --font-base: "SUIT", "Pretendard", sans-serif;
   --font-serif: "nanummyeongjo", serif;
   --font-en: "Aboreto", serif;
@@ -1532,7 +1532,7 @@ body.prereg-lock { overflow: hidden; }
 .allmenu__btn_commercial { margin: 28px auto 0; }
 .allmenu__top_wrap { display: none; }
 .header.is-menu-open { z-index: 1400; }
-.header.is-menu-open .header__container { background: #c4beb6; color: #173a36; }
+.header.is-menu-open .header__container { background: #efeae3; color: #173a36; }
 .allmenu__depth1_item .allmenu__kr { display: inline; }
 .allmenu__depth1_item .allmenu__en { display: none; }
 @media (max-width: 1024px) {
@@ -1826,3 +1826,26 @@ body.prereg-lock { overflow: hidden; }
 .page_container .otd,
 .page_container .cmd { max-width: none; padding-inline: 0; }
 .page_container .cmd .cmd-tabs { margin-inline: 0; padding-inline: 0; }
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+.sub_visual__image::after { content: ""; position: absolute; inset: 0; background: rgba(0, 45, 41, 0.72); }
+.sub_visual__title, .sub_visual__text { color: #fff; }
+.overview_image__text, .brand_image__txt_wrap { color: #fff; }
+.brand_history__badge, .brand_history__badge-primary { background: #004B45; color: #fff; }
+.news_list_type .news_content p, .news_b .date { color: var(--label-neutral); }
+@media (max-width: 1024px) { .header__logo_wrap { margin-right: auto; } }
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+:root { color-scheme: only light; }
+.overview_image__text { background: rgba(0, 45, 41, 0.78); }
+.brand_image__txt_wrap { padding: 16px 18px; background: rgba(0, 45, 41, 0.78); }
+@media (max-width: 1024px) { .overview_image__text { left: 20px; right: 20px; padding: 18px 20px; } .brand_image__txt_wrap { margin: 24px 0 0 20px; } }
+.overview_image__caption { z-index: 1; }
+/* 메뉴 줄: 흰 바탕과 뒤집힌 검은 바탕 양쪽에서 보이는 중간 밝기 */
+.header:not(.is-inverted):not(.is-menu-open) .header__btn_menu::before, .header:not(.is-inverted):not(.is-menu-open) .header__btn_menu::after { background: #2b857b; height: 2px; }
+.header.is-inverted:not(.is-menu-open) .header__btn_menu::before, .header.is-inverted:not(.is-menu-open) .header__btn_menu::after { background: #b3c9c5; height: 2px; }
+.footer__logo, .footer__construction-logo { filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+.seo-guide__table td:last-child { color: #6a6056; }
+.notice-block .seo-guide__table td:last-child { color: inherit; }
+.header.is-menu-open .header__btn_menu::before, .header.is-menu-open .header__btn_menu::after { background: #2b857b; height: 2px; }
+/* 위쪽 안내 띠(최대 세 줄)만큼 머리글이 내려오므로 첫 메뉴가 가리지 않게 띄운다 */
+@media (max-width: 1024px) { .allmenu__menu { padding-top: calc(var(--header-height) + 128px); } }
+.premium_image figcaption { padding: 1px 6px; background: rgba(0, 0, 0, 0.6); }

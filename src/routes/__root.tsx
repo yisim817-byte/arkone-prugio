@@ -26,6 +26,7 @@ export const Route = createRootRoute({
           ? "Notice posted 22 Oct 2026. Model house opens 30 Oct. Contract 22-24 Nov. Apt 868 units."
           : "청라 아크원 푸르지오 분양 정보 안내",
       },
+      { name: "color-scheme", content: "only light" },
       { name: "theme-color", content: "#004B45" },
       {
         name: "robots",
@@ -87,10 +88,10 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js?v=20261227" defer />
+        <script src="/ark-popup-wo30.js?v=20261231" defer />
         <script src="/plan-open-bar.js?v=20261227" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
         {/* 2026-12-22 AI 상담 「무엇이든 물어보세요」 — public/assets/chatbot.js, API는 server/middleware/05-ai-chat.ts */}
-        <script src="/assets/chatbot.js?v=20261229" defer />
+        <script src="/assets/chatbot.js?v=20261231" defer />
       </body>
     </html>
   ),

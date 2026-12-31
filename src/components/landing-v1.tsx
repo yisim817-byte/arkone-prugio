@@ -10,7 +10,7 @@ import { useEffect, useRef } from "react";
 import { AS_OF } from "@/lib/sales-state";
 import fragment from "@/landing-v1/landing-v1.hq.html?raw";
 
-export const LANDING_V1_VERSION = "20261227";
+export const LANDING_V1_VERSION = "20261231";
 export const LANDING_V1_CSS = `/landing-v1/landing-v1.css?v=${LANDING_V1_VERSION}`;
 const LANDING_V1_JS = `/landing-v1/landing-v1.js?v=${LANDING_V1_VERSION}`;
 
