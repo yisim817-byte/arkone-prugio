@@ -3,9 +3,10 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { SITE_NAME } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, isEnHost, isIndexablePath, isKrHost } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, isArkoneHost, isEnHost, isIndexablePath, isKrHost } from "@/lib/seo-host";
 import { META_PIXEL_BOOTSTRAP } from "@/lib/meta-pixel";
 import { MetaPixelTracker } from "@/components/meta-pixel-tracker";
+import { ArkoneEntry, SharedOverlays } from "@/components/arkone-root";
 
 export const Route = createRootRoute({
   head: ({ matches }) => {
@@ -84,12 +85,13 @@ export const Route = createRootRoute({
       <body>
         <PreviewHostBridge />
         <MetaPixelTracker />
+        {isArkoneHost() ? <ArkoneEntry /> : null}
         <AuthProvider>
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js?v=20261231b" defer />
-        <script src="/plan-open-bar.js?v=20261231" data-mode="hq" data-phone="1833-3872" data-ot="/pages/officetel" defer />
+        {/* 첫 화면 팝업 · 상단 띠. www.arkone-prugio.site 첫 화면에서만 뺀다(ARK-1231). */}
+        <SharedOverlays />
         {/* 2026-12-22 AI 상담 「무엇이든 물어보세요」 — public/assets/chatbot.js, API는 server/middleware/05-ai-chat.ts */}
         <script src="/assets/chatbot.js?v=20261231b" defer />
       </body>

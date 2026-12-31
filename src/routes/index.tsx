@@ -8,17 +8,18 @@ import { NoticeSummary } from "@/components/notice-summary";
 import { PlansBanner } from "@/components/plans-banner";
 import { YoutubeModal } from "@/components/youtube-modal";
 import { SITE_NAME, SITE_TEL_HREF, YOUTUBE_ID } from "@/lib/site-data";
-import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isHeroKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
+import { EN_ORIGIN, KR_ORIGIN, LEGACY_ORIGIN, canonicalLinks, isEnHost, isKrHost, faqJsonLd, isArkoneHost, isHeroKrHost, isLandingV1Host, isOtMainHost, tx } from "@/lib/seo-host";
 import { LandingV1, LANDING_V1_CSS } from "@/components/landing-v1";
 import { HeroKr, HERO_KR_CSS } from "@/components/hero-kr";
+import { ARKONE_DESC, ARKONE_HOME_CSS, ARKONE_TITLE, ArkoneHome } from "@/components/arkone-home";
 import { AroundKr } from "@/components/around-kr";
 import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
 import { AS_OF_ISO, VISIT_RULE } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
-  component: Home,
-  head: () => ({
+  component: () => (isArkoneHost() ? <ArkoneHome /> : <Home />),
+  head: () => isArkoneHost() ? arkoneHead() : ({
     meta: [
       { title: tx(V112_HOME_TITLE, META.home.title) },
       {
@@ -41,7 +42,23 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-function homeJsonLd(origin: string, en: boolean) {
+/** www.arkone-prugio.site 전용 첫 화면의 head */
+function arkoneHead() {
+  return {
+    meta: [
+      { title: ARKONE_TITLE },
+      { name: "description", content: ARKONE_DESC },
+      { property: "og:title", content: ARKONE_TITLE },
+      { property: "og:description", content: ARKONE_DESC },
+      { property: "og:url", content: `${LEGACY_ORIGIN}/` },
+      { property: "og:image", content: `${LEGACY_ORIGIN}/landing-v1/img/persp_wide.jpg` },
+    ],
+    links: [...canonicalLinks("/"), { rel: "stylesheet", href: ARKONE_HOME_CSS }],
+    scripts: [{ type: "application/ld+json", children: homeJsonLd(LEGACY_ORIGIN, false, [ARKONE_TITLE, ARKONE_DESC]) }],
+  };
+}
+
+function homeJsonLd(origin: string, en: boolean, own?: [string, string]) {
   const name = en ? "Cheongna Ark-One Prugio" : SITE_NAME;
   const lang = en ? "en-US" : "ko-KR";
   const alt = en ? "arkone-prugio.site" : origin === KR_ORIGIN ? "아크원푸르지오.site" : "";
@@ -61,8 +78,8 @@ function homeJsonLd(origin: string, en: boolean) {
         "@type": "WebPage",
         "@id": `${origin}/#webpage`,
         url: `${origin}/`,
-        name: isLandingV1Host() && !en ? V112_HOME_TITLE : name,
-        ...(isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
+        name: own ? own[0] : isLandingV1Host() && !en ? V112_HOME_TITLE : name,
+        ...(own ? { description: own[1] } : isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
         dateModified: isLandingV1Host() ? AS_OF_ISO : "2026-11-25",

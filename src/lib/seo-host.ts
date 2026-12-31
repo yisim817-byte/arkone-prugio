@@ -98,10 +98,23 @@ const readSearch = createIsomorphicFn()
   .server(() => getRequestUrl().search)
   .client(() => (typeof window === "undefined" ? "" : window.location.search));
 
+// ARK-1231: www.arkone-prugio.site 전용 첫 화면. 미리보기는 ?site=arkone 이거나 주소에 arkone-home(브랜치 이름)이 들어 있을 때 켠다.
+export function isArkoneHost(): boolean {
+  try {
+    const host = normalizeHost(readHost());
+    if (host === "www.arkone-prugio.site" || host === "arkone-prugio.site") return true;
+    if (!host.endsWith(".vercel.app") && host !== "localhost" && host !== "127.0.0.1") return false;
+    const site = new URLSearchParams(readSearch()).get("site");
+    return site === "arkone" || (site !== "kr" && host.includes("arkone-home"));
+  } catch {
+    return false;
+  }
+}
+
 export function isHeroKrHost(): boolean {
   try {
     const host = normalizeHost(readHost());
-    return KR_HOSTS.has(host) || (host.endsWith(".vercel.app") && new URLSearchParams(readSearch()).get("site") !== "arkone");
+    return KR_HOSTS.has(host) || (host.endsWith(".vercel.app") && !isArkoneHost());
   } catch {
     return false;
   }
