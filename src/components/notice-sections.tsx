@@ -6,7 +6,7 @@ const facts = { balcony, deposit, prices, specialSupply, supply, types }; // 쓰
 // 작업지시서 10 (2026-10-22): 입주자모집공고(주택관리번호 2026000496) 확정 내용. 금액은 쓰지 않는다.
 // 표 숫자는 notice-facts.v1.json 에서만 그린다.
 
-function Block({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+export function Block({ label, title, children }: { label: string; title: string; children: ReactNode }) {
   return (
     <section className="seo-guide notice-block" aria-label={label}>
       <h2 className="seo-guide__subtitle">{title}</h2>
@@ -15,7 +15,7 @@ function Block({ label, title, children }: { label: string; title: string; child
   );
 }
 
-function Table({ columns, rows }: { columns: string[]; rows: (string | number)[][] }) {
+export function Table({ columns, rows }: { columns: string[]; rows: (string | number)[][] }) {
   return (
     <div className="seo-guide__table_wrap">
       <table className="seo-guide__table">
@@ -24,7 +24,7 @@ function Table({ columns, rows }: { columns: string[]; rows: (string | number)[]
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={String(r[0])}>
+            <tr key={`${r[0]}${r[1]}`}>
               <th scope="row">{r[0]}</th>
               {r.slice(1).map((v, i) => <td key={i} data-label={columns[i + 1]}>{v}</td>)}
             </tr>

@@ -1849,3 +1849,13 @@ body.prereg-lock { overflow: hidden; }
 /* 위쪽 안내 띠(최대 세 줄)만큼 머리글이 내려오므로 첫 메뉴가 가리지 않게 띄운다 */
 @media (max-width: 1024px) { .allmenu__menu { padding-top: calc(var(--header-height) + 128px); } }
 .premium_image figcaption { padding: 1px 6px; background: rgba(0, 0, 0, 0.6); }
+
+/* ARK-1231-SEO: 오피스텔·상업시설 서버 렌더 본문 */
+.product-guide { max-width: 1100px; margin: 24px auto 0; padding: 0 16px; }
+.product-guide__lead { margin: 0 0 14px; font-size: 16px; line-height: 1.7; word-break: keep-all; }
+.product-guide__note { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: var(--color-muted); word-break: keep-all; }
+.product-guide__links { margin: 18px 0 0; padding: 0; list-style: none; }
+.product-guide__links a { display: inline-block; padding: 8px 0; color: var(--color-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.product-guide__fold { border-bottom: 1px solid #ddd; }
+.product-guide__fold summary { padding: 14px 0; font-weight: 700; color: var(--color-primary-strong); cursor: pointer; }
+.product-guide .seo-guide__faq p, .product-guide .seo-guide__faq h3 { word-break: keep-all; }

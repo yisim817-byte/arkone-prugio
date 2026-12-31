@@ -26,9 +26,10 @@ export const INDEXABLE_PATHS = [
   "/pages/docnormal",
   "/board/news_list",
   "/pages/video",
-  "/event",
   "/103b",
   "/pages/officetel",
+  "/pages/commercial",
+  "/pages/plans",
 ] as const;
 
 const INDEXABLE = new Set<string>(INDEXABLE_PATHS);
@@ -166,4 +167,22 @@ export function faqJsonLd(faq: { q: string; a: string }[], path: string) {
       }),
     },
   ];
+}
+
+/** 상단 배너(SubVisual)가 없는 페이지용 2단 BreadcrumbList JSON-LD. */
+export function breadcrumbJsonLd(name: string, path: string) {
+  const origin = isKrHost() ? KR_ORIGIN : LEGACY_ORIGIN;
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${origin}${path}#breadcrumb`,
+      isPartOf: { "@id": `${origin}${path}#webpage` },
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: `${origin}/` },
+        { "@type": "ListItem", position: 2, name, item: `${origin}${path}` },
+      ],
+    }),
+  };
 }

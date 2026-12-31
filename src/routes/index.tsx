@@ -14,7 +14,7 @@ import { HeroKr, HERO_KR_CSS } from "@/components/hero-kr";
 import { ARKONE_DESC, ARKONE_HOME_CSS, ARKONE_TITLE, ArkoneHome } from "@/components/arkone-home";
 import { AroundKr } from "@/components/around-kr";
 import { V112_HOME_DESC, V112_HOME_FAQ, V112_HOME_HTML, V112_HOME_TITLE } from "@/lib/v112-home";
-import { AS_OF_ISO, VISIT_RULE } from "@/lib/sales-state";
+import { VISIT_RULE } from "@/lib/sales-state";
 import { META } from "@/lib/i18n/en";
 
 export const Route = createFileRoute("/")({
@@ -82,7 +82,7 @@ function homeJsonLd(origin: string, en: boolean, own?: [string, string]) {
         ...(own ? { description: own[1] } : isLandingV1Host() && !en ? { description: V112_HOME_DESC } : {}),
         inLanguage: lang,
         isPartOf: { "@id": `${origin}/#website` },
-        dateModified: isLandingV1Host() ? AS_OF_ISO : "2026-11-25",
+        dateModified: isLandingV1Host() ? "2026-12-31" : "2026-11-25",
       },
     ],
   });

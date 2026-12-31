@@ -18,27 +18,29 @@ const EN_HOSTS = new Set<string>([]);
 
 /** path -> lastmod (git commit date of the page's last content change). */
 const KR_SITEMAP: ReadonlyArray<readonly [string, string]> = [
-  ["/", "2026-11-29"],
-  ["/pages/overview", "2026-11-29"],
-  ["/compare", "2026-11-30"],
-  ["/pages/schedule", "2026-11-30"],
-  ["/pages/officetel", "2026-12-03"],
-  ["/103b", "2026-11-30"],
-  ["/pages/location", "2026-11-13"],
-  ["/pages/contact", "2026-11-30"],
-  ["/pages/changeinfo", "2026-11-30"],
-  ["/pages/docspecial", "2026-11-30"],
-  ["/pages/docnormal", "2026-11-30"],
-  ["/pages/premium", "2026-11-29"],
-  ["/pages/brand", "2026-11-13"],
-  ["/board/news_list", "2026-11-29"],
+  ["/", "2026-12-31"],
+  ["/pages/overview", "2027-01-01"],
+  ["/pages/plans", "2027-01-01"],
+  ["/pages/officetel", "2027-01-01"],
+  ["/pages/commercial", "2027-01-01"],
+  ["/compare", "2026-12-27"],
+  ["/pages/schedule", "2026-12-31"],
+  ["/103b", "2026-12-27"],
+  ["/pages/location", "2027-01-01"],
+  ["/pages/contact", "2026-12-31"],
+  ["/pages/changeinfo", "2026-12-29"],
+  ["/pages/docspecial", "2026-12-29"],
+  ["/pages/docnormal", "2026-12-29"],
+  ["/pages/premium", "2026-12-27"],
+  ["/pages/brand", "2026-12-25"],
+  ["/board/news_list", "2026-12-25"],
   ["/pages/video", "2026-11-29"],
-  ["/event", "2026-11-25"],
 ];
-const KR_PATHS = new Set(KR_SITEMAP.map(([p]) => p));
+// /event 는 본문이 짧은 방문 안내라 검색 목록에서 뺐다. head 보강만 그대로 받는다.
+const KR_PATHS = new Set([...KR_SITEMAP.map(([p]) => p), "/event"]);
 
 const LEGACY_ROBOTS =
-  "User-agent: *\r\nAllow: /\r\n\r\nSitemap: https://www.arkone-prugio.site/sitemap.xml\r\n";
+  "User-agent: *\r\nAllow: /\r\n";
 const LEGACY_SITEMAP =
   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\r\n</urlset>\r\n";
 
@@ -48,6 +50,10 @@ const KR_ROBOTS = [
   "Disallow: /api/",
   "Disallow: /auth/",
   "",
+  "User-agent: GPTBot",
+  "User-agent: ClaudeBot",
+  "User-agent: Google-Extended",
+  "User-agent: Applebot-Extended",
   "User-agent: OAI-SearchBot",
   "User-agent: ChatGPT-User",
   "User-agent: Claude-SearchBot",
@@ -87,6 +93,8 @@ const KR_PAGE_NAMES: Record<string, string> = {
   "/pages/compare": "아파트·오피스텔 비교",
   "/pages/schedule": "분양 일정",
   "/pages/officetel": "오피스텔",
+  "/pages/commercial": "상업시설",
+  "/pages/plans": "아파트 분양가·평면도",
   "/pages/location": "입지",
   "/pages/contact": "모델하우스 위치",
   "/pages/changeinfo": "변경된 청약제도",
@@ -123,6 +131,7 @@ const FAQ_PATHS = new Set([
   "/pages/compare",
   "/pages/schedule",
   "/pages/officetel",
+  "/pages/commercial",
   "/103b",
   "/pages/location",
   "/pages/contact",
@@ -134,22 +143,9 @@ const FAQ_PATHS = new Set([
 ]);
 const KR_PAGE_TITLES: Record<string, string> = {
   "/103b": "청라 아크원 푸르지오 103㎡B 선착순 분양",
-  "/pages/officetel": "청라 아크원 푸르지오 오피스텔 | 선착순 분양",
-};
-
-/** 화면 확인 기준일. sitemap lastmod(수정일)와 다를 때만 적는다. */
-const KR_CONFIRMED: Record<string, string> = {
-  // ARK-1226-FCFSALL(2026-12-27): 분양 현황 문구를 바꾼 페이지. sitemap lastmod 는 범위 밖이라 그대로 둔다.
-  "/": "2026-12-27",
-  "/compare": "2026-12-27",
-  "/pages/schedule": "2026-12-27",
-  "/pages/officetel": "2026-12-27",
-  "/pages/contact": "2026-12-27",
-  "/pages/changeinfo": "2026-12-27",
-  "/pages/docspecial": "2026-12-27",
-  "/pages/docnormal": "2026-12-27",
-  "/pages/premium": "2026-12-27",
-  "/103b": "2026-12-27",
+  "/pages/officetel": "청라 아크원 푸르지오 오피스텔 분양가 | 105·121·136㎡ 선착순 분양",
+  "/pages/commercial": "청라 아크원 푸르지오 상가 분양가 | 상업시설 점포별 면적·배치",
+  "/pages/plans": "청라 아크원 푸르지오 아파트 분양가·평면도 | 84㎡·103㎡ 6개 타입",
 };
 
 function escapeAttr(v: string): string {
@@ -189,7 +185,7 @@ function pageJsonLd(path: string, en = false): string {
   const brand = en ? "Cheongna Ark-One Prugio" : "청라 아크원 푸르지오";
   const url = `${origin}${path}`;
   const canon = path === "/" ? `${origin}/` : url;
-  const lastmod = KR_CONFIRMED[path] ?? KR_SITEMAP.find(([p]) => p === path)?.[1];
+  const lastmod = KR_SITEMAP.find(([p]) => p === path)?.[1];
   const org = {
     "@type": "Organization",
     "@id": "https://www.humanekorea.co.kr/#organization",
@@ -242,6 +238,8 @@ function pageJsonLd(path: string, en = false): string {
             "@id": complexId,
             isPartOf: { "@id": `${canon}#webpage` },
             name: "청라 아크원 푸르지오",
+            alternateName: ["청라아크원푸르지오", "아크원 푸르지오", "Cheongna Ark-One Prugio"],
+            sameAs: ["https://www.arkone-prugio.com/"],
             address: "인천광역시 서해구 청라동 86-1번지",
             numberOfAccommodationUnits: 1855,
           },
@@ -251,19 +249,22 @@ function pageJsonLd(path: string, en = false): string {
   return `<script type="application/ld+json">${json}</script>`;
 }
 
-/** RSS 2.0 items: path, title, description, pubDate = git last-modified of the route file. */
-const RSS_ITEMS: ReadonlyArray<readonly [string, string, string, string]> = [
-  ["/", "청라 아크원 푸르지오 | 아파트 · 오피스텔 · 상업시설 선착순 분양", "청라 아크원 푸르지오 아파트 잔여 세대 전 타입 · 오피스텔 · 상업시설 선착순 분양 중. 모델하우스 방문은 방문예약 필수. 1833-3872.", "Tue, 06 Oct 2026 10:51:38 +0900"],
-  ["/pages/schedule", "청라 아크원 푸르지오 분양가·분양 일정·청약 안내", "입주자모집공고 게시 2026.10.22(목) · 모델하우스 별도 공지 시까지 운영(세부 일정 문의 1833-3872). 분양가(공급금액)는 입주자모집공고문 공급금액표에 주택형·동·층·호별로 공개되어 있습니다. 입주예정 2031년 08월.", "Tue, 06 Oct 2026 10:51:38 +0900"],
-  ["/compare", "청라 아크원 푸르지오 아파트 vs 오피스텔 비교 | 가격·면적·청약자격·전매·중도금", "청라 아크원 푸르지오 아파트 868세대와 오피스텔 987실을 공급금액·전용면적·전용률·주차·청약자격·전매·중도금 조건으로 비교했습니다. 입주자모집공고(2026.10.22)·오피스텔 분양광고(2026.11.20) 기준.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/overview", "청라 아크원 푸르지오 사업개요 | 868세대·987실", "청라동 86-1번지 M5BL, 지하 5층~지상 49층 6개동, 시행 ㈜청라스마트시티·시공 대우건설.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/changeinfo", "청라 아크원 푸르지오 청약제도 변경사항 | 청약안내", "청약 전 확인할 청약제도 변경 내용.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/docspecial", "청라 아크원 푸르지오 특별공급 안내 | 청약 자격", "아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 자격·물량은 2026.10.22 게시 입주자모집공고와 청약홈에서 확인하세요.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/docnormal", "청라 아크원 푸르지오 일반공급 안내 | 순위·접수", "아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 2026.10.22 공고 기준.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/contact", "청라 아크원 푸르지오 모델하우스 위치 | 오시는길", "모델하우스 별도 공지 시까지 운영 · 입주자모집공고 게시 2026.10.22(목). 모델하우스 방문은 방문예약 필수입니다.", "Sun, 04 Oct 2026 11:07:31 +0900"],
-  ["/pages/location", "청라 아크원 푸르지오 입지 | 국제업무단지 M5BL", "청라동 86-1번지 국제업무단지 M5BL 교통·생활 환경과 근거 자료.", "Sun, 04 Oct 2026 10:51:35 +0900"],
-  ["/pages/video", "청라 아크원 푸르지오 홍보영상 | 사업 소개", "사업주체가 공개한 단지 소개 영상.", "Tue, 06 Oct 2026 10:51:38 +0900"],
-  ["/board/news_list", "청라 아크원 푸르지오 언론보도 | 분양 관련 기사", "청라 아크원 푸르지오 관련 언론보도 목록.", "Tue, 06 Oct 2026 10:51:38 +0900"],
+/** RSS 2.0 items: path, title, description. pubDate 는 KR_SITEMAP 의 수정일을 쓴다. */
+const RSS_ITEMS: ReadonlyArray<readonly [string, string, string]> = [
+  ["/", "청라 아크원 푸르지오 | 아파트 · 오피스텔 · 상업시설 선착순 분양", "청라 아크원 푸르지오 아파트 잔여 세대 전 타입 · 오피스텔 · 상업시설 선착순 분양 중. 모델하우스 방문은 방문예약 필수. 1833-3872."],
+  ["/pages/officetel", "청라 아크원 푸르지오 오피스텔 분양가 | 105·121·136㎡ 선착순 분양", "오피스텔 987실 7억 7,140만~14억 500만원(부가세 포함). 타입별·층별 공급금액, 면적, 납부 조건."],
+  ["/pages/plans", "청라 아크원 푸르지오 아파트 분양가·평면도 | 84㎡·103㎡ 6개 타입", "84㎡ 8억 3,780만~9억 2,070만원, 103㎡ 10억 8,880만~11억 7,100만원. 타입별 평면도와 발코니 확장비."],
+  ["/pages/commercial", "청라 아크원 푸르지오 상가 분양가 | 상업시설 점포별 면적·배치", "아크원 43개 점포 1억 200만~6억 6,600만원(부가세 포함), 피크원 53개 점포."],
+  ["/pages/schedule", "청라 아크원 푸르지오 분양가·분양 일정·청약 안내", "입주자모집공고 게시 2026.10.22(목) · 모델하우스 별도 공지 시까지 운영(세부 일정 문의 1833-3872). 분양가(공급금액)는 입주자모집공고문 공급금액표에 주택형·동·층·호별로 공개되어 있습니다. 입주예정 2031년 08월."],
+  ["/compare", "청라 아크원 푸르지오 아파트 vs 오피스텔 비교 | 가격·면적·청약자격·전매·중도금", "청라 아크원 푸르지오 아파트 868세대와 오피스텔 987실을 공급금액·전용면적·전용률·주차·청약자격·전매·중도금 조건으로 비교했습니다. 입주자모집공고(2026.10.22)·오피스텔 분양광고(2026.11.20) 기준."],
+  ["/pages/overview", "청라 아크원 푸르지오 사업개요 | 868세대·987실", "청라동 86-1번지 M5BL, 지하 5층~지상 49층 6개동, 시행 ㈜청라스마트시티·시공 대우건설."],
+  ["/pages/changeinfo", "청라 아크원 푸르지오 청약제도 변경사항 | 청약안내", "청약 전 확인할 청약제도 변경 내용."],
+  ["/pages/docspecial", "청라 아크원 푸르지오 특별공급 안내 | 청약 자격", "아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 자격·물량은 2026.10.22 게시 입주자모집공고와 청약홈에서 확인하세요."],
+  ["/pages/docnormal", "청라 아크원 푸르지오 일반공급 안내 | 순위·접수", "아파트 잔여 세대 전 타입, 오피스텔, 상업시설을 선착순으로 분양하고 있습니다. 분양받을 수 있는 동 · 호 · 점포는 모델하우스 방문 상담 때 안내합니다. 2026.10.22 공고 기준."],
+  ["/pages/contact", "청라 아크원 푸르지오 모델하우스 위치 | 오시는길", "모델하우스 별도 공지 시까지 운영 · 입주자모집공고 게시 2026.10.22(목). 모델하우스 방문은 방문예약 필수입니다."],
+  ["/pages/location", "청라 아크원 푸르지오 입지 | 국제업무단지 M5BL", "청라동 86-1번지 국제업무단지 M5BL 교통·생활 환경과 근거 자료."],
+  ["/pages/video", "청라 아크원 푸르지오 홍보영상 | 사업 소개", "사업주체가 공개한 단지 소개 영상."],
+  ["/board/news_list", "청라 아크원 푸르지오 언론보도 | 분양 관련 기사", "청라 아크원 푸르지오 관련 언론보도 목록."],
 ];
 
 const EN_RSS: ReadonlyArray<readonly [string, string, string, string]> = [
@@ -284,16 +285,21 @@ function xmlEsc(v: string): string {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+const rssDate = (day: string) => new Date(`${day}T09:00:00+09:00`).toUTCString();
+const KR_MOD = new Map(KR_SITEMAP);
+const KR_LATEST = KR_SITEMAP.map(([, d]) => d).sort().at(-1)!;
+
 function rssFeed(en = false, legacy = false): string {
   const origin = en || legacy ? EN_ORIGIN : KR_ORIGIN;
-  const items = (en ? EN_RSS : RSS_ITEMS).map(
+  const rows = en ? EN_RSS : RSS_ITEMS.map(([p, t, d]) => [p, t, d, rssDate(KR_MOD.get(p) ?? KR_LATEST)] as const);
+  const items = rows.map(
     ([path, title, desc, date]) =>
       `<item><title>${xmlEsc(title)}</title><link>${origin}${path}</link><guid isPermaLink="true">${origin}${path}</guid><description>${xmlEsc(desc)}</description><pubDate>${date}</pubDate></item>`,
   ).join("\n");
   const title = en ? "Cheongna Ark-One Prugio sale schedule and application" : "청라 아크원 푸르지오 분양 일정·청약 안내";
   const desc = en ? "Cheongna Ark-One Prugio pages for schedule comparison and application" : "청라 아크원 푸르지오 분양 일정·비교·청약 안내 페이지 목록";
   const lang = en ? "en" : "ko";
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${title}</title>\n<link>${origin}/</link>\n<atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/>\n<description>${desc}</description>\n<language>${lang}</language>\n<lastBuildDate>Tue, 06 Oct 2026 10:51:38 +0900</lastBuildDate>\n${items}\n</channel>\n</rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${title}</title>\n<link>${origin}/</link>\n<atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml"/>\n<description>${desc}</description>\n<language>${lang}</language>\n<lastBuildDate>${rssDate(KR_LATEST)}</lastBuildDate>\n${items}\n</channel>\n</rss>\n`;
 }
 
 function krSitemap(): string {
@@ -349,7 +355,9 @@ function llmsA3(): string {
 - [청라 아크원 푸르지오 분양 개요 한눈에 보기](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/overview): 청라 아크원 푸르지오 사업개요·세대수. 청라동 86-1 M5BL, 지하 5~지상 49층 6개동, 아파트 868세대·오피스텔 987실, 시행 청라스마트시티·시공 대우건설.
 - [청라 아크원 푸르지오 아파트 vs 오피스텔 비교](https://www.xn--2w2b19sita0u67iz2mi7g.site/compare): 청라 아크원 푸르지오 아파트와 오피스텔 987실을 공급금액·전용면적·청약자격·일정으로 비교한 허브 페이지입니다. 두 상품 모두 선착순 분양 중입니다.
 - [청라 아크원 푸르지오 분양 일정 | 선착순 분양](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/schedule): 청라 아크원 푸르지오 날짜별 일정표. 아파트 · 오피스텔 · 상업시설 선착순 분양.
-- [청라 아크원 푸르지오 오피스텔 | 선착순 분양](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/officetel): 청약통장 없이 105 · 121 · 136㎡. 타입별 공급금액 · 평면 · 유상옵션 안내.
+- [청라 아크원 푸르지오 오피스텔 분양가](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/officetel): 오피스텔 987실 7억 7,140만~14억 500만원(부가세 포함). 타입별·층별 공급금액, 전용면적, 납부 조건.
+- [청라 아크원 푸르지오 아파트 분양가·평면도](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/plans): 84㎡ 8억 3,780만~9억 2,070만원, 103㎡ 10억 8,880만~11억 7,100만원. 6개 타입 평면도와 발코니 확장비.
+- [청라 아크원 푸르지오 상가 분양가](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/commercial): 아크원 43개 점포 1억 200만~6억 6,600만원, 피크원 53개 점포 1억 4,400만~5억 6,000만원(부가세 포함).
 - [청라 아크원 푸르지오 103㎡B | 선착순 분양](https://www.xn--2w2b19sita0u67iz2mi7g.site/103b): 청라 아크원 푸르지오 103㎡B 선착순 분양. 분양받을 수 있는 동·호는 모델하우스 방문 상담 때 안내합니다.
 - [청라 아크원 푸르지오 입지 요약](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/location): 청라 아크원 푸르지오 입지. 청라동 86-1번지 국제업무단지 M5BL, 청라하늘대교, 7호선 국제업무단지역(건설 중 · 개통시기 미정) 등 교통·생활 환경과 근거 자료.
 - [청라 아크원 푸르지오 모델하우스 안내](https://www.xn--2w2b19sita0u67iz2mi7g.site/pages/contact): 청라 아크원 푸르지오 모델하우스 방문은 방문예약 필수. 별도 공지 시까지 운영 · 대표번호 1833-3872.
@@ -430,7 +438,8 @@ function decorateKrHead(head: string, path: string, ogUrl: string): string {
   const title = decodeEntities((head.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "").trim();
   const descTag = (head.match(/<meta\b[^>]*>/gi) || []).find((t) => /name\s*=\s*["']description["']/i.test(t));
   const desc = descTag ? decodeEntities((descTag.match(/content\s*=\s*["']([^"']*)["']/i) || [])[1] || "") : "";
-  let next = head;
+  // grok-pwa.ts 가 뒤에 덧붙이는 매니페스트·아이콘은 이 호스트의 것과 겹치므로 뺀다.
+  let next = head.replace(/<link\b[^>]*href="\/__grok\/(?:manifest\.webmanifest|icon-180\.png)"[^>]*>/g, "");
   if (title) {
     next = upsertMeta(next, "property", "og:title", title);
     next = upsertMeta(next, "name", "twitter:title", title);
@@ -508,6 +517,11 @@ export default async function seoHostMiddleware(
         ...TEXT_HEADERS,
       },
     });
+  }
+
+  // KR host: 대문자가 섞인 페이지 주소는 소문자 한 주소로 모은다(/103B → /103b).
+  if (isKr(event) && path !== path.toLowerCase() && KR_PATHS.has(path.toLowerCase())) {
+    return new Response(null, { status: 301, headers: { location: path.toLowerCase() + event.url.search, ...TEXT_HEADERS } });
   }
 
   if (path === "/llms.txt") {

@@ -51,14 +51,15 @@ export const Route = createRootRoute({
         href: `${rssOrigin}/rss.xml`,
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/g-icon-180.png" },
       ...(isKrHost()
         ? [
             { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
             { rel: "manifest", href: "/site.webmanifest" },
           ]
-        : []),
+        : [
+            { rel: "apple-touch-icon", href: "/g-icon-180.png" },
+            { rel: "manifest", href: "/__grok/manifest.webmanifest" },
+          ]),
       {
         rel: "stylesheet",
         href: "https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css",

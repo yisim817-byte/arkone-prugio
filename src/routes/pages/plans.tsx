@@ -10,8 +10,8 @@ export const Route = createFileRoute("/pages/plans")({
   component: PlansPage,
   head: () => ({
     meta: [
-      { title: tx("청라 아크원 푸르지오 평면도·공급금액 | 84㎡C·103㎡A", META.plans.title) },
-      { name: "description", content: tx("청라 아크원 푸르지오 84㎡C·103㎡A 평면도와 주택형별 공급금액(입주자모집공고문 기준).", META.plans.desc) },
+      { title: tx("청라 아크원 푸르지오 아파트 분양가·평면도 | 84㎡·103㎡ 6개 타입", META.plans.title) },
+      { name: "description", content: tx("청라 아크원 푸르지오 아파트 868세대 분양가. 84㎡A·B·C·D 8억 3,780만~9억 2,070만원, 103㎡A·B 10억 8,880만~11억 7,100만원과 타입별 평면도, 발코니 확장비(입주자모집공고 기준).", META.plans.desc) },
     ],
     links: canonicalLinks("/pages/plans"),
   }),
@@ -22,6 +22,7 @@ function PlansPage() {
     <SiteShell path="/pages/plans">
       <div className="page_content">
         <section className="page_container plans-page">
+          <h1 className="page-h1">청라 아크원 푸르지오 아파트 분양가·평면도</h1>
           <AllTypePlans />
           <div id="supply">
             <NoticePrice />
