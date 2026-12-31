@@ -115,7 +115,7 @@ export function AroundKr() {
           <p>예정 · 계획 사항은 관계기관 사정에 따라 변경 · 지연 · 취소될 수 있습니다. <Link to="/pages/location">입지안내 전체 보기</Link></p>
           <nav aria-label="다음 안내">
             <a href="#lv1-apt">분양가 보기</a>
-            <Link to="/register">관심고객등록</Link>
+            <Link to="/register">방문고객등록</Link>
             <Link to="/visit">방문예약</Link>
           </nav>
         </footer>

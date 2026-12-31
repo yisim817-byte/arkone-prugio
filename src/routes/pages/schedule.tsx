@@ -216,10 +216,10 @@ function SchedulePage() {
               <li>특별공급 대상 여부와 필요 서류는 공고문과 특별공급 안내를 함께 확인합니다.</li>
               <li>분양가·납부 일정 등 계약 조건은 입주자모집공고문으로 확인합니다.</li>
             </ul>
-            <h3 className="seo-guide__subtitle">관심고객등록 안내</h3>
+            <h3 className="seo-guide__subtitle">방문고객등록 안내</h3>
             <div className="seo-guide__answer">
               <p>
-                등록은 <Link to="/register">관심고객등록 페이지</Link>에서 할 수 있고, 등록 확인은 대표번호 1833-3872로 문의해
+                등록은 <Link to="/register">방문고객등록 페이지</Link>에서 할 수 있고, 등록 확인은 대표번호 1833-3872로 문의해
                 주세요.
               </p>
             </div>

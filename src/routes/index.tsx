@@ -192,9 +192,9 @@ function Home() {
               <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
               <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_01.v100.svg" alt="" />
             </div>
-            <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="관심고객등록">
+            <Link to="/register" className="hero__quick_item hero__quick_item--reg" aria-label="방문고객등록">
               <img aria-hidden="true" className="hero__quick_orbit" src="/official/badge/hero_circle_text.v100.svg" alt="" />
-              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_prereg.svg" alt="" />
+              <img aria-hidden="true" className="hero__quick_content" src="/official/badge/hero_circle_visitreg.svg" alt="" />
             </Link>
           </div>
         </section>

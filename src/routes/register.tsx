@@ -8,8 +8,8 @@ export const Route = createFileRoute("/register")({
   component: RegisterPage,
   head: () => ({
     meta: [
-      { title: "관심고객등록 | 청라 아크원 푸르지오" },
-      { name: "description", content: "청라 아크원 푸르지오 관심고객등록. 관심 상품을 고르고 연락처를 남겨 주세요." },
+      { title: "방문고객등록 | 청라 아크원 푸르지오" },
+      { name: "description", content: "청라 아크원 푸르지오 방문고객등록. 관심 상품을 고르고 연락처를 남겨 주세요." },
     ],
     links: canonicalLinks("/register"),
   }),
@@ -30,7 +30,7 @@ function RegisterPage() {
             <div id="visit-rule-note" role="note" aria-label="모델하우스 방문예약 안내" style={{ margin: "0 0 20px", padding: "18px 20px", border: "1px solid #a8834a", borderRadius: 10, background: "#faf6ee", color: "#1d2a26", lineHeight: 1.6 }}>
               <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "#a8834a" }}>모델하우스 방문 안내</p>
               <p style={{ margin: "4px 0 6px", fontSize: 20, fontWeight: 800, letterSpacing: "-0.02em" }}>오시기 전에, 예약 먼저.</p>
-              <p style={{ margin: 0, fontSize: 14 }}>청라 아크원 푸르지오 모델하우스 방문은 방문예약 필수입니다. 관심고객등록만으로는 방문예약이 되지 않으니, 방문하실 분은 방문예약을 따로 신청해 주세요.</p>
+              <p style={{ margin: 0, fontSize: 14 }}>청라 아크원 푸르지오 모델하우스 방문은 방문예약 필수입니다. 1단계 방문고객등록으로 연락처를 남기시고, 2단계 방문예약에서 오실 날짜를 정해 주세요.</p>
               <p style={{ margin: "6px 0 0", fontSize: 13, fontWeight: 700 }}>예약 없이 방문하시면 입장·상담이 제한될 수 있습니다.</p>
               <p style={{ margin: "12px 0 0", fontSize: 14, fontWeight: 700 }}><a href="/visit" style={{ color: "#004b45", textDecoration: "underline" }}>방문예약 하기 ›</a> <span aria-hidden="true">·</span> <a href="tel:18333872" style={{ color: "#004b45", textDecoration: "underline" }}>전화 예약 1833-3872</a></p>
             </div>

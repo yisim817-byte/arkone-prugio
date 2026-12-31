@@ -30,7 +30,7 @@ function EventPage() {
 
         <div className="oe-cta">
           <Link className="oe-btn oe-btn--solid" to="/visit">{tx("방문예약", "Book a visit")}</Link>
-          <Link className="oe-btn oe-btn--line-dark" to="/register">관심고객등록</Link>
+          <Link className="oe-btn oe-btn--line-dark" to="/register">방문고객등록</Link>
           <a className="oe-btn oe-btn--line-dark" href={SITE_TEL_HREF}>{tx("전화 문의", "Call")} {SITE_PHONE}</a>
         </div>
       </article>

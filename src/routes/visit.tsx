@@ -5,7 +5,7 @@ import { canonicalLinks, tx } from "@/lib/seo-host";
 import { META } from "@/lib/i18n/en";
 import { SITE_PHONE, SITE_TEL_HREF } from "@/lib/site-data";
 
-// 작업지시서 13 · 4장: 모델하우스 방문예약 전용 페이지(관심고객등록과 분리).
+// 작업지시서 13 · 4장: 모델하우스 방문예약 전용 페이지(방문고객등록과 분리).
 export const Route = createFileRoute("/visit")({
   component: VisitPage,
   head: () => ({
@@ -25,7 +25,7 @@ function VisitPage() {
           <aside className="register-layout__summary" aria-label={tx("모델하우스 안내", "Model house")}>
             <p>{tx("모델하우스 방문은 방문예약 필수입니다", "Model house visit request")}</p>
             <p>{tx("홈페이지 방문예약 또는 대표번호 1833-3872로 예약하신 뒤 방문해 주세요. 예약 후 받으신 문자를 입구에서 보여 주시면 됩니다.", "Please book before you visit.")}</p>
-            <p>{tx("관심고객등록·방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정", "A Starbucks coffee coupon when you visit the model house after pre-registration and a visit booking")}</p>
+            <p>{tx("방문고객등록·방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정", "A Starbucks coffee coupon when you visit the model house after pre-registration and a visit booking")}</p>
             <p>{tx("모델하우스 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영", "Model house · see the map on the directions page · open until further notice")}</p>
             <p>{tx("전화 예약", "Call")} <a href={SITE_TEL_HREF}>{SITE_PHONE}</a></p>
             <div className="register-layout__schedule">

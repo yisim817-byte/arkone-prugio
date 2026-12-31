@@ -36,7 +36,7 @@ function OfficetelPage() {
           <p className="plans-link">
             <Link to="/visit">방문예약 하기</Link>
             {" · "}
-            <a href="/register?product=officetel">관심고객등록</a>
+            <a href="/register?product=officetel">방문고객등록</a>
             {" · "}
             <a href={SITE_TEL_HREF}>전화 {SITE_PHONE}</a>
           </p>

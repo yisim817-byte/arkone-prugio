@@ -9,7 +9,7 @@ import { FcfsRegister } from "@/components/fcfs-register";
 const ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-prereg-submit";
 const CONSENT_VERSION = "2026-09-26-v2+r13"; // 작업지시서 13: 방문 항목을 뺀 동의(+visit1 → +r13)
 const SIDO = ["서울특별시","부산광역시","대구광역시","인천광역시","광주광역시","대전광역시","울산광역시","세종특별자치시","경기도","강원특별자치도","충청북도","충청남도","전북특별자치도","전라남도","경상북도","경상남도","제주특별자치도"];
-const TITLE = "관심고객등록";
+const TITLE = "방문고객등록";
 const GUIDE = "관심 상품을 고르고 연락처를 남겨 주세요.";
 const PRODUCTS = [["officetel", "오피스텔"], ["apt", "아파트"], ["commercial", "상가"]] as const;
 type Product = "" | (typeof PRODUCTS)[number][0];
@@ -214,17 +214,17 @@ export function RegisterForm() {
     return (
       <div className="reg reg__done" tabIndex={-1}>
         <p>청라 아크원 푸르지오</p>
-        <h3>관심고객등록이 완료되었습니다</h3>
+        <h3>방문고객등록이 완료되었습니다</h3>
         <p>등록 상품 {productLabel(product)}</p>
         {duplicate ? <p role="status">이미 등록된 번호입니다. 최초 접수번호 <b>{receipt}</b></p> : <p>접수번호 <b>{receipt}</b></p>}
         <p>접수시각 {formatKst(createdAt)}</p>
         <PreregShare receipt={receipt} at={formatKst(createdAt)} />
         <p>이 화면을 캡처해 두시면 등록 확인이 빠릅니다.</p>
-        <p className="prereg-confirm">관심고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
-        <p>STEP 1 홈페이지 관심고객등록 완료</p>
+        <p className="prereg-confirm">방문고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
+        <p>1단계 방문고객등록 완료 · 2단계는 방문 날짜 예약입니다</p>
         {product === "commercial" ? <p>선택하신 상가 상품으로 담당자가 안내드립니다.</p> : <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>}
         <p><a className="reg__submit" href={SITE_TEL_HREF}>등록 확인 전화하기 1833-3872</a></p>
-        <p><Link className="reg__skip" to="/visit">모델하우스 방문예약 하기</Link></p>
+        <p><Link className="reg__skip" to="/visit">다음 단계: 방문 날짜 예약하기</Link></p>
         <p>일정이 변경되면 담당자가 등록하신 휴대전화로 연락드립니다.</p>
       </div>
     );
@@ -232,7 +232,7 @@ export function RegisterForm() {
 
   return (
     <div className="reg-gate">
-      <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="청라 아크원 푸르지오 관심고객등록 안내 이미지" />
+      <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="청라 아크원 푸르지오 방문고객등록 안내 이미지" />
       <h2 className="reg-gate__title">{TITLE}</h2>
       <p className="reg-gate__guide">{GUIDE}</p>
       <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>{TITLE}</button>
@@ -244,9 +244,9 @@ export function RegisterForm() {
               <button type="button" className="reg-dialog__back" aria-label="뒤로" onClick={() => setDialog(false)}>‹</button>
               <h2 id="reg-dialog-title">{TITLE}</h2>
             </div>
-            <form onSubmit={step === 1 ? onStep1 : onStep2} noValidate data-complete="관심고객등록이 완료되었습니다">
+            <form onSubmit={step === 1 ? onStep1 : onStep2} noValidate data-complete="방문고객등록이 완료되었습니다">
               {step === 2 ? <div className="reg__receipt reg__receipt--done" role="status">
-                <strong className="reg__done-title">관심고객등록이 완료되었습니다</strong>
+                <strong className="reg__done-title">방문고객등록이 완료되었습니다</strong>
                 <span>{duplicate ? "이미 등록된 번호입니다. 최초 접수번호" : "접수번호"} {receipt} · 접수시각 {formatKst(createdAt)}</span>
                 <span>등록 상품 {productLabel(product)} · 성명 {name} · 휴대전화 {phone} · 생년월일 {birth}</span>
                 <PreregShare receipt={receipt} at={formatKst(createdAt)} />
@@ -273,7 +273,7 @@ export function RegisterForm() {
                     <label><input type="checkbox" checked={collect} onChange={(e) => setCollect(e.target.checked)} /> [필수] 개인정보 수집·이용 동의</label>
                     <button type="button" aria-label="개인정보 수집·이용 동의 펼치기" onClick={() => setOpen(open === "collect" ? "" : "collect")}>›</button>
                   </div>
-                  {open === "collect" ? <div className="reg__consent"><p><b>개인정보 수집·이용 안내</b></p><p>청라 아크원 푸르지오 분양 상담팀은 청라 아크원 푸르지오의 분양 안내 및 사전고객 관리를 위하여 다음과 같이 개인정보를 수집·이용합니다.</p><p>1. 개인정보 수집·이용 주체 : 청라 아크원 푸르지오 분양 상담팀(문의 1833-3872)</p><p>2. 개인정보 수집·이용 항목 : [필수] 성명, 휴대전화번호, 생년월일(앞 6자리) / [선택] 주민등록상 주소(시·도, 시·군·구, 읍·면·동), 관심타입, 특별공급 관심 여부 / (자동 수집) 접속 사이트, 유입 경로, 접수 일시, 서비스 이용 기록, 접속 로그, 쿠키, 접속 IP 정보, 불량이용 기록, 기기정보 ※ 주민등록번호는 수집하지 않습니다.</p><p>3. 개인정보 수집·이용 목적 : 청라 아크원 푸르지오 분양정보 제공 및 마케팅 활용(마케팅 활용은 광고성 정보 수신에 동의한 경우에 한함), 청약 일정·모집공고 안내, 청약 해당지역 안내, 사전고객 관리, 이벤트 시행 시 대상 확인</p><p>4. 개인정보 보유·이용 기간 : 이벤트 종료 시 지체 없이 파기하며, 최장 수집일로부터 1년까지 보유합니다. 동의 철회 또는 이용 목적 달성 시에도 지체 없이 파기합니다.</p><p>5. 개인정보 처리 위탁 및 보관 : 접수 데이터는 Supabase, Inc. 클라우드 데이터베이스(일본 도쿄 리전)에 보관합니다. 자세한 사항은 개인정보처리방침에서 확인하실 수 있습니다.</p><p>6. 동의 거부 권리 : 고객님께서는 개인정보 수집·이용 동의를 거부하실 수 있으며, 거부하실 경우 관심고객등록이 제한됩니다. 전화 문의(1833-3872)는 동의 없이 이용하실 수 있습니다.</p></div> : null}
+                  {open === "collect" ? <div className="reg__consent"><p><b>개인정보 수집·이용 안내</b></p><p>청라 아크원 푸르지오 분양 상담팀은 청라 아크원 푸르지오의 분양 안내 및 사전고객 관리를 위하여 다음과 같이 개인정보를 수집·이용합니다.</p><p>1. 개인정보 수집·이용 주체 : 청라 아크원 푸르지오 분양 상담팀(문의 1833-3872)</p><p>2. 개인정보 수집·이용 항목 : [필수] 성명, 휴대전화번호, 생년월일(앞 6자리) / [선택] 주민등록상 주소(시·도, 시·군·구, 읍·면·동), 관심타입, 특별공급 관심 여부 / (자동 수집) 접속 사이트, 유입 경로, 접수 일시, 서비스 이용 기록, 접속 로그, 쿠키, 접속 IP 정보, 불량이용 기록, 기기정보 ※ 주민등록번호는 수집하지 않습니다.</p><p>3. 개인정보 수집·이용 목적 : 청라 아크원 푸르지오 분양정보 제공 및 마케팅 활용(마케팅 활용은 광고성 정보 수신에 동의한 경우에 한함), 청약 일정·모집공고 안내, 청약 해당지역 안내, 사전고객 관리, 이벤트 시행 시 대상 확인</p><p>4. 개인정보 보유·이용 기간 : 이벤트 종료 시 지체 없이 파기하며, 최장 수집일로부터 1년까지 보유합니다. 동의 철회 또는 이용 목적 달성 시에도 지체 없이 파기합니다.</p><p>5. 개인정보 처리 위탁 및 보관 : 접수 데이터는 Supabase, Inc. 클라우드 데이터베이스(일본 도쿄 리전)에 보관합니다. 자세한 사항은 개인정보처리방침에서 확인하실 수 있습니다.</p><p>6. 동의 거부 권리 : 고객님께서는 개인정보 수집·이용 동의를 거부하실 수 있으며, 거부하실 경우 방문고객등록이 제한됩니다. 전화 문의(1833-3872)는 동의 없이 이용하실 수 있습니다.</p></div> : null}
                   <div className="reg-dialog__row">
                     <label><input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} /> [선택] 광고성 정보 수신 동의</label>
                     <button type="button" aria-label="광고성 정보 수신 동의 펼치기" onClick={() => setOpen(open === "marketing" ? "" : "marketing")}>›</button>
@@ -282,12 +282,12 @@ export function RegisterForm() {
                     <label><input type="checkbox" checked={mkPhone} onChange={(e) => setMkPhone(e.target.checked)} /> [선택] 전화 수신동의</label>
                     <label><input type="checkbox" checked={mkSms} onChange={(e) => setMkSms(e.target.checked)} /> [선택] SMS, SNS(카카오톡) 수신동의</label>
                   </div> : null}
-                  {open === "marketing" ? <div className="reg__consent"><p><b>광고성 정보 수신 안내</b></p><p>청라 아크원 푸르지오 분양 상담팀은 고객님의 별도 동의에 따라 청라 아크원 푸르지오의 분양 관련 광고성 정보를 안내합니다.</p><p>1. 광고 전송자 : 청라 아크원 푸르지오 분양 상담팀(문의 1833-3872)</p><p>2. 광고 내용 : 청라 아크원 푸르지오 아파트·오피스텔·상업시설의 견본주택, 분양 일정, 청약·계약 일정·모집공고 및 분양 관련 이벤트 안내</p><p>3. 광고 수신 방법 : 동의하신 방법(전화 / 문자(SMS)·카카오톡)으로 광고성 정보를 전송합니다.</p><p>4. 광고성 정보 수신거부 및 동의 철회 : 고객님께서는 언제든지 무료로 광고성 정보 수신을 거부하거나 동의를 철회하실 수 있습니다(문의 1833-3872). 수신동의·거부·철회 의사표시일로부터 14일 이내에 처리 결과를 안내합니다. ※ 야간(21:00~다음 날 08:00)에는 광고성 정보를 발송하지 않습니다.</p><p>5. 동의 거부 권리 : 선택 동의이며, 동의하지 않으셔도 관심고객등록을 진행하실 수 있습니다.</p></div> : null}
+                  {open === "marketing" ? <div className="reg__consent"><p><b>광고성 정보 수신 안내</b></p><p>청라 아크원 푸르지오 분양 상담팀은 고객님의 별도 동의에 따라 청라 아크원 푸르지오의 분양 관련 광고성 정보를 안내합니다.</p><p>1. 광고 전송자 : 청라 아크원 푸르지오 분양 상담팀(문의 1833-3872)</p><p>2. 광고 내용 : 청라 아크원 푸르지오 아파트·오피스텔·상업시설의 견본주택, 분양 일정, 청약·계약 일정·모집공고 및 분양 관련 이벤트 안내</p><p>3. 광고 수신 방법 : 동의하신 방법(전화 / 문자(SMS)·카카오톡)으로 광고성 정보를 전송합니다.</p><p>4. 광고성 정보 수신거부 및 동의 철회 : 고객님께서는 언제든지 무료로 광고성 정보 수신을 거부하거나 동의를 철회하실 수 있습니다(문의 1833-3872). 수신동의·거부·철회 의사표시일로부터 14일 이내에 처리 결과를 안내합니다. ※ 야간(21:00~다음 날 08:00)에는 광고성 정보를 발송하지 않습니다.</p><p>5. 동의 거부 권리 : 선택 동의이며, 동의하지 않으셔도 방문고객등록을 진행하실 수 있습니다.</p></div> : null}
                 </div>
                 {errors.age ? <p className="reg__msg">{errors.age}</p> : null}
                 {errors.collect ? <p className="reg__msg">{errors.collect}</p> : null}
                 <p className="reg-dialog__guide"><button type="button" onClick={() => setOpen(open === "collect" ? "" : "collect")}>개인정보 수집 및 이용 안내를 확인해주세요.</button></p>
-                <p className="reg-dialog__ask">청라 아크원 푸르지오 관심고객등록을 위해 성명, 휴대폰번호, 생년월일을 입력해 주시기 바랍니다.</p>
+                <p className="reg-dialog__ask">청라 아크원 푸르지오 방문고객등록을 위해 성명, 휴대폰번호, 생년월일을 입력해 주시기 바랍니다.</p>
                 <div className={`reg__field${errors.name ? " is-err" : ""}`}>
                   <label className="blind" htmlFor="f-name">성명</label>
                   <input id="f-name" name="name" type="text" placeholder="성명을 입력하세요." value={name} maxLength={20} autoComplete="name" onChange={(e) => setName(e.target.value)} />
@@ -319,11 +319,11 @@ export function RegisterForm() {
                 <button className="reg__submit" type="submit" disabled={busy || !(product && age14 && collect && name.trim().length >= 2 && phone.replace(/\D/g, "").length === 11 && validDate(birth))}>{busy ? "접수 중…" : "등록"}</button>
                 </div>
               </div>
-              <p className="prereg-confirm" hidden={product === "apt"}>관심고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
+              <p className="prereg-confirm" hidden={product === "apt"}>방문고객등록 확인은 대표번호 <a href={SITE_TEL_HREF}>1833-3872</a>로 문의해 주세요.</p>
               {step === 2 ? (
                 <div id="additional-information" className="prereg-additional">
                   <p className="prereg-step">[2/2] 추가 정보 · 선택 (접수번호 {receipt})</p>
-                  <p>입력하지 않으셔도 관심고객등록은 완료되었습니다.</p>
+                  <p>입력하지 않으셔도 방문고객등록은 완료되었습니다.</p>
                   <p>접수번호 {receipt} · 접수시각 {formatKst(createdAt)}</p>
                   <p>주민등록상 주소 (선택)</p>
                   <div className="reg__field"><label htmlFor="f-sido">시·도</label><select id="f-sido" value={sido} onChange={(e) => setSido(e.target.value)}><option value="">선택</option>{SIDO.map((item) => <option key={item}>{item}</option>)}</select></div>

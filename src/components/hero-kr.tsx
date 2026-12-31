@@ -70,7 +70,7 @@ export function HeroKr({ onVideo }: { onVideo: () => void }) {
             <p className="hk__now"><strong>아파트 · 오피스텔 · 상업시설 선착순 분양 중</strong><span>{VISIT_RULE}</span></p>
             <p className="hk__btns">
               <Link to="/visit" className="hk__btn hk__btn--fill">방문예약</Link>
-              <Link to="/register" className="hk__btn">관심고객등록</Link>
+              <Link to="/register" className="hk__btn">방문고객등록</Link>
             </p>
           </div>
           <button type="button" className="hk__film" onClick={onVideo}>

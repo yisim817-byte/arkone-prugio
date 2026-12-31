@@ -116,7 +116,7 @@ export function VisitForm() {
         <h3>방문예약 신청이 접수되었습니다.</h3>
         <p>{when ? `${when} · ` : ""}담당자가 확인 후 전화로 방문 시간을 안내해 드립니다.</p>
         {done.receipt ? <p>{done.duplicate ? "이미 접수된 신청입니다. 접수번호" : "접수번호"} <b>{done.receipt}</b></p> : null}
-        <p><Link className="reg__submit" to="/register">관심고객등록도 하기</Link></p>
+        <p><Link className="reg__submit" to="/register">방문고객등록 하기</Link></p>
         <p>※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
       </div>
     );
@@ -176,7 +176,7 @@ export function VisitForm() {
       </form>
       <p className="visit-block__note">※ 방문 시간은 담당자가 전화로 확정 안내합니다.</p>
       <p className="visit-block__note">※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
-      <p className="visit-block__note">※ 방문예약은 관심고객등록과 별개입니다. <Link to="/register">관심고객등록 하기</Link></p>
+      <p className="visit-block__note">※ 방문예약은 오실 날짜를 정하는 단계입니다. 연락처만 먼저 남기시려면 <Link to="/register">방문고객등록</Link>을 이용해 주세요.</p>
     </div>
   );
 }

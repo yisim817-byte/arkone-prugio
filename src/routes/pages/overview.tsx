@@ -254,7 +254,7 @@ function OverviewPage() {
               { to: "/pages/location", label: "입지환경" },
               { to: "/pages/contact", label: "모델하우스 오시는길" },
               { to: "/pages/brand", label: "청라 개발 히스토리" },
-              { to: "/register", label: "관심고객등록" },
+              { to: "/register", label: "방문고객등록" },
             ]}
             sources={[{ ...SRC_APPLYHOME, date: "2026-10-29" }]}
           />

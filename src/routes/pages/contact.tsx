@@ -87,7 +87,7 @@ function ContactPage() {
               { to: "/pages/schedule", label: "분양 일정·청약 안내" },
               { to: "/pages/overview", label: "분양 사업개요" },
               { to: "/pages/location", label: "입지환경" },
-              { to: "/register", label: "관심고객등록" },
+              { to: "/register", label: "방문고객등록" },
             ]}
           />
           <SubNotice

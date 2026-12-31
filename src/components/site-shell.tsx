@@ -27,7 +27,7 @@ export function SiteShell({ children, home, path }: Props) {
       {/* 작업지시서 30: 첫 화면 팝업은 /ark-popup-wo30.js. OtPopups·PreregPopup 은 파일을 두고 렌더만 끈다. */}
       <nav className="quick-mo" aria-label="빠른 메뉴">
         <Link to="/visit">방문예약(필수)</Link>
-        <Link to="/register">관심고객등록</Link>
+        <Link to="/register">방문고객등록</Link>
         <a href={SITE_TEL_HREF}>전화 1833-3872</a>
       </nav>
     </div>

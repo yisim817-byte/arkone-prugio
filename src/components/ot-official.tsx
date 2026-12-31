@@ -46,7 +46,7 @@ function SoonCard({ kind, portrait, headingId }: { kind: Kind; portrait?: boolea
           </>
         ) : null}
         <a className="popup_soon__cta" href={`/register?product=${kind}`}>
-          <span className="popup_soon__cta_text"><strong>관심고객등록</strong> 바로가기</span>
+          <span className="popup_soon__cta_text"><strong>방문고객등록</strong> 바로가기</span>
           <i className="popup_soon__cta_arrow" aria-hidden="true" />
         </a>
         <p className="popup_soon__note">※본 홈페이지에 사용된 CG 및 일러스트, 이미지 등은 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있습니다.</p>
@@ -88,7 +88,7 @@ function VisitCard() {
           <path d="M18 16c0-1.6 1.4-1.6 1.4-3.2M23 16c0-1.6 1.4-1.6 1.4-3.2M28 16c0-1.6 1.4-1.6 1.4-3.2" />
         </svg>
         <p className="otp-b103__label">방문 혜택</p>
-        <p className="otp-starbucks__line">관심고객등록·방문예약 후 모델하우스 방문 시</p>
+        <p className="otp-starbucks__line">방문고객등록·방문예약 후 모델하우스 방문 시</p>
         <p className="otp-starbucks__coupon">스타벅스 커피 쿠폰 증정</p>
         <p className="otp-starbucks__body">모델하우스 방문은 방문예약 필수입니다. 방문고객등록 후 방문해 주세요.</p>
         <a className="otp-b103__cta" href="/visit">방문고객등록 하기</a>
@@ -113,7 +113,7 @@ export function OtFeature() {
   );
 }
 
-/** 작업지시서 27: 공식 세로 카드. COMING SOON 자리에 관심고객등록 문구. */
+/** 작업지시서 27: 공식 세로 카드. COMING SOON 자리에 방문고객등록 문구. */
 function PreregSoonCard({ kind }: { kind: Kind }) {
   const ot = kind === "officetel";
   const bg = ot ? "officetel_bg" : "commercial_bg";
@@ -133,7 +133,7 @@ function PreregSoonCard({ kind }: { kind: Kind }) {
           </div>
         </div>
         <div className="popup_soon__sched">
-          <p className="popup_soon__sched-kicker">관심고객등록</p>
+          <p className="popup_soon__sched-kicker">방문고객등록</p>
           {ot ? (
             <>
               <p className="popup_soon__sched-main">12.7(월) 청약</p>
@@ -144,7 +144,7 @@ function PreregSoonCard({ kind }: { kind: Kind }) {
           )}
         </div>
         <a className="popup_soon__cta" href={`/register?product=${kind}`}>
-          <span className="popup_soon__cta_text">{ot ? "오피스텔 관심고객등록 →" : "상가 관심고객등록 →"}</span>
+          <span className="popup_soon__cta_text">{ot ? "오피스텔 방문고객등록 →" : "상가 방문고객등록 →"}</span>
         </a>
         <p className="popup_soon__note">※ 본 홈페이지에 사용된 CG 및 이미지는 실제와 다를 수 있습니다.</p>
       </div>
@@ -155,7 +155,7 @@ function PreregSoonCard({ kind }: { kind: Kind }) {
 // 작업지시서 27: 카드 구성이 바뀌어 키를 새로 쓴다.
 const KEY = "popup_20261128";
 
-/** 첫 화면 팝업: 쿠폰 띠 + 오피스텔·상가 관심고객등록 카드. 예전 카드 함수는 두고 렌더만 끈다. */
+/** 첫 화면 팝업: 쿠폰 띠 + 오피스텔·상가 방문고객등록 카드. 예전 카드 함수는 두고 렌더만 끈다. */
 export function OtPopups() {
   const [open, setOpen] = useState(false);
   const [today, setToday] = useState(false);
@@ -210,10 +210,10 @@ export function OtPopups() {
   if (!open) return null;
 
   return (
-    <div className="otp otp--wo27" role="dialog" aria-modal="true" aria-label="오피스텔·상가 관심고객등록" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+    <div className="otp otp--wo27" role="dialog" aria-modal="true" aria-label="오피스텔·상가 방문고객등록" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="otp__wrap">
         <div className="otp-band">
-          <p className="otp-band__line">방문 혜택 · 관심고객등록·방문예약 후 모델하우스 방문 시</p>
+          <p className="otp-band__line">방문 혜택 · 방문고객등록·방문예약 후 모델하우스 방문 시</p>
           <p className="otp-band__lg">스타벅스 커피 쿠폰 증정</p>
         </div>
         <div className="otp-row otp-row--two" ref={rowRef} onScroll={syncDot}>
@@ -235,7 +235,7 @@ export function OtPopups() {
           <button type="button" className="otp__close" onClick={close} aria-label="닫기">✕</button>
         </div>
         <p className="otp-fine">※ 쿠폰 지급 기준·기간은 분양문의 1833-3872로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.</p>
-        <p className="otp-fine">※ 관심고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
+        <p className="otp-fine">※ 방문고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
       </div>
     </div>
   );
