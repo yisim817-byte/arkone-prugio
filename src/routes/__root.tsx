@@ -32,7 +32,8 @@ export const Route = createRootRoute({
       {
         name: "robots",
         content:
-          (isKrHost() || en) &&
+          // 2027-01-02 PM 지시: www.arkone-prugio.site 는 이 주소만의 첫 화면(/)만 검색에 연다. 하위 페이지는 한글 도메인과 같은 글이라 계속 제외한다.
+          (isKrHost() || en || (isArkoneHost() && matches[matches.length - 1]?.pathname === "/")) &&
           matches.length > 1 &&
           matches[matches.length - 1]?.routeId !== "__root__" &&
           !matches.some((m) => m.status === "notFound" || m.status === "error") &&

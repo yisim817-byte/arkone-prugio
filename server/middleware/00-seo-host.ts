@@ -2,10 +2,9 @@ import { AS_OF } from "../../src/lib/sales-switch";
 /**
  * Host-based SEO policy (outermost middleware; runs before grok-pwa.ts).
  *
- * - /robots.txt and /sitemap.xml are served per host. Legacy hosts
- *   (www.arkone-prugio.site, *.vercel.app, anything else) get the exact bytes
- *   that were previously served from public/. Only the hardcoded Korean www
- *   host gets an indexable robots.txt + sitemap.
+ * - /robots.txt and /sitemap.xml are served per host. The hardcoded Korean www
+ *   host gets the full sitemap, www.arkone-prugio.site only its own home page,
+ *   anything else (*.vercel.app) the bytes previously served from public/.
  * - On the Korean www host, adds og:url for allowlisted public pages. The URL is
  *   built from the hardcoded KR origin + allowlisted path, never from Host.
  */
@@ -313,6 +312,9 @@ function enSitemap(): string {
   return krSitemap().replaceAll(KR_ORIGIN, EN_ORIGIN);
 }
 
+/** 2027-01-02 PM 지시: www.arkone-prugio.site 는 전용 첫 화면 1개만 검색에 연다(하위 페이지는 한글 도메인과 같은 글). */
+const A4_SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${EN_ORIGIN}/</loc>\n    <lastmod>2026-12-31</lastmod>\n  </url>\n</urlset>\n`;
+
 interface SeoEvent {
   url: URL;
   req: { method: string; headers: Headers };
@@ -552,7 +554,7 @@ export default async function seoHostMiddleware(
   }
 
   if (path === "/robots.txt") {
-    const body = isEn(event) ? EN_ROBOTS : isKr(event) ? KR_ROBOTS : LEGACY_ROBOTS;
+    const body = isEn(event) ? EN_ROBOTS : isKr(event) ? KR_ROBOTS : isA4(event) ? EN_ROBOTS : LEGACY_ROBOTS;
     return new Response(method === "HEAD" ? null : body, {
       headers: { "content-type": "text/plain; charset=utf-8", ...TEXT_HEADERS },
     });
@@ -563,7 +565,7 @@ export default async function seoHostMiddleware(
     });
   }
   if (path === "/sitemap.xml") {
-    const body = isEn(event) ? enSitemap() : isKr(event) ? krSitemap() : LEGACY_SITEMAP;
+    const body = isEn(event) ? enSitemap() : isKr(event) ? krSitemap() : isA4(event) ? A4_SITEMAP : LEGACY_SITEMAP;
     return new Response(method === "HEAD" ? null : body, {
       headers: { "content-type": "application/xml", ...TEXT_HEADERS },
     });
